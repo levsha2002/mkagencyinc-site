@@ -58,6 +58,7 @@ import { edition as e20261125 } from './posts/2026-11-25-severe-storms-federal-d
 import { edition as e20261126 } from './posts/2026-11-26-rain-totals-hurricane-season-wrap-recovery-help';
 import { edition as e20261127 } from './posts/2026-11-27-tuesday-rain-fort-lauderdale-flood-report-broward-recovery-center';
 import { edition as e20261128 } from './posts/2026-11-28-broward-federal-aid-mold-limit-ruling-record-rain';
+import { edition as e20261129 } from './posts/2026-11-29-citizens-form-changes-safe-home-portal-monday-rain-hollywood-help';
 
 export const editions: NewsEdition[] = [
   e20260926,
@@ -116,4 +117,5 @@ export const editions: NewsEdition[] = [
   e20261126,
   e20261127,
   e20261128,
+  e20261129,
 ];
