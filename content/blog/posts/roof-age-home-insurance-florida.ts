@@ -1,435 +1,428 @@
 import type { BlogPost, PostTranslation } from '../types';
 
-// Facts checked 2026-10-06 (ET) against:
-// - F.S. 627.7011(5)-(6), 2026 text (flsenate.gov) — 15-year roof rule, authorized inspector, roof-age calculation, exclusions
-// - F.S. 627.701(10), 2026 text — separate roof deductible
-// - F.S. 627.4133(2)(b), 2026 text — 120-day notice of nonrenewal/cancellation for residential property
-// - SB 808 / HB 815 (2026) — would have extended the rule; both died in committee 3/13/2026
-// - OIR 2022 Legislative Summary — SB 2-D (ch. 2022-268) roof-age provision
-// - Citizens Answer ID 2513 (updated 3/17/2026), Answer ID 2871 (updated 3/19/2026), Personal Lines bulletin "Roof Rule Changes" (3/31/2023)
-// No private insurers named. No price/discount/savings/guarantee claims.
+// Refreshed 2026-11-29 (ET): documentation refresh (roof-age proof, wind mitigation form, FORTIFIED 15-year
+// shingle limit). Facts re-checked that day against official sources (raw text in /workspace/roofage2/raw/):
+// - 2026 Florida Statutes on Online Sunshine (leg.state.fl.us): s. 627.7011(5)(b)-(e), (6)(b)-(c) (roof-age
+//   rule, authorized inspector at the homeowner's expense, 5 years of useful life, how roof age is counted,
+//   policies issued/renewed on or after July 1, 2022, not mobile home policies, other lawful reasons).
+// - IBHS FORTIFIED Technical Bulletin FH 2026-03 (first release Sept. 29, 2026) + IBHS FAQ on FH 2026-03 +
+//   fortifiedhome.org/designations: 5-year term; 15-year eligibility for asphalt-shingle Roof/Silver/Gold homes
+//   for applications submitted on/after Jan. 1, 2027 (new roof / documented existing roof / unknown date = one
+//   term up to 5 years); earlier terms not shortened; not a service-life or replacement rule; replacing the
+//   shingle areas can restart eligibility; no similar time limit for metal or tile; certificate is issued to
+//   the property, shows FORTIFIED ID, level and expiration; only IBHS-issued certificates count.
+// - OIR-B1-1802 (Rev. 04/26), adopted by Rule 69O-170.0155, F.A.C.: question 4 roof covering (permit
+//   application date OR FBC/MDC product approval AND year of installation/replacement, or "no information");
+//   4.2 answer A (permit application on/after 3/1/02); documentation must accompany; a FORTIFIED certificate may
+//   validate questions 4-6 and 8-9.
+// - OIR Wind Mitigation Resources page (revised form effective April 1, 2026; valid up to five years).
+// - Citizens bulletin 3/19/2026 (Rev. 01/12 still accepted if completed within five years before
+//   April 1, 2026 and no structural changes).
+// - Citizens Answer ID 2513 (updated 3/17/2026) and 2871 (updated 3/19/2026).
+// No private insurers named; no cost or marketing claims.
 
 const URL = {
-  s7011: 'https://www.flsenate.gov/Laws/Statutes/2026/627.7011',
-  s701: 'https://www.flsenate.gov/Laws/Statutes/2026/627.701',
-  s4133: 'https://www.flsenate.gov/Laws/Statutes/2026/627.4133',
-  sb808: 'https://www.flsenate.gov/Session/Bill/2026/808',
-  oir2022: 'https://floir.gov/docs-sf/default-source/legislative-summary/2022-legislative-summary.pdf',
+  s7011: 'https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0627/Sections/0627.7011.html',
+  ibhsTb: 'https://fortifiedhome.org/wp-content/uploads/FH-2026-03-Redesignation-Eligibility-1.pdf',
+  ibhsFaq: 'https://fortifiedhome.org/wp-content/uploads/FH-2026-03-FAQ.pdf',
+  ibhsDes: 'https://fortifiedhome.org/designations/',
+  oir1802: 'https://floir.gov/docs-sf/property-casualty-libraries/product-review/all-forms/form-oir-1802-adopted-version-(no-watermark).pdf',
+  oirWind: 'https://www.floir.gov/consumers/wind-mitigation-resources',
+  citForm: 'https://www.citizensfla.com/-/20260319-uniform-mitigation-verification-inspection-form-changes',
   cit2513: 'https://securesupport.citizensfla.com/app/answers/detail/a_id/2513',
   cit2871: 'https://securesupport.citizensfla.com/app/answers/detail/a_id/2871',
-  citRoof: 'https://www.citizensfla.com/-/20230331-roof-rule-changes-1',
 };
 
 const en: PostTranslation = {
-  title: "Is Your Roof Too Old for Home Insurance? Florida's 15-Year Roof Rule",
-  metaTitle: "Florida's 15-Year Roof Rule for Home Insurance | M&K Agency",
+  title: 'Roof Age and FORTIFIED Documentation in Florida: What Proves Your Roof’s Age',
+  metaTitle: 'Florida Roof Age and FORTIFIED Documents | M&K Agency',
   description:
-    "Florida's 15-year roof rule, s. 627.7011(5): when an insurer can't refuse a home for roof age alone, how roof age is counted, and the 5-year inspection.",
+    'Which papers prove your roof’s age in Florida: permits, the OIR-B1-1802 wind mitigation form and FORTIFIED certificates, plus the 2027 shingle limit.',
   ogAlt:
-    'Illustration of a Florida house with an orange roof under a magnifying glass, a 15 years badge, an inspection checklist and a palm tree',
+    'Illustration of a Florida house with a shingle roof, a folder of roof documents, a calendar and a blue shield with a check mark',
   excerpt:
-    'Florida law limits when an insurer can refuse a homeowners policy solely because of roof age. How the 15-year rule works, how roof age is counted, and what Citizens and a roof deductible add.',
+    'Roof age comes up at every renewal. Which documents show when your roof was installed, what the wind mitigation form records, and what the FORTIFIED 15-year shingle limit from Jan. 1, 2027 means.',
   category: 'Homeowners insurance',
   body: [
     {
       type: 'p',
-      text: 'If you own a home in Florida City, Homestead or elsewhere in South Florida, roof age is one of the first questions at application and renewal time. Florida law does not stop insurers from looking at roofs, but **s. 627.7011(5), Florida Statutes**, limits when a [homeowners policy](/en/homeowners-insurance-florida-city) can be refused **solely because of roof age**. Here is how the rule reads in the 2026 statutes.',
+      text: 'If you own a home in Florida City or Homestead, roof age comes up at application and at every renewal. Florida’s roof-age rule has not changed this year, but the paperwork around it has: the state wind mitigation form was revised in April 2026, and on January 1, 2027 the FORTIFIED program starts a 15-year limit for homes with asphalt shingle roofs. Here is what proves your roof’s age for your [homeowners policy](/en/homeowners-insurance-florida-city).',
     },
     {
       type: 'callout',
       title: 'The short answer',
-      text: 'Roof **under 15 years old**: an insurer may not refuse to issue or renew a homeowners policy solely because of the roof’s age. Roof **15 years or older**: the insurer must let you get an inspection by an authorized inspector, at your expense, before requiring a new roof. If the inspection shows **at least 5 years of useful life remaining**, age alone can’t be the reason for a refusal. The rule applies to homeowners policies issued or renewed on or after **July 1, 2022**.',
+      text: 'Florida law counts roof age from the last **full** roof replacement. Keep the roofing permit, the paid contract and a current wind mitigation report (Form OIR-B1-1802). If your home is FORTIFIED with asphalt shingles, check your certificate: from **Jan. 1, 2027**, IBHS will not extend that designation past **15 years**. The limit covers the designation only; it is not a rule that the roof must be replaced.',
     },
-    { type: 'h2', text: 'Where the rule comes from' },
+    { type: 'h2', text: 'How Florida law counts roof age' },
     {
       type: 'p',
-      text: 'The protection was added in the May 2022 special session (SB 2-D, chapter 2022-268), as the Florida Office of Insurance Regulation notes in its 2022 legislative summary. A 2026 bill to extend it to all property insurance policies, **SB 808** (House companion HB 815), died in committee on March 13, 2026, so the rule in force is the 2026 text of s. 627.7011(5).',
-    },
-    { type: 'h2', text: 'The rule, step by step' },
-    {
-      type: 'ol',
-      items: [
-        '**Roof under 15 years.** An insurer may not refuse to issue or refuse to renew a homeowners policy on a residential structure solely because the roof is less than 15 years old (s. 627.7011(5)(b)).',
-        '**Roof 15 years or older.** Before requiring roof replacement as a condition of issuing or renewing the policy, the insurer must allow you to have the roof inspected by an authorized inspector. You pay for that inspection (s. 627.7011(5)(c)).',
-        '**The report decides.** If the authorized inspector’s report shows 5 years or more of useful life remaining, the insurer may not refuse to issue or renew solely because of roof age.',
-      ],
-    },
-    {
-      type: 'p',
-      text: 'Note the word **“solely.”** The section does not limit an insurer’s ability to reject or nonrenew for other lawful reasons (s. 627.7011(6)(c)), so a 10-year-old roof with active leaks can still be a problem. It also does not apply to mobile home policies (s. 627.7011(6)(b)).',
-    },
-    { type: 'h2', text: 'How roof age is counted' },
-    {
-      type: 'p',
-      text: 'Under s. 627.7011(5)(d), roof age runs from the last date on which **100 percent of the roof’s surface area** was built or replaced under the building code in effect at the time. If the roof was replaced in stages, the clock starts at the first partial replacement in the series that eventually covered the whole roof. Citizens takes a similar view: if the roof was not all replaced at once, it uses the age of the oldest part.',
-    },
-    {
-      type: 'p',
-      text: 'A roof fully replaced in 2011 turns 15 in 2026. In a newly built home, roof age starts with construction, one of the topics on our [new-construction home insurance](/en/new-construction-home-insurance-florida) page. Keep the final roofing permit and the paid contract; your building department’s permit records can also confirm the date.',
-    },
-    { type: 'h2', text: 'Who can inspect a roof that is 15 or older' },
-    {
-      type: 'p',
-      text: 'An “authorized inspector” must be **approved by the insurer** and be one of the following (s. 627.7011(5)(a)):',
+      text: 'Under [s. 627.7011(5)(d)](' + URL.s7011 + '), Florida Statutes, roof age runs from the last date on which 100 percent of the roof’s surface was built or replaced under the building code in effect at the time. If the roof was replaced in stages, the clock starts at the first partial replacement in the series that eventually covered the whole roof.',
     },
     {
       type: 'ul',
       items: [
-        'A home inspector licensed under s. 468.8314',
-        'A building code inspector certified under s. 468.607',
-        'A general, building or residential contractor licensed under s. 489.111, or a roofing contractor',
-        'A professional engineer licensed under s. 471.015 or architect licensed under s. 481.213',
-        'Any other person or entity the insurer recognizes as qualified to inspect a residential structure',
+        '**Roof under 15 years:** an insurer may not refuse to issue or renew a homeowners policy solely because of the roof’s age (s. 627.7011(5)(b)).',
+        '**Roof 15 years or older:** before requiring replacement, the insurer must let you have the roof inspected by an authorized inspector, at your expense. If the report shows at least 5 years of useful life remaining, age alone can’t be the reason for a refusal (s. 627.7011(5)(c)).',
       ],
     },
     {
       type: 'p',
-      text: 'Ask which inspectors and report formats the insurer accepts **before** you book. Citizens describes remaining useful life as a trained professional’s estimate based on the roof’s condition and signs of deterioration.',
+      text: 'The rule covers homeowners policies issued or renewed on or after July 1, 2022, but not mobile home policies, and insurers can still decline for other lawful reasons (s. 627.7011(6)). Without proof, the roof’s real age is hard to show.',
     },
-    { type: 'h2', text: 'Citizens’ own roof age limits' },
+    { type: 'h2', text: 'Documents that show when your roof was installed' },
+    {
+      type: 'ul',
+      items: [
+        '**Roofing permit and final inspection.** The permit application date and final approval are the strongest proof. Your city or county building department keeps permit records if you lost your copy.',
+        '**Paid contract and final invoice,** showing the address, full or partial replacement and the completion date.',
+        '**Product approval numbers** for the roof covering (Florida Building Code or Miami-Dade), often listed on the permit or contract.',
+        '**Photos** of each roof slope after the job and before each renewal.',
+        '**A current wind mitigation report** and, if you have one, **a FORTIFIED certificate**.',
+      ],
+    },
+    { type: 'h2', text: 'What the wind mitigation form records about your roof' },
     {
       type: 'p',
-      text: '**Citizens Property Insurance Corporation** sets its own eligibility rules for personal residential policies. Per its FAQ updated March 17, 2026, Citizens requires documentation of a full roof replacement for:',
+      text: 'The Florida Office of Insurance Regulation revised the Uniform Mitigation Verification Inspection Form, [OIR-B1-1802](' + URL.oir1802 + '), effective April 1, 2026. Question 4 lists every roof covering on the home, from shingle to tile and metal, with its permit application date, or its product approval number and the year of installation or replacement. If none of that can be verified, the inspector checks “no information provided for compliance.” A roofing permit application dated on or after March 1, 2002 is one way to show the covering meets the Florida Building Code.',
+    },
+    {
+      type: 'p',
+      text: 'At least one photo or document must back up each feature marked in questions 2 through 9. [OIR](' + URL.oirWind + ') says the form is valid for up to five years if the structure has no material changes, so get a new one after a reroof. [Citizens](' + URL.citForm + ') still accepts the older Rev. 01/12 form if it was completed within five years before April 1, 2026 and the home has not changed. More in our [wind mitigation guide](/en/blog/wind-mitigation-inspection-florida).',
+    },
+    { type: 'h2', text: 'FORTIFIED shingle roofs: the 15-year limit from Jan. 1, 2027' },
+    {
+      type: 'p',
+      text: 'FORTIFIED is a voluntary construction and re-roofing program of the Insurance Institute for Business & Home Safety (IBHS), not a state law. A [designation](' + URL.ibhsDes + ') is generally valid for five years and then renewed through re-designation. The certificate is issued to the property, not the owner, and shows a FORTIFIED ID number, the level and the expiration date.',
+    },
+    {
+      type: 'p',
+      text: 'IBHS [Technical Bulletin FH 2026-03](' + URL.ibhsTb + ') (Sept. 29, 2026) sets a limit for Roof, Silver and Gold homes when any required roof area has asphalt shingles, for applications submitted on or after January 1, 2027:',
     },
     {
       type: 'ul',
       items: [
-        'Homes with tile, slate, clay, concrete or metal roofs more than **50 years** old',
-        'Homes with shingle or other types of roofs more than **25 years** old',
-        'Mobile homes with roofs more than **25 years** old',
+        '**Shingles installed for the initial designation:** up to 15 years from that designation date (usually the first term plus two re-designations).',
+        '**Existing shingle roof with a documented installation date:** up to 15 years from that date.',
+        '**Existing shingle roof with an unknown date:** one term of up to five years, and no re-designation until the shingles are replaced.',
       ],
     },
     {
       type: 'p',
-      text: 'Exceptions apply: you can submit documentation showing at least five years of remaining useful life for underwriting review. Citizens’ March 31, 2023 agent bulletin, issued to comply with SB 2-D, raised that minimum from three to five years and says coverage for a qualifying roof is extended for up to five years, even if the inspection shows more. Have a Citizens policy and a take-out offer? See our [Citizens take-out guide](/en/blog/citizens-takeout-offer).',
+      text: 'Designations issued before 2027 keep their expiration dates; a late or early re-designation may be shorter than five years to stay within the limit. Per the [IBHS FAQ](' + URL.ibhsFaq + '), the limit does not set shingle service life or mean the roof must be replaced at 15 years, and the FORTIFIED upgrades keep protecting the home. Replacing the shingle areas to current requirements can start a new eligibility period. There is currently no similar time limit for metal or tile.',
     },
-    { type: 'h2', text: 'A separate roof deductible is a different rule' },
     {
       type: 'p',
-      text: 'Under s. 627.701(10), a personal residential policy may include a **separate roof deductible** of no more than the lesser of 2 percent of the Coverage A (dwelling) limit or 50 percent of the roof replacement cost. It does not apply to hurricane roof losses, a tree or other hazard that punctures the roof deck, repairs of less than half the roof, or a total loss under the valued policy law. To add one at renewal, the insurer must send a notice of change in policy terms and let you reject it on a state-approved form. Hurricane damage falls under the hurricane deductible; see our [wind deductible guide](/en/florida-home-insurance-wind-deductible).',
+      text: 'A valid certificate can support the roof and opening protection answers on the wind mitigation form. Only certificates issued by IBHS count. Other Jan. 1, 2027 dates are in our [2027 changes roundup](/en/blog/florida-insurance-changes-january-2027).',
     },
-    { type: 'h2', text: 'If you receive a nonrenewal notice' },
+    { type: 'h2', text: 'Roofs 15 years or older and Citizens' },
     {
       type: 'p',
-      text: 'For residential property policies, s. 627.4133(2)(b) requires written notice of nonrenewal, cancellation or termination **at least 120 days** before it takes effect, with the reason stated (shorter periods apply in listed cases, such as nonpayment). If the reason is roof age, compare it with the rule above and use that time to gather documents or schedule an inspection. Already filed a storm claim? See our [hurricane claim timeline](/en/blog/hurricane-claim-timeline-florida).',
+      text: 'If your roof is 15 or older, ask which inspectors the insurer accepts and make sure the report states remaining useful life in years. **Citizens Property Insurance Corporation** has its own limits: per its [FAQ updated March 17, 2026](' + URL.cit2513 + '), it requires proof of a full replacement for shingle and other roofs over 25 years old, tile, slate, clay, concrete or metal roofs over 50 years, and mobile home roofs over 25 years, unless documentation shows at least five years of remaining useful life. Citizens calls that a [trained professional’s estimate](' + URL.cit2871 + '). Weighing a take-out offer? See our [Citizens take-out guide](/en/blog/citizens-takeout-offer).',
     },
-    { type: 'h2', text: 'A checklist before your renewal' },
+    { type: 'h2', text: 'Your roof folder checklist' },
     {
       type: 'ol',
       items: [
-        'Find the date of the last full roof replacement (final permit, paid contract or permit records).',
-        'If the roof is 15 or older, ask which inspectors your insurer accepts and get a report that states remaining useful life in years.',
-        'Photograph each slope and fix documented problems such as leaks or damaged shingles or tiles.',
-        'After a reroof, update your wind mitigation report (Form OIR-B1-1802); see our [wind mitigation guide](/en/blog/wind-mitigation-inspection-florida) and the state’s [My Safe Florida Home program](/en/blog/my-safe-florida-home-2026).',
-        'Check your declarations page for a roof deductible, and talk with a licensed agent before the renewal date.',
+        'Get a copy of the final roofing permit if you don’t have one, and keep it with the contract and invoice.',
+        'Order a new wind mitigation report after any reroof or when yours is near five years old.',
+        'If your home is FORTIFIED, note the certificate’s expiration date and the shingle installation date.',
+        'Photograph each slope and fix leaks before renewal. Planning upgrades? Read about [My Safe Florida Home](/en/blog/my-safe-florida-home-2026), then review the folder with your agent before your [year-end renewal](/en/blog/year-end-homeowners-renewal-checklist-florida).',
       ],
     },
     { type: 'h2', text: 'Talk with M&K Agency' },
     {
       type: 'p',
-      text: 'M&K Agency is at 33550 S Dixie Hwy Ste 102, Florida City, FL 33034, open Monday to Friday 9 a.m. to 6 p.m. and Saturday by appointment. We can review your roof documents with you. Coverage and eligibility depend on the policy and each insurer’s underwriting, so talk with a licensed agent about your situation. [Request a quote](/en/quote) or call **(305) 859-3953**.',
+      text: 'M&K Agency is at 33550 S Dixie Hwy Ste 102, Florida City, FL 33034, open Monday to Friday 9 a.m. to 6 p.m. and Saturday by appointment. Bring your roof folder and we’ll review it with you in English, Spanish or Russian. Coverage and eligibility depend on the policy and each insurer’s underwriting, so talk with a licensed agent about your situation. [Request a quote](/en/quote) or call **(305) 859-3953**.',
     },
   ],
   faq: [
     {
-      q: 'My roof is 12 years old. Can an insurer refuse my homeowners policy because of it?',
-      a: 'Not because of its age alone. For homeowners policies issued or renewed on or after July 1, 2022, s. 627.7011(5)(b) bars refusing to issue or renew solely because the roof is less than 15 years old. The insurer can still consider the roof’s condition and other lawful reasons.',
+      q: 'Does the FORTIFIED 15-year limit mean my shingle roof must be replaced at 15 years?',
+      a: 'No. IBHS says the limit applies only to FORTIFIED designation eligibility and does not set shingle service life or require replacement at a particular age. Florida’s roof-age rule in s. 627.7011(5) is a separate state law.',
     },
     {
-      q: 'How is the 15-year rule different from Citizens’ 25- and 50-year limits?',
-      a: 'The 15-year rule is state law that limits refusals based on roof age alone. Citizens’ limits are its own eligibility rules: past 25 years for shingle roofs or 50 years for tile, metal and other hard roofs, it asks for proof of a full replacement or at least five years of remaining useful life.',
+      q: 'I don’t know when my shingle roof was installed. What can I do?',
+      a: 'Check permit records and any contractor paperwork from the purchase. Without a documented date, the wind mitigation inspector may mark “no information,” and an existing-roof FORTIFIED designation is limited to one term of up to five years.',
     },
     {
-      q: 'Does the roof-age rule apply to mobile homes?',
-      a: 'No. Section 627.7011(6)(b) says the section does not apply to mobile home policies. Citizens separately requires proof of a full roof replacement on mobile homes with roofs over 25 years old.',
+      q: 'Is a wind mitigation report the same as a FORTIFIED certificate?',
+      a: 'No. Form OIR-B1-1802 is a state form a qualified inspector completes to record wind-resistant features. A FORTIFIED certificate is issued by IBHS after its own evaluation, and a valid one can support several answers on the form.',
     },
   ],
   sources: [
-    { label: 'Florida Statutes s. 627.7011 (2026): homeowners policies, roof age, authorized inspector (subsections 5 and 6)', url: URL.s7011 },
-    { label: 'Florida Statutes s. 627.701 (2026): separate roof deductible (subsection 10)', url: URL.s701 },
-    { label: 'Florida Statutes s. 627.4133 (2026): 120-day notice of nonrenewal or cancellation (subsection 2)', url: URL.s4133 },
-    { label: 'Florida Senate: SB 808 (2026), Roofing Requirements for Property Insurance, died in committee March 13, 2026', url: URL.sb808 },
-    { label: 'Florida Office of Insurance Regulation: 2022 Legislative Summary (SB 2-D, ch. 2022-268)', url: URL.oir2022 },
+    { label: 'Florida Statutes s. 627.7011 (2026): roof age, authorized inspector, how roof age is counted (subsections 5 and 6)', url: URL.s7011 },
+    { label: 'IBHS: FORTIFIED Technical Bulletin FH 2026-03, re-designation eligibility for asphalt shingle roofs (Sept. 29, 2026)', url: URL.ibhsTb },
+    { label: 'IBHS: FAQ on Technical Bulletin FH 2026-03', url: URL.ibhsFaq },
+    { label: 'IBHS FORTIFIED: designations and re-designation', url: URL.ibhsDes },
+    { label: 'Florida Office of Insurance Regulation: Form OIR-B1-1802 (Rev. 04/26), Uniform Mitigation Verification Inspection Form', url: URL.oir1802 },
+    { label: 'Florida Office of Insurance Regulation: Wind Mitigation Resources', url: URL.oirWind },
+    { label: 'Citizens Property Insurance: Uniform Mitigation Verification Inspection Form changes (Mar. 19, 2026)', url: URL.citForm },
     { label: 'Citizens Property Insurance: roof age requirements for personal residential policies (Answer ID 2513, updated Mar. 17, 2026)', url: URL.cit2513 },
-    { label: 'Citizens Property Insurance: Roof Rule Changes, Personal Lines bulletin (Mar. 31, 2023)', url: URL.citRoof },
     { label: 'Citizens Property Insurance: how the remaining useful life of a roof is determined (Answer ID 2871)', url: URL.cit2871 },
   ],
 };
 
 const es: PostTranslation = {
-  title: '¿Su techo es demasiado viejo para el seguro de casa? La regla de los 15 años en Florida',
-  metaTitle: 'Regla de los 15 años del techo en Florida | M&K Agency',
+  title: 'Edad del techo y documentos FORTIFIED en Florida: qué papeles prueban la edad de su techo',
+  metaTitle: 'Edad del techo y documentos FORTIFIED en Florida | M&K Agency',
   description:
-    'La regla de los 15 años del techo en Florida (s. 627.7011): cuándo no pueden negarle el seguro de casa solo por la edad del techo y qué hacer si es mayor.',
+    'Qué papeles prueban la edad de su techo en Florida: permisos, el formulario OIR-B1-1802 y el certificado FORTIFIED, más el límite de 2027 para tejas asfálticas.',
   ogAlt:
-    'Ilustración de una casa en Florida con techo naranja bajo una lupa, un distintivo de 15 años, una lista de inspección y una palmera',
+    'Ilustración de una casa de Florida con techo de tejas asfálticas, una carpeta de documentos del techo, un calendario y un escudo azul con una marca de verificación',
   excerpt:
-    'La ley de Florida limita cuándo una aseguradora puede negarle una póliza de casa solo por la edad del techo. Cómo funciona la regla de los 15 años, cómo se cuenta la edad y qué añaden Citizens y el deducible de techo.',
+    'La edad del techo sale en cada renovación. Qué documentos prueban cuándo se instaló, qué anota el formulario de mitigación de viento y qué significa el límite FORTIFIED de 15 años desde el 1 de enero de 2027.',
   category: 'Seguro de casa',
   body: [
     {
       type: 'p',
-      text: 'En el sur de Florida, la edad del techo es de lo primero que le preguntan al pedir o renovar el seguro. La ley no impide que las aseguradoras evalúen el techo, pero el **artículo 627.7011(5) de los Estatutos de Florida** limita cuándo pueden negarle una [póliza de seguro de casa](/es/homeowners-insurance-florida-city) **solo por la edad del techo**. Así se lee la regla en los estatutos de 2026.',
+      text: 'Si tiene casa en Florida City o Homestead, le preguntarán la edad del techo al pedir el seguro y en cada renovación. La regla no cambió este año, pero sí los papeles: el formulario estatal de mitigación de viento se actualizó en abril de 2026 y, desde el 1 de enero de 2027, el programa FORTIFIED aplica un límite de 15 años a las casas con tejas asfálticas. Veamos qué prueba la edad del techo para su [póliza de casa](/es/homeowners-insurance-florida-city).',
     },
     {
       type: 'callout',
       title: 'En resumen',
-      text: 'Techo de **menos de 15 años**: la aseguradora no puede negarse a emitir ni a renovar una póliza de homeowners solo por la edad del techo. Techo de **15 años o más**: antes de exigirle un techo nuevo, debe permitirle una inspección por un inspector autorizado, que usted paga. Si el informe indica **al menos 5 años de vida útil restante**, la edad sola no basta para negarle la póliza. Aplica a pólizas de homeowners emitidas o renovadas desde el **1 de julio de 2022**.',
+      text: 'La ley de Florida cuenta la edad del techo desde el último reemplazo **completo**. Guarde el permiso, el contrato y un informe de mitigación vigente (OIR-B1-1802). Si su casa es FORTIFIED con tejas asfálticas, revise el certificado: desde el **1 de enero de 2027**, IBHS no extenderá esa designación más allá de **15 años**. El límite se refiere solo a la designación; no obliga a cambiar el techo.',
     },
-    { type: 'h2', text: 'De dónde sale la regla' },
+    { type: 'h2', text: 'Cómo cuenta la ley de Florida la edad del techo' },
     {
       type: 'p',
-      text: 'Se aprobó en la sesión especial de mayo de 2022 (SB 2-D, capítulo 2022-268), según el resumen legislativo de la Oficina de Regulación de Seguros de Florida (OIR). El **SB 808** de 2026 (gemelo del HB 815) quería extenderla a todas las pólizas de propiedad, pero murió en comisión el 13 de marzo de 2026.',
-    },
-    { type: 'h2', text: 'La regla, paso a paso' },
-    {
-      type: 'ol',
-      items: [
-        '**Techo de menos de 15 años.** La aseguradora no puede negarse a emitir ni a renovar una póliza de homeowners solo porque el techo tenga menos de 15 años (s. 627.7011(5)(b)).',
-        '**Techo de 15 años o más.** Antes de exigir el cambio del techo como condición para emitir o renovar, debe permitirle una inspección por un inspector autorizado, a su costo (s. 627.7011(5)(c)).',
-        '**Manda el informe.** Si el inspector autorizado determina que al techo le quedan 5 años o más de vida útil, la aseguradora no puede negarse a emitir ni a renovar solo por la edad.',
-      ],
-    },
-    {
-      type: 'p',
-      text: 'Fíjese en la palabra **“solo”**. El artículo no limita el derecho de la aseguradora a rechazar o no renovar por otras razones legales (s. 627.7011(6)(c)): un techo de 10 años con goteras puede seguir siendo un problema. Tampoco se aplica a pólizas de casas móviles (s. 627.7011(6)(b)).',
-    },
-    { type: 'h2', text: 'Cómo se cuenta la edad del techo' },
-    {
-      type: 'p',
-      text: 'Según el s. 627.7011(5)(d), la edad se cuenta desde la última fecha en que se construyó o reemplazó el **100 % de la superficie del techo** conforme al código de construcción vigente en ese momento. Si se cambió por partes, el conteo empieza con el primer reemplazo parcial de la serie que terminó cubriendo todo el techo. Citizens aplica un criterio parecido: si no se cambió todo a la vez, toma la edad de la parte más antigua.',
-    },
-    {
-      type: 'p',
-      text: 'Un techo cambiado por completo en 2011 cumple 15 años en 2026. En una casa recién construida, la edad del techo empieza con la construcción (vea [seguro para casas de nueva construcción](/es/new-construction-home-insurance-florida)). Guarde el permiso final y el contrato pagado; los registros de permisos de su ciudad o condado también confirman la fecha.',
-    },
-    { type: 'h2', text: 'Quién puede inspeccionar un techo de 15 años o más' },
-    {
-      type: 'p',
-      text: 'El “inspector autorizado” debe estar **aprobado por la aseguradora** y ser uno de estos (s. 627.7011(5)(a)):',
+      text: 'Según la [sección 627.7011(5)(d)](' + URL.s7011 + ') de los Estatutos de Florida, la edad se cuenta desde la última fecha en que se construyó o reemplazó el 100 % del techo conforme al código vigente en ese momento. Si se cambió por partes, cuenta desde el primer reemplazo parcial de la serie que cubrió todo el techo.',
     },
     {
       type: 'ul',
       items: [
-        'Inspector de viviendas con licencia (s. 468.8314)',
-        'Inspector de código de construcción certificado (s. 468.607)',
-        'Contratista general, de edificación o residencial con licencia (s. 489.111), o contratista de techos',
-        'Ingeniero (s. 471.015) o arquitecto (s. 481.213) con licencia',
-        'Otra persona o entidad que la aseguradora reconozca como capacitada para inspeccionar una vivienda',
+        '**Menos de 15 años:** la aseguradora no puede negarse a emitir o renovar la póliza solo por la edad del techo (s. 627.7011(5)(b)).',
+        '**15 años o más:** antes de exigir el reemplazo, debe permitirle una inspección por un inspector autorizado, a su cargo. Si el informe muestra al menos 5 años de vida útil restante, la edad sola no justifica un rechazo (s. 627.7011(5)(c)).',
       ],
     },
     {
       type: 'p',
-      text: 'Pregunte qué inspectores y formato de informe acepta la aseguradora **antes** de pedir la cita. Citizens describe la vida útil restante como la estimación de un profesional capacitado según el estado del techo.',
+      text: 'Rige para pólizas emitidas o renovadas desde el 1 de julio de 2022, no para casas móviles, y no impide rechazos por otros motivos legales (s. 627.7011(6)). Sin pruebas, es difícil demostrar la edad real del techo.',
     },
-    { type: 'h2', text: 'Los límites de edad propios de Citizens' },
+    { type: 'h2', text: 'Documentos que prueban cuándo se instaló el techo' },
+    {
+      type: 'ul',
+      items: [
+        '**Permiso de techo e inspección final:** la mejor prueba. Si perdió su copia, el departamento de construcción de su ciudad o condado guarda el registro.',
+        '**Contrato pagado y factura final,** con la dirección, el alcance (total o parcial) y la fecha de terminación.',
+        '**Números de aprobación del producto** (Florida o Miami-Dade), que suelen figurar en el permiso o el contrato.',
+        '**Fotos** del techo al terminar la obra y antes de renovar.',
+        '**Un informe de mitigación de viento vigente** y, si lo tiene, **el certificado FORTIFIED**.',
+      ],
+    },
+    { type: 'h2', text: 'Qué anota el formulario de mitigación de viento sobre el techo' },
     {
       type: 'p',
-      text: '**Citizens Property Insurance Corporation** tiene sus propias reglas de elegibilidad para pólizas residenciales personales. Según sus preguntas frecuentes, actualizadas el 17 de marzo de 2026, pide prueba de un cambio completo del techo en:',
+      text: 'La Oficina de Regulación de Seguros de Florida (OIR) actualizó el formulario [OIR-B1-1802](' + URL.oir1802 + ') con vigencia desde el 1 de abril de 2026. La pregunta 4 recoge cada cubierta del techo con la fecha de solicitud del permiso, o con el número de aprobación del producto y el año de instalación o reemplazo. Si nada se puede verificar, el inspector marca “sin información para comprobar el cumplimiento”. Un permiso solicitado desde el 1 de marzo de 2002 es una forma de mostrar que la cubierta cumple el código de Florida.',
+    },
+    {
+      type: 'p',
+      text: 'Cada característica marcada en las preguntas 2 a 9 necesita una foto o documento. Según la [OIR](' + URL.oirWind + '), el formulario vale hasta cinco años si la casa no tiene cambios importantes, así que pida uno nuevo después de cambiar el techo. [Citizens](' + URL.citForm + ') sigue aceptando la versión anterior (Rev. 01/12) si se hizo dentro de los cinco años previos al 1 de abril de 2026 y la casa no cambió. Más en nuestra [guía de mitigación de viento](/es/blog/wind-mitigation-inspection-florida).',
+    },
+    { type: 'h2', text: 'Techos FORTIFIED de tejas asfálticas: el límite de 15 años desde 2027' },
+    {
+      type: 'p',
+      text: 'FORTIFIED es un programa voluntario de construcción y reemplazo de techos del Insurance Institute for Business & Home Safety (IBHS), no una ley estatal. La [designación](' + URL.ibhsDes + ') suele valer cinco años y luego se renueva. El certificado es de la propiedad e indica el nivel y la fecha de vencimiento.',
+    },
+    {
+      type: 'p',
+      text: 'El [boletín técnico FH 2026-03](' + URL.ibhsTb + ') de IBHS (29 de septiembre de 2026) fija un límite para las casas Roof, Silver y Gold cuando alguna parte requerida del techo tiene tejas asfálticas, en solicitudes presentadas desde el 1 de enero de 2027:',
     },
     {
       type: 'ul',
       items: [
-        'Casas con techo de teja, pizarra, barro, concreto o metal de más de **50 años**',
-        'Casas con techo de shingle (tejas asfálticas) u otros materiales de más de **25 años**',
-        'Casas móviles con techo de más de **25 años**',
+        '**Tejas instaladas para la primera designación:** hasta 15 años desde esa fecha (normalmente el primer plazo y dos renovaciones).',
+        '**Techo existente con fecha de instalación documentada:** hasta 15 años desde esa fecha.',
+        '**Techo existente sin fecha conocida:** un solo plazo de hasta cinco años y ninguna renovación hasta cambiar las tejas.',
       ],
     },
     {
       type: 'p',
-      text: 'Hay excepciones: puede presentar prueba de que al techo le quedan al menos cinco años de vida útil. Un boletín de Citizens del 31 de marzo de 2023 subió ese mínimo de tres a cinco años y extiende la cobertura de un techo que califica hasta cinco años, aunque la inspección muestre más.',
+      text: 'Las designaciones emitidas antes de 2027 conservan su vencimiento; una renovación tardía o anticipada puede ser más corta para no pasar del límite. Según las [preguntas frecuentes de IBHS](' + URL.ibhsFaq + '), el límite no fija la vida útil de las tejas ni obliga a cambiar el techo, y las mejoras FORTIFIED siguen protegiendo la casa. Cambiar las tejas según los requisitos actuales puede abrir un nuevo período. No hay un límite parecido para techos de metal o de teja de barro o concreto.',
     },
-    { type: 'h2', text: 'El deducible de techo es otra regla' },
     {
       type: 'p',
-      text: 'El s. 627.701(10) permite que una póliza residencial personal tenga un **deducible separado de techo** que no supere el menor de dos montos: el 2 % del límite de la Cobertura A (la vivienda) o el 50 % del costo de reemplazar el techo. No se aplica a daños al techo por huracán, a un árbol u otro peligro que perfore la base del techo, a reparaciones de menos de la mitad del techo ni a pérdidas totales bajo la ley de póliza valorada. Para agregarlo al renovar, la aseguradora debe avisarle del cambio y dejarle rechazarlo con un formulario aprobado por el estado. Para huracanes, vea nuestra [guía del deducible de viento](/es/florida-home-insurance-wind-deductible).',
+      text: 'Un certificado válido puede respaldar las respuestas sobre el techo y la protección de aberturas en el formulario de mitigación. Solo cuentan los certificados emitidos por IBHS. Otras fechas del 1 de enero de 2027 están en nuestro [resumen de cambios de 2027](/es/blog/florida-insurance-changes-january-2027).',
     },
-    { type: 'h2', text: 'Si le llega un aviso de no renovación' },
+    { type: 'h2', text: 'Techos de 15 años o más y Citizens' },
     {
       type: 'p',
-      text: 'En pólizas de propiedad residencial, el s. 627.4133(2)(b) exige un aviso por escrito de no renovación, cancelación o terminación **al menos 120 días** antes, con el motivo (hay plazos más cortos en casos concretos, como la falta de pago). Si el motivo es la edad del techo, use ese tiempo para reunir documentos o pedir una inspección. ¿Ya tiene un reclamo por tormenta? Vea nuestra [cronología de reclamos por huracán](/es/blog/hurricane-claim-timeline-florida).',
+      text: 'Si su techo tiene 15 años o más, pregunte qué inspectores acepta la aseguradora y pida que el informe indique la vida útil restante en años. **Citizens Property Insurance Corporation** tiene sus propios límites: según su [respuesta actualizada el 17 de marzo de 2026](' + URL.cit2513 + '), pide prueba de reemplazo completo si el techo de tejas asfálticas u otro material tiene más de 25 años, si el de teja, pizarra, barro, concreto o metal tiene más de 50, o si el de una casa móvil pasa de 25, salvo que se documenten al menos cinco años de vida útil restante. Citizens la define como la [estimación de un profesional capacitado](' + URL.cit2871 + '). Si recibió una oferta de take-out, lea nuestra [guía](/es/blog/citizens-takeout-offer).',
     },
-    { type: 'h2', text: 'Lista de pasos antes de renovar' },
+    { type: 'h2', text: 'Su carpeta del techo, paso a paso' },
     {
       type: 'ol',
       items: [
-        'Busque la fecha del último cambio completo del techo.',
-        'Si el techo tiene 15 años o más, pregunte qué inspectores acepta su aseguradora y pida un informe con la vida útil restante en años.',
-        'Tome fotos del techo y repare los problemas documentados, como goteras.',
-        'Después de cambiar el techo, actualice la inspección de mitigación de viento (formulario OIR-B1-1802) y vea si califica para el programa estatal [My Safe Florida Home](/es/blog/my-safe-florida-home-2026).',
-        'Revise si su página de declaraciones tiene un deducible de techo y hable con un agente con licencia antes de la renovación.',
+        'Consiga copia del permiso final y guárdela con el contrato y la factura.',
+        'Pida un informe de mitigación nuevo tras cambiar el techo o cuando el suyo se acerque a los cinco años.',
+        'Si su casa es FORTIFIED, anote el vencimiento del certificado y la fecha de las tejas.',
+        'Fotografíe el techo y repare filtraciones antes de renovar. Si planea mejoras, vea [My Safe Florida Home](/es/blog/my-safe-florida-home-2026), y revise la carpeta con su agente antes de la [renovación de fin de año](/es/blog/year-end-homeowners-renewal-checklist-florida).',
       ],
     },
     { type: 'h2', text: 'Hable con M&K Agency' },
     {
       type: 'p',
-      text: 'M&K Agency está en 33550 S Dixie Hwy Ste 102, Florida City, FL 33034, de lunes a viernes de 9 a. m. a 6 p. m. y los sábados con cita. Revisamos con usted los documentos del techo. La cobertura depende de la póliza y de cada aseguradora; consulte su caso con un agente con licencia. [Pida una cotización](/es/quote) o llame al **(305) 859-3953**; le atendemos en español.',
+      text: 'M&K Agency está en 33550 S Dixie Hwy Ste 102, Florida City, FL 33034, de lunes a viernes de 9 a.m. a 6 p.m. y los sábados con cita. Traiga su carpeta y la revisamos juntos en español, inglés o ruso. La cobertura y la elegibilidad dependen de la póliza y de cada aseguradora; consulte su caso con un agente con licencia. [Pida una cotización](/es/quote) o llame al **(305) 859-3953**.',
     },
   ],
   faq: [
     {
-      q: 'Mi techo tiene 12 años. ¿Me pueden negar el seguro de casa por eso?',
-      a: 'No solo por la edad. En pólizas de homeowners emitidas o renovadas desde el 1 de julio de 2022, el s. 627.7011(5)(b) prohíbe negarse a emitir o renovar solo porque el techo tenga menos de 15 años. Sí pueden considerar el estado del techo.',
+      q: '¿El límite FORTIFIED de 15 años significa que debo cambiar mi techo de tejas asfálticas a los 15 años?',
+      a: 'No. Según IBHS, el límite afecta solo a la designación FORTIFIED; no fija la vida útil de las tejas ni exige cambiarlas a cierta edad. La sección 627.7011(5) es una ley estatal aparte.',
     },
     {
-      q: '¿En qué se diferencia la regla de 15 años de los límites de 25 y 50 años de Citizens?',
-      a: 'La regla de 15 años es ley estatal y limita los rechazos basados solo en la edad del techo. Los límites de Citizens son sus propias reglas: con más de 25 años en techos de shingle, o de 50 en teja, metal y otros materiales duros, pide prueba de un cambio completo o de al menos cinco años de vida útil restante.',
+      q: 'No sé cuándo se instaló mi techo de tejas asfálticas. ¿Qué hago?',
+      a: 'Revise el registro de permisos y los papeles del contratista que recibió al comprar. Sin fecha documentada, el inspector puede marcar “sin información” y una designación FORTIFIED de techo existente se limita a un plazo de hasta cinco años.',
     },
     {
-      q: '¿La regla aplica a casas móviles?',
-      a: 'No. El s. 627.7011(6)(b) dice que el artículo no se aplica a pólizas de casas móviles. Citizens, por su parte, pide prueba de un cambio completo del techo en casas móviles con techo de más de 25 años.',
+      q: '¿El informe de mitigación de viento es lo mismo que un certificado FORTIFIED?',
+      a: 'No. El OIR-B1-1802 es un formulario estatal que llena un inspector calificado. El certificado FORTIFIED lo emite IBHS tras su propia evaluación, y uno válido puede respaldar varias respuestas del formulario.',
     },
   ],
   sources: [
-    { label: 'Estatutos de Florida, s. 627.7011 (2026): pólizas de homeowners, edad del techo, inspector autorizado (apartados 5 y 6)', url: URL.s7011 },
-    { label: 'Estatutos de Florida, s. 627.701 (2026): deducible separado de techo (apartado 10)', url: URL.s701 },
-    { label: 'Estatutos de Florida, s. 627.4133 (2026): aviso de 120 días de no renovación o cancelación (apartado 2)', url: URL.s4133 },
-    { label: 'Senado de Florida: SB 808 (2026), requisitos de techos en seguros de propiedad; murió en comisión el 13 de marzo de 2026', url: URL.sb808 },
-    { label: 'Oficina de Regulación de Seguros de Florida (OIR): resumen legislativo 2022 (SB 2-D, cap. 2022-268)', url: URL.oir2022 },
-    { label: 'Citizens Property Insurance: requisitos de edad del techo en pólizas residenciales personales (Answer ID 2513, actualizada el 17 de marzo de 2026)', url: URL.cit2513 },
-    { label: 'Citizens Property Insurance: Roof Rule Changes, boletín para agentes (31 de marzo de 2023)', url: URL.citRoof },
-    { label: 'Citizens Property Insurance: cómo se determina la vida útil restante del techo (Answer ID 2871)', url: URL.cit2871 },
+    { label: 'Estatutos de Florida, s. 627.7011 (2026): edad del techo, inspector autorizado, cálculo de la edad (incisos 5 y 6)', url: URL.s7011 },
+    { label: 'IBHS: boletín técnico FORTIFIED FH 2026-03 sobre techos de tejas asfálticas (29 de septiembre de 2026, en inglés)', url: URL.ibhsTb },
+    { label: 'IBHS: preguntas frecuentes sobre el boletín FH 2026-03 (en inglés)', url: URL.ibhsFaq },
+    { label: 'IBHS FORTIFIED: designaciones y renovación (en inglés)', url: URL.ibhsDes },
+    { label: 'Oficina de Regulación de Seguros de Florida: formulario OIR-B1-1802 (Rev. 04/26)', url: URL.oir1802 },
+    { label: 'Oficina de Regulación de Seguros de Florida: recursos de mitigación de viento (en inglés)', url: URL.oirWind },
+    { label: 'Citizens Property Insurance: cambios en el formulario de verificación de mitigación (19 de marzo de 2026, en inglés)', url: URL.citForm },
+    { label: 'Citizens Property Insurance: requisitos de edad del techo (Answer ID 2513, actualizado el 17 de marzo de 2026, en inglés)', url: URL.cit2513 },
+    { label: 'Citizens Property Insurance: cómo se determina la vida útil restante del techo (Answer ID 2871, en inglés)', url: URL.cit2871 },
   ],
 };
 
 const ru: PostTranslation = {
-  title: 'Крыша слишком старая для страховки дома? Правило 15 лет во Флориде',
-  metaTitle: 'Возраст крыши и страховка дома во Флориде | M&K Agency',
+  title: 'Возраст крыши и документы FORTIFIED во Флориде: чем подтвердить, сколько лет вашей крыше',
+  metaTitle: 'Возраст крыши и документы FORTIFIED во Флориде | M&K Agency',
   description:
-    'Правило 15 лет во Флориде (s. 627.7011): когда страховщик не вправе отказать из-за одного лишь возраста крыши, как его считают и что даёт инспекция.',
+    'Какие бумаги подтверждают возраст крыши во Флориде: разрешение, форма OIR-B1-1802, сертификат FORTIFIED и лимит 15 лет для битумной черепицы с 2027 года.',
   ogAlt:
-    'Иллюстрация: дом во Флориде с оранжевой крышей под лупой, значок «15 лет», чек-лист инспекции и пальма',
+    'Иллюстрация: дом во Флориде с крышей из битумной черепицы, папка с документами на крышу, календарь и синий щит с галочкой',
   excerpt:
-    'Закон Флориды ограничивает отказы в страховке дома из-за одного лишь возраста крыши. Как работает правило 15 лет, как считают возраст крыши и что добавляют правила Citizens и отдельная франшиза на крышу.',
+    'О возрасте крыши спрашивают при каждом продлении. Какие документы подтверждают дату установки, что записывают в форму ветровой митигации и что значит 15-летний лимит FORTIFIED с 1 января 2027 года.',
   category: 'Страхование дома',
   body: [
     {
       type: 'p',
-      text: 'Если у вас дом во Florida City, Homestead или в любом другом районе Южной Флориды, возраст крыши — один из первых вопросов, которые задают при оформлении и продлении страховки. Закон не запрещает страховщикам оценивать крышу, но **статья 627.7011(5) Florida Statutes** ограничивает случаи, когда в [страховке дома (homeowners)](/ru/homeowners-insurance-florida-city) могут отказать **только из-за возраста крыши**. Разберём, как это правило звучит в редакции законов 2026 года и как подготовиться к следующему продлению.',
+      text: 'Если у вас дом во Флорида-Сити, Хомстеде или в другом городе Южной Флориды, о возрасте крыши спросят и при оформлении полиса, и при каждом продлении. Само правило в этом году не менялось, а вот документы вокруг него — да: в апреле 2026 года обновили государственную форму ветровой митигации, а с 1 января 2027 года программа FORTIFIED вводит 15-летний лимит для домов с битумной черепицей (asphalt shingles). Разберём, чем подтвердить возраст крыши для [страховки дома](/ru/homeowners-insurance-florida-city).',
     },
     {
       type: 'callout',
       title: 'Коротко',
-      text: 'Крыше **меньше 15 лет** — страховщик не может отказать в выдаче или продлении полиса homeowners только из-за её возраста. Крыше **15 лет и больше** — прежде чем требовать новую крышу, страховщик обязан дать вам провести инспекцию у уполномоченного инспектора (за ваш счёт). Если в отчёте указано, что крыше осталось служить **не менее 5 лет**, один лишь возраст не может быть причиной отказа. Правило действует для полисов homeowners, выданных или продлённых **начиная с 1 июля 2022 года**.',
+      text: 'По закону Флориды возраст крыши считают с последней **полной** замены. Храните разрешение (permit), оплаченный договор и действующий отчёт о ветровой митигации (форма OIR-B1-1802). Если дом сертифицирован по FORTIFIED и покрыт битумной черепицей, проверьте сертификат: **с 1 января 2027 года** IBHS не будет продлевать такую сертификацию дольше **15 лет**. Лимит касается только статуса FORTIFIED и не обязывает менять крышу.',
     },
-    { type: 'h2', text: 'Откуда взялось правило' },
+    { type: 'h2', text: 'Как закон Флориды считает возраст крыши' },
     {
       type: 'p',
-      text: 'Эту защиту приняли на специальной сессии в мае 2022 года (закон SB 2-D, глава 2022-268); Управление по регулированию страхования Флориды (OIR) описывает её в своём обзоре законодательства за 2022 год. В 2026 году внесли законопроект **SB 808** (и его аналог в Палате представителей HB 815), который распространил бы правило с полисов homeowners на все полисы страхования имущества, но он так и не вышел из комитета: 13 марта 2026 года его рассмотрение прекратилось. Поэтому сейчас действует правило в редакции 2026 года статьи 627.7011(5).',
-    },
-    { type: 'h2', text: 'Правило по шагам' },
-    {
-      type: 'ol',
-      items: [
-        '**Крыше меньше 15 лет.** Страховщик не вправе отказать в выдаче или продлении полиса homeowners на жилой дом только потому, что крыше меньше 15 лет (s. 627.7011(5)(b)).',
-        '**Крыше 15 лет и больше.** Прежде чем ставить замену крыши условием выдачи или продления полиса, страховщик обязан разрешить вам инспекцию у уполномоченного инспектора. Оплачиваете её вы (s. 627.7011(5)(c)).',
-        '**Решает отчёт.** Если уполномоченный инспектор указал, что крыше осталось служить 5 лет или больше, страховщик не вправе отказать в выдаче или продлении только из-за её возраста.',
-      ],
-    },
-    {
-      type: 'p',
-      text: 'Обратите внимание на слово **«только»**. Статья не ограничивает право страховщика отказать или не продлить полис по другим законным причинам (s. 627.7011(6)(c)). Десятилетняя крыша с протечками всё равно может стать проблемой. Кроме того, статья не применяется к полисам на передвижные дома (mobile home, s. 627.7011(6)(b)).',
-    },
-    { type: 'h2', text: 'Как считают возраст крыши' },
-    {
-      type: 'p',
-      text: 'По s. 627.7011(5)(d) возраст крыши отсчитывают с последней даты, когда **100 % её площади** было построено или заменено по строительному кодексу, действовавшему в тот момент. Если крышу меняли частями, отсчёт идёт с первой частичной замены в той серии работ, которая в итоге охватила всю крышу. Ремонт одного ската не делает крышу «новой». У Citizens похожий подход: если крышу меняли не целиком за один раз, возраст определяют по самой старой её части.',
-    },
-    {
-      type: 'p',
-      text: 'Арифметика простая: крыша, полностью заменённая в 2011 году, в 2026-м достигает 15 лет. У только что построенного дома возраст крыши отсчитывается от постройки — об этом есть раздел на нашей странице о [страховании новостроек](/ru/new-construction-home-insurance-florida). Храните финальный permit на крышу и оплаченный договор вместе со страховыми документами. Дату также можно подтвердить по архиву разрешений строительного департамента вашего города или округа.',
-    },
-    { type: 'h2', text: 'Кто может проверить крышу старше 15 лет' },
-    {
-      type: 'p',
-      text: 'Закон называет «уполномоченным инспектором» (authorized inspector) специалиста, **одобренного страховщиком**, который при этом является одним из следующих (s. 627.7011(5)(a)):',
+      text: 'Согласно [ст. 627.7011(5)(d)](' + URL.s7011 + ') Законов Флориды, возраст крыши отсчитывают от последней даты, когда 100% её поверхности были построены или заменены по действовавшим тогда нормам. Если крышу меняли частями, отсчёт идёт от первой частичной замены в той серии работ, которая в итоге охватила всю крышу.',
     },
     {
       type: 'ul',
       items: [
-        'лицензированный инспектор жилья (home inspector) по s. 468.8314',
-        'сертифицированный инспектор строительного кодекса по s. 468.607',
-        'лицензированный генеральный, строительный или жилищный подрядчик по s. 489.111 либо кровельный подрядчик',
-        'лицензированный инженер (s. 471.015) или архитектор (s. 481.213)',
-        'другое лицо или компания, которых страховщик признаёт достаточно квалифицированными для общей инспекции жилого дома',
+        '**Крыше меньше 15 лет:** страховщик не вправе отказать в выдаче или продлении полиса homeowners только из-за её возраста (ст. 627.7011(5)(b)).',
+        '**Крыше 15 лет и больше:** прежде чем требовать замену, страховщик обязан дать вам провести осмотр у уполномоченного инспектора за ваш счёт. Если в отчёте указано не менее 5 лет оставшегося срока службы, один лишь возраст не может быть причиной отказа (ст. 627.7011(5)(c)).',
       ],
     },
     {
       type: 'p',
-      text: 'Раз инспектора должен одобрить страховщик, **до** записи уточните у компании или у своего агента, каких инспекторов и какой формат отчёта они принимают, и проследите, чтобы в отчёте был указан оставшийся срок службы в годах. Citizens описывает оставшийся срок службы как оценку опытного специалиста отрасли — по общему состоянию крыши и признакам износа.',
+      text: 'Правило действует для полисов homeowners, выданных или продлённых с 1 июля 2022 года, но не для мобильных домов, и страховщик может отказать по другим законным причинам (ст. 627.7011(6)). Без документов трудно доказать, сколько лет крыше на самом деле.',
     },
-    { type: 'h2', text: 'Собственные возрастные пороги Citizens' },
+    { type: 'h2', text: 'Какие документы подтверждают дату установки крыши' },
+    {
+      type: 'ul',
+      items: [
+        '**Разрешение на кровельные работы и финальная инспекция.** Дата заявки на permit и итоговое одобрение — самое надёжное доказательство. Если копия потерялась, записи есть в строительном департаменте города или округа.',
+        '**Оплаченный договор и итоговый счёт** с адресом, объёмом работ (полная или частичная замена) и датой окончания.',
+        '**Номера сертификации материала** (Florida Building Code или Miami-Dade) — их обычно указывают в разрешении или договоре.',
+        '**Фотографии** каждого ската после работ и перед каждым продлением.',
+        '**Действующий отчёт о ветровой митигации** и, если есть, **сертификат FORTIFIED**.',
+      ],
+    },
+    { type: 'h2', text: 'Что записывают о крыше в форму ветровой митигации' },
     {
       type: 'p',
-      text: 'У **Citizens Property Insurance Corporation** есть свои правила допуска для личных жилых полисов. Согласно её справочному разделу (обновлён 17 марта 2026 года), Citizens требует документ о полной замене крыши, если:',
+      text: 'Управление по регулированию страхования Флориды (OIR) обновило форму [OIR-B1-1802](' + URL.oir1802 + '), новая редакция действует с 1 апреля 2026 года. В вопросе 4 инспектор перечисляет все покрытия крыши — от битумной черепицы до керамической и металла — с датой заявки на разрешение либо с номером сертификации материала и годом установки или замены. Если ничего подтвердить нельзя, он отмечает «нет информации для подтверждения соответствия». Заявка на кровельное разрешение, поданная 1 марта 2002 года или позже, — один из способов показать, что покрытие соответствует строительному кодексу Флориды.',
+    },
+    {
+      type: 'p',
+      text: 'Каждую отмеченную характеристику в вопросах 2–9 подтверждают хотя бы одним фото или документом. По данным [OIR](' + URL.oirWind + '), форма действительна до пяти лет, если в доме не было существенных изменений, так что после замены крыши закажите новую. [Citizens](' + URL.citForm + ') пока принимает и старую редакцию (Rev. 01/12), если её заполнили в течение пяти лет до 1 апреля 2026 года и дом не менялся. Подробнее — в нашем [гиде по ветровой митигации](/ru/blog/wind-mitigation-inspection-florida).',
+    },
+    { type: 'h2', text: 'FORTIFIED и битумная черепица: лимит 15 лет с 1 января 2027 года' },
+    {
+      type: 'p',
+      text: 'FORTIFIED — добровольная программа строительства и перекрытия крыш от Insurance Institute for Business & Home Safety (IBHS), а не закон штата. [Сертификация](' + URL.ibhsDes + ') обычно действует пять лет, затем её продлевают. Сертификат выдают на дом, а не на владельца; в нём указаны номер FORTIFIED, уровень и срок действия.',
+    },
+    {
+      type: 'p',
+      text: '[Технический бюллетень IBHS FH 2026-03](' + URL.ibhsTb + ') (29 сентября 2026 года) вводит лимит для домов уровней Roof, Silver и Gold, если любая обязательная часть крыши покрыта битумной черепицей. Он применяется к заявкам, поданным с 1 января 2027 года:',
     },
     {
       type: 'ul',
       items: [
-        'крыша из черепицы (tile), сланца, глины, бетона или металла старше **50 лет**',
-        'крыша из битумной черепицы (shingle) или других материалов старше **25 лет**',
-        'крыша передвижного дома старше **25 лет**',
+        '**Черепица уложена для первой сертификации:** не дольше 15 лет с этой даты (обычно первый срок и два продления).',
+        '**Существующая крыша с подтверждённой датой установки:** не дольше 15 лет с этой даты.',
+        '**Существующая крыша с неизвестной датой:** один срок до пяти лет и никаких продлений, пока черепицу не заменят.',
       ],
     },
     {
       type: 'p',
-      text: 'Есть исключения: можно подать документы о том, что крыше осталось служить не менее пяти лет, и андеррайтеры Citizens их рассмотрят. В бюллетене Citizens для агентов от 31 марта 2023 года, выпущенном во исполнение SB 2-D, этот минимум подняли с трёх до пяти лет. Там же сказано, что для подходящей крыши покрытие продлевается не более чем на пять лет, даже если инспекция показала больший срок.',
+      text: 'Сертификаты, выданные до 2027 года, сохраняют свой срок; позднее или досрочное продление может оказаться короче пяти лет, чтобы уложиться в лимит. Как сказано в [ответах IBHS](' + URL.ibhsFaq + '), лимит не определяет срок службы черепицы и не означает, что крышу нужно менять в 15 лет, а улучшения FORTIFIED продолжают защищать дом. Замена черепицы по текущим требованиям может открыть новый период. Похожего лимита для металлических и черепичных (керамика, бетон) крыш сейчас нет.',
     },
-    { type: 'h2', text: 'Отдельная франшиза на крышу — это другое правило' },
     {
       type: 'p',
-      text: 'Закон Флориды также разрешает включать в личный жилой полис **отдельную франшизу на крышу** (s. 627.701(10)). Она не может быть больше меньшей из двух сумм: 2 % лимита покрытия A (сам дом) или 50 % стоимости замены крыши, и применяется только к убыткам, урегулированным по восстановительной стоимости. Она не применяется к повреждению крыши ураганом, к падению дерева или другой угрозе, пробившей основание кровли, к ремонту менее 50 % крыши и к полной гибели дома по закону о полисах с оговорённой стоимостью (valued policy law). Добавить её при продлении можно только с уведомлением об изменении условий полиса, и вам должны дать возможность отказаться от неё по утверждённой форме. Об ураганной франшизе — в нашем [гиде по ветровой франшизе](/ru/florida-home-insurance-wind-deductible).',
+      text: 'Действующий сертификат FORTIFIED можно приложить к форме ветровой митигации в подтверждение ответов о крыше, креплении крыши к стенам и защите проёмов. Засчитываются только сертификаты, выданные IBHS; работы «как по FORTIFIED» сертификацией не являются. Другие изменения с 1 января 2027 года — в нашем [обзоре на 2027 год](/ru/blog/florida-insurance-changes-january-2027).',
     },
-    { type: 'h2', text: 'Если пришло уведомление об отказе в продлении' },
+    { type: 'h2', text: 'Крыше 15 лет и больше: что учесть, в том числе с Citizens' },
     {
       type: 'p',
-      text: 'Для полисов на жилую недвижимость s. 627.4133(2)(b) обязывает страховщика письменно уведомить первого названного в полисе страхователя об отказе в продлении, расторжении или прекращении полиса **не менее чем за 120 дней** и указать причину. Для отдельных случаев сроки короче — например, 10 дней при неуплате премии. Если причина — возраст крыши, сверьте её с правилом выше и используйте это время, чтобы собрать документы и при необходимости заказать инспекцию. Если вы уже подали заявление об ущербе после шторма, сроки по нему описаны в нашем материале о [сроках по ураганным убыткам](/ru/blog/hurricane-claim-timeline-florida).',
+      text: 'Если крыше 15 лет или больше, до записи на осмотр узнайте, каких инспекторов принимает страховщик, и убедитесь, что в отчёте оставшийся срок службы указан в годах. У **Citizens Property Insurance Corporation** свои лимиты: по её [ответу, обновлённому 17 марта 2026 года](' + URL.cit2513 + '), подтверждение полной замены нужно для крыш из битумной черепицы и прочих материалов старше 25 лет, из керамической или бетонной черепицы, сланца и металла старше 50 лет, а у мобильных домов — старше 25 лет, если только документы не показывают, что крыше осталось не менее пяти лет службы. Citizens называет это [оценкой квалифицированного специалиста](' + URL.cit2871 + '). Получили предложение перейти из Citizens? Читайте наш [гид по take-out](/ru/blog/citizens-takeout-offer).',
     },
-    { type: 'h2', text: 'Чек-лист перед продлением' },
+    { type: 'h2', text: 'Папка документов на крышу: чек-лист' },
     {
       type: 'ol',
       items: [
-        'Найдите дату последней полной замены крыши: финальный permit, оплаченный договор или данные строительного департамента.',
-        'Если крыше 15 лет и больше, узнайте, каких уполномоченных инспекторов принимает ваш страховщик, и закажите отчёт с оставшимся сроком службы в годах.',
-        'Сфотографируйте каждый скат и устраните зафиксированные проблемы — протечки, повреждённую черепицу.',
-        'После замены крыши обновите отчёт о ветрозащите (форма OIR-B1-1802) — подробнее в нашем [гиде по wind mitigation](/ru/blog/wind-mitigation-inspection-florida). Проверьте и государственную программу [My Safe Florida Home](/ru/blog/my-safe-florida-home-2026).',
-        'Проверьте на странице деклараций полиса (declarations page), есть ли отдельная франшиза на крышу, и заранее поговорите с лицензированным агентом.',
+        'Получите копию финального разрешения на крышу, если её нет, и храните вместе с договором и счётом.',
+        'Закажите новый отчёт о митигации после замены крыши или когда старому почти пять лет.',
+        'Если дом сертифицирован по FORTIFIED, запишите срок действия сертификата и дату укладки черепицы.',
+        'Перед продлением сфотографируйте каждый скат и устраните протечки. Планируете укрепление дома? Читайте о программе [My Safe Florida Home](/ru/blog/my-safe-florida-home-2026) и пройдитесь по папке с агентом до [продления в конце года](/ru/blog/year-end-homeowners-renewal-checklist-florida).',
       ],
     },
     { type: 'h2', text: 'Обращайтесь в M&K Agency' },
     {
       type: 'p',
-      text: 'M&K Agency находится по адресу 33550 S Dixie Hwy Ste 102, Florida City, FL 33034. Мы работаем с понедельника по пятницу с 9:00 до 18:00, в субботу — по записи. Вместе разберём документы на крышу и объясним, как эти правила применяются к вашему дому. Покрытие и допуск к страхованию зависят от полиса и требований конкретного страховщика, поэтому обсудите свою ситуацию с лицензированным агентом. [Запросите расчёт](/ru/quote) или позвоните по номеру **(305) 859-3953** — говорим по-русски.',
+      text: 'M&K Agency находится по адресу 33550 S Dixie Hwy Ste 102, Florida City, FL 33034; мы работаем с понедельника по пятницу с 9:00 до 18:00, в субботу — по записи. Приносите папку с документами на крышу — разберём её вместе на русском, английском или испанском. Подробнее о нас — на странице [русскоязычного страхового агента в Майами](/ru/russian-speaking-insurance-agent-miami). Покрытие и право на страховку зависят от полиса и правил андеррайтинга каждой компании, поэтому обсудите свою ситуацию с лицензированным агентом. [Запросите расчёт](/ru/quote) или позвоните по номеру **(305) 859-3953**.',
     },
   ],
   faq: [
     {
-      q: 'Крыше 12 лет. Могут ли из-за этого отказать в страховке дома?',
-      a: 'Только из-за возраста — нет. Для полисов homeowners, выданных или продлённых с 1 июля 2022 года, s. 627.7011(5)(b) запрещает отказывать в выдаче или продлении только потому, что крыше меньше 15 лет. При этом страховщик может учитывать состояние крыши и другие законные причины.',
+      q: 'Лимит FORTIFIED в 15 лет означает, что крышу из битумной черепицы нужно менять в 15 лет?',
+      a: 'Нет. IBHS поясняет, что лимит касается только права на сертификацию FORTIFIED, не определяет срок службы черепицы и не требует замены в каком-то возрасте. Правило ст. 627.7011(5) о возрасте крыши — отдельный закон штата.',
     },
     {
-      q: 'Чем правило 15 лет отличается от порогов Citizens в 25 и 50 лет?',
-      a: 'Правило 15 лет — это закон штата, который ограничивает отказы только из-за возраста крыши в полисах homeowners. Пороги Citizens — её собственные правила допуска: для крыш из битумной черепицы старше 25 лет или из черепицы, металла и других твёрдых материалов старше 50 лет она просит подтвердить полную замену или представить документы о не менее чем пяти годах оставшегося срока службы.',
+      q: 'Я не знаю, когда уложили черепицу. Что делать?',
+      a: 'Начните с архива разрешений в строительном департаменте и бумаг подрядчика, полученных при покупке дома. Без подтверждённой даты инспектор может отметить «нет информации», а сертификация FORTIFIED для существующей крыши ограничится одним сроком до пяти лет.',
     },
     {
-      q: 'Действует ли правило для передвижных домов (mobile home)?',
-      a: 'Нет. По s. 627.7011(6)(b) статья не применяется к полисам на передвижные дома. Citizens, со своей стороны, требует подтверждения полной замены крыши у передвижных домов, если крыше больше 25 лет.',
+      q: 'Отчёт о ветровой митигации и сертификат FORTIFIED — одно и то же?',
+      a: 'Нет. OIR-B1-1802 — государственная форма, которую заполняет квалифицированный инспектор, чтобы зафиксировать ветрозащитные характеристики дома. Сертификат FORTIFIED выдаёт IBHS после собственной проверки, и действующий сертификат подтверждает ряд ответов в форме.',
     },
   ],
   sources: [
-    { label: 'Florida Statutes, s. 627.7011 (2026): полисы homeowners, возраст крыши, уполномоченный инспектор (п. 5 и 6)', url: URL.s7011 },
-    { label: 'Florida Statutes, s. 627.701 (2026): отдельная франшиза на крышу (п. 10)', url: URL.s701 },
-    { label: 'Florida Statutes, s. 627.4133 (2026): уведомление об отказе в продлении или расторжении за 120 дней (п. 2)', url: URL.s4133 },
-    { label: 'Сенат Флориды: законопроект SB 808 (2026) о требованиях к крышам в страховании имущества; рассмотрение прекращено в комитете 13 марта 2026 года', url: URL.sb808 },
-    { label: 'Управление по регулированию страхования Флориды (OIR): обзор законодательства за 2022 год (SB 2-D, гл. 2022-268)', url: URL.oir2022 },
-    { label: 'Citizens Property Insurance: требования к возрасту крыши для личных жилых полисов (Answer ID 2513, обновлено 17 марта 2026)', url: URL.cit2513 },
-    { label: 'Citizens Property Insurance: Roof Rule Changes, бюллетень для агентов (31 марта 2023)', url: URL.citRoof },
-    { label: 'Citizens Property Insurance: как определяют оставшийся срок службы крыши (Answer ID 2871)', url: URL.cit2871 },
+    { label: 'Законы Флориды, ст. 627.7011 (2026): возраст крыши, уполномоченный инспектор, расчёт возраста (п. 5 и 6; на английском)', url: URL.s7011 },
+    { label: 'IBHS: технический бюллетень FORTIFIED FH 2026-03 о крышах из битумной черепицы (29 сентября 2026; на английском)', url: URL.ibhsTb },
+    { label: 'IBHS: вопросы и ответы по бюллетеню FH 2026-03 (на английском)', url: URL.ibhsFaq },
+    { label: 'IBHS FORTIFIED: сертификация и её продление (на английском)', url: URL.ibhsDes },
+    { label: 'Управление по регулированию страхования Флориды (OIR): форма OIR-B1-1802 (Rev. 04/26; на английском)', url: URL.oir1802 },
+    { label: 'OIR: материалы по ветровой митигации (на английском)', url: URL.oirWind },
+    { label: 'Citizens Property Insurance: изменения формы проверки ветровой митигации (19 марта 2026; на английском)', url: URL.citForm },
+    { label: 'Citizens Property Insurance: требования к возрасту крыши (Answer ID 2513, обновлено 17 марта 2026; на английском)', url: URL.cit2513 },
+    { label: 'Citizens Property Insurance: как определяют оставшийся срок службы крыши (Answer ID 2871; на английском)', url: URL.cit2871 },
   ],
 };
 
 export const post: BlogPost = {
   slug: 'roof-age-home-insurance-florida',
   datePublished: '2026-10-06',
+  dateModified: '2026-11-29',
   translations: { en, es, ru },
 };
