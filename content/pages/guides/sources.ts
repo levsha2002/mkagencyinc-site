@@ -7,7 +7,8 @@ type Key =
   | 'flhsmv' | 'pip' | 'um' | 'crashReport' | 'crashReportDriver'
   | 'deductibles' | 'hurricaneDef' | 'mitigation' | 'claimDeadline' | 'oirTropical' | 'dfsHurricane'
   | 'citizensFlood' | 'floodsmart' | 'condoMaster' | 'newResident'
-  | 'crashScene' | 'crashInfo' | 'crashInjury' | 'crashPortal' | 'selfReport' | 'involvedCrash';
+  | 'crashScene' | 'crashInfo' | 'crashInjury' | 'crashPortal' | 'selfReport' | 'involvedCrash'
+  | 'dfsHurricaneGuide' | 'nhcSeason' | 'nhcIsaias';
 
 const EN_SUFFIX: Record<Lang, string> = { en: '', es: ' (en inglés)', ru: ' (на английском)' };
 
@@ -96,6 +97,18 @@ const S: Record<Key, { url: string; label: Record<Lang, string> }> = {
     en: 'Florida DHSMV: Involved in a crash? (other party’s insurance, injury crashes, releases)',
     es: 'Florida DHSMV: ¿Tuvo un choque? (seguro de la otra parte, choques con lesiones, liberaciones)',
     ru: 'Florida DHSMV: попали в ДТП? (страховка другой стороны, ДТП с травмами, отказ от претензий)' } },
+  dfsHurricaneGuide: { url: 'https://www.myfloridacfo.com/docs-sf/consumer-services-libraries/consumerservices-documents/understanding-coverage/consumer-guides/english---florida%27s-hurricane-deductible.pdf', label: {
+    en: 'Florida DFS guide “Florida’s Hurricane Deductible” (linked from Florida OIR’s Hurricane Season Resources): duration, downgrades, calendar-year rule, roof deductibles',
+    es: 'Guía del DFS de Florida “Florida’s Hurricane Deductible” (enlazada desde los recursos de temporada de huracanes de la OIR): duración, degradación de la tormenta, regla del año calendario, deducibles de techo',
+    ru: 'Памятка DFS Флориды «Florida’s Hurricane Deductible» (ссылка со страницы OIR о сезоне ураганов): период действия, ослабление шторма, правило календарного года, франшизы на крышу' } },
+  nhcSeason: { url: 'https://www.nhc.noaa.gov/climo/', label: {
+    en: 'National Hurricane Center: tropical cyclone climatology (Atlantic season June 1 to November 30; activity sometimes occurs outside those dates)',
+    es: 'Centro Nacional de Huracanes: climatología de ciclones tropicales (temporada del Atlántico del 1 de junio al 30 de noviembre; a veces hay actividad fuera de esas fechas)',
+    ru: 'Национальный центр ураганов: климатология тропических циклонов (сезон в Атлантике с 1 июня по 30 ноября; активность иногда бывает и вне этих дат)' } },
+  nhcIsaias: { url: 'https://www.nhc.noaa.gov/archive/2026/al09/al092026.public_a.011.shtml', label: {
+    en: 'National Hurricane Center: Hurricane Isaias Intermediate Advisory 11A, October 9, 2026 (hurricane warning for part of the Florida Panhandle)',
+    es: 'Centro Nacional de Huracanes: aviso intermedio 11A del huracán Isaías, 9 de octubre de 2026 (aviso de huracán para parte del Panhandle de Florida)',
+    ru: 'Национальный центр ураганов: промежуточный бюллетень 11A по урагану «Исайас», 9 октября 2026 г. (штормовое предупреждение об урагане для части Панхендла Флориды)' } },
 };
 
 /** Localized source list for a page, in the given order. */

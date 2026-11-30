@@ -104,7 +104,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
   },
   {
     pages: ['/florida-home-insurance-wind-deductible'],
-    links: [{ blog: 'hurricane-claim-timeline-florida' }, { blog: 'hurricane-claim-checklist-florida' }, { blog: 'end-of-hurricane-season-checklist-florida' }],
+    links: [{ blog: 'hurricane-claim-timeline-florida' }, { blog: 'hurricane-claim-checklist-florida' }, { blog: 'end-of-hurricane-season-checklist-florida' }, { blog: 'year-end-homeowners-renewal-checklist-florida' }],
   },
   {
     pages: ['/new-construction-home-insurance-florida'],
