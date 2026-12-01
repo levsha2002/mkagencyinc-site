@@ -21,7 +21,7 @@ const PATH = '/flood-insurance-homestead-fl';
 const LANGS = LIMITED_LANG_PAGES[PATH].langs;
 
 type L = 'en' | 'es' | 'ru';
-const OG = '/og/flood-insurance-homestead-fl.webp';
+const OG = '/og/articles/flood-insurance-homestead-fl.webp';
 
 function pick(lang: string) {
   if ((LANGS as string[]).includes(lang)) return { l: lang as L, t: FLOOD_PAGE[lang as L] };
@@ -29,9 +29,9 @@ function pick(lang: string) {
 }
 
 const UI: Record<L, { home: string; checked: string; updated: string; service: string }> = {
-  en: { home: 'Home', checked: 'Facts checked against these official sources on October 23, 2026.', updated: 'Updated', service: 'Flood insurance' },
-  es: { home: 'Inicio', checked: 'Datos verificados con estas fuentes oficiales el 23 de octubre de 2026.', updated: 'Actualizado el', service: 'Seguro de inundación' },
-  ru: { home: 'Главная', checked: 'Факты проверены по этим официальным источникам 23 октября 2026 года.', updated: 'Обновлено', service: 'Страхование от наводнения' },
+  en: { home: 'Home', checked: 'Facts checked against these official sources on December 1, 2026.', updated: 'Updated', service: 'Flood insurance' },
+  es: { home: 'Inicio', checked: 'Datos verificados con estas fuentes oficiales el 1 de diciembre de 2026.', updated: 'Actualizado el', service: 'Seguro de inundación' },
+  ru: { home: 'Главная', checked: 'Факты проверены по этим официальным источникам 1 декабря 2026 года.', updated: 'Обновлено', service: 'Страхование от наводнения' },
 };
 
 export async function generateMetadata({ params }: { params: { lang: string } }) {
