@@ -1,0 +1,183 @@
+import type { CityPage } from './types';
+import { sources } from './sources';
+
+// /[lang]/car-insurance-duval-county-fl. Facts checked 2026-12-02.
+// ACS: pop 1,023,153; age 65+ 15.3%; foreign-born 12.2%; Slavic 7,823 / 958,743 (0.8%).
+// City of Jacksonville is 7,419 of that line and 977,670 people. Not the largest county count in Florida.
+// Mean commute 24.1 min; 60+ 3.7%.
+// OSRM only to Jacksonville City Hall: 376.5 mi / 418.9 min. Not a time for the beaches or Baldwin.
+// Beaches and Baldwin are separate NFIP communities. Not HVHZ.
+// Irma river record is downtown. Matthew pier and sand loss are the Atlantic side.
+const SRC = ['flhsmv', 'pip', 'pip2026', 'um', 'iiiUm', 'hb837', 'crashReport', 'acsDuval', 'acsJacksonville', 'nwsIrmaJax', 'fdepMatthew', 'nhcMiltonNorth', 'fbcHvhz', 'flhsmvNew', 'flhsmvHandbook', 'flhsmvVisit'] as const;
+
+export const CAR_DUVAL: CityPage = {
+  path: '/car-insurance-duval-county-fl',
+  line: 'auto',
+  kind: 'county',
+  area: 'duval',
+  heroImage: 'auto-05',
+  published: '2026-12-02',
+  modified: '2026-12-02',
+  served: [
+    { name: 'Jacksonville', path: '/car-insurance-jacksonville-fl' },
+    { name: 'Jacksonville Beach' },
+    { name: 'Atlantic Beach' },
+    { name: 'Neptune Beach' },
+    { name: 'Baldwin' },
+  ],
+  areaServed: [
+    { '@type': 'AdministrativeArea', name: 'Duval County, FL' },
+  ],
+  copy: {
+    en: {
+      metaTitle: 'Car Insurance in Duval County, FL | M&K Agency',
+      metaDesc: 'Car insurance in Duval County: Jacksonville, the beach cities, I-95 and the St. Johns. Florida PIP rules. Remote service from Florida City.',
+      breadcrumb: 'Duval County',
+      kicker: 'Auto insurance · Duval County',
+      h1a: 'Car insurance in Duval County,',
+      h1b: 'served remotely from Florida City.',
+      sub: 'Jacksonville has its own page. The beach cities and Baldwin do not, yet. The river and the Atlantic are not the same garage. Send the policy. English, Spanish or Russian.',
+      serviceType: 'Auto insurance',
+      intro: [
+        { type: 'h2', text: 'Almost the whole county is one city, and the rest is not' },
+        { type: 'p', text: 'Duval County had about 1.02 million residents in the 2020–2024 Census estimates. About 15% are 65 or older. About 12% were born outside the United States. Census table C16001 counts Russian, Polish and other Slavic languages as one line: about 7,800 people age 5 and older, under 1% of that age group. Inside that line, the city of Jacksonville accounts for about 7,400. The city’s count is the largest of any Florida place. The county’s count is not the largest county total in the state, and the line is not a count of Russian alone. We work with Russian-speaking clients. We do not describe Duval as a Russian-speaking county on the strength of that line. The garaging address is the city where the car sleeps. Jacksonville, Jacksonville Beach, Atlantic Beach, Neptune Beach and Baldwin are not interchangeable labels. FEMA lists the four beach and town names as flood communities separate from the City of Jacksonville.' },
+        { type: 'p', text: '**I-95** runs north–south through the urban county. **I-10** meets it in Jacksonville and leaves to the west. **I-295** is the beltway, and both interstates cross the St. Johns River. The beaches sit east of the Intracoastal, off those freeway miles. The average one-way commute in the county is about 24 minutes, and about 4% of workers who leave home for work travel 60 minutes or more. The city of Jacksonville shows the same average. Neither figure is the trip to Florida City.' },
+        { type: 'p', text: 'We serve the county remotely. We do not have an office in Duval County. The only drive time we computed is to Jacksonville City Hall, 117 West Duval Street: about 377 miles and about 7 hours in light traffic. We have not published a separate light-traffic time for Jacksonville Beach, Atlantic Beach, Neptune Beach or Baldwin. Phone, WhatsApp, text and email are how the file moves.' },
+      ],
+      checklistTitle: 'Coverage gaps we check for Duval County drivers',
+      checklist: [
+        '**Bodily injury liability.** Florida does not require it of most drivers. I-95, I-10 and I-295 are high-speed roads.',
+        '**Uninsured motorist coverage at the same limits as BI**, and any written rejection still in the file.',
+        '**The garaging address.** A car in Jacksonville Beach should not be written as if it sleeps in downtown Jacksonville, and a car in Baldwin should not be written as if it sleeps on the island.',
+        '**Comprehensive** for river water downtown and for wind debris. Collision does not pay for rising water. The 2017 river record is not a depth for every beach street.',
+        '**A collision deductible you can pay.**',
+        '**Medical payments coverage** on top of PIP, which pays 80% of medical bills, not the whole bill.',
+        '**Every licensed driver in the household**, including someone here on a foreign license.',
+        '**GAP only as an add-on to your auto policy**, when a loan balance can sit above the value of the car.',
+        '**Work use.** Delivery and rideshare driving usually needs its own endorsement.',
+      ],
+      body: [
+        { type: 'h2', text: 'The Florida minimum is the same in Baldwin and on the beach' },
+        { type: 'p', text: 'Every registered car needs **$10,000 of Personal Injury Protection (PIP)** and **$10,000 of Property Damage Liability (PDL)**, kept in force with no lapse. PIP is no-fault coverage for your own injuries: 80% of reasonable medical bills and 60% of lost income. It generally also covers you and relatives who live with you if a car hits you while you are walking or cycling. Initial treatment has to start within 14 days, and benefits above $2,500 generally require a physician to find an emergency medical condition. Bills to repeal PIP died in committee in March 2026, so the system is unchanged for now.' },
+        { type: 'p', text: 'What the law does not require of most drivers is bodily injury liability. The Insurance Research Council estimated that about 20.6% of Florida drivers were uninsured in 2023, about one in five. When that driver hurts you, **uninsured motorist coverage (UM)** is what responds above PIP. Insurers must offer UM at your BI limits. You can lower it or reject it only in writing. Without BI you generally cannot buy UM. If the household has two or more cars, ask whether UM is stacked. Since March 24, 2023, Florida’s modified comparative negligence rule has barred recovery from the other driver when you are found more than 50% at fault for your own injuries, and most negligence lawsuits now have a two-year deadline instead of four.' },
+        { type: 'h2', text: 'The river record is downtown. The pier loss is on the beach.' },
+        { type: 'p', text: 'Duval County is not in the High-Velocity Hurricane Zone. Florida Building Code section 1620 limits that zone to Miami-Dade and Broward. Outside that zone is not a quiet coast. Hurricane Irma, on September 11, 2017, set the record the National Weather Service in Jacksonville states for the Main Street Bridge gauge: a crest around 12:30 p.m. at 5.57 feet NAVD88, above the 1964 Dora mark of 4.12 feet on the same datum. The office ties that water to a preceding nor’easter, high tides, river surge and rain, and it counts about 350 water rescues in the county, especially in Riverside, San Marco and downtown. That is the river. The state’s 2016 beach assessment is the Atlantic side: Matthew destroyed more than 300 feet of the eastern end of the Jacksonville Beach fishing pier and took about 205,000 cubic yards of sand and vegetation off the Duval shore project. A car on a beach street is not automatically in the downtown river story, and a car in Baldwin is not automatically in the pier story. Comprehensive for water and debris had to be on the policy before a storm was threatening. Milton’s hurricane-center report later measured 3.01 feet above mean higher high water at the Buckman Bridge gauge. That is a different datum from the Irma crest, and this page does not rank them. After a crash with injuries, a death, or apparent damage of at least $2,000, Florida requires a report to the police, the sheriff or the Florida Highway Patrol. Photograph the cars, get medical care inside 14 days so PIP is not lost, and call us with the claim number. Name the city. Jacksonville has its own page. The beaches and Baldwin are on this page without one.' },
+        { type: 'p', text: 'A nonresident may drive on a valid foreign license carried while driving. An International Driving Permit is a translation, not a substitute. Once you are a Florida resident you have 30 days to get a Florida license, and you need a Florida policy to register the car, generally within 10 days. The handbook’s Class E waiver list is Canada, France, Taiwan and South Korea, with a narrower waiver for Germany. Other countries mean both exams, and the knowledge exam is in English only. A short U.S. credit history is underwriting. Send the license and the city. We do not promise a placement. M&K Agency is a family-owned agency with a team of 12 and more than 5,000 clients across Florida. **Send us your policy and we’ll check your coverage.**' },
+      ],
+      officeTitle: 'Duval County, served from Florida City',
+      office: [
+        { type: 'p', text: 'Our only office is at **33550 S Dixie Hwy, Suite 102, Florida City, FL 33034**. We do not have an office in Jacksonville, at the beaches, in Baldwin or anywhere else in the county. The light-traffic drive we computed, to Jacksonville City Hall, is about 377 miles and about 7 hours. Quotes, reviews, changes and claims are handled by phone, WhatsApp, text and email. A visit to Florida City is by appointment.' },
+        { type: 'p', text: 'Hours are Monday to Friday, 9 to 6, and Saturday by appointment. Call (305) 859-3953 or WhatsApp (971) 998-7313. On requests that arrive during business hours, an agent calls back within an hour.' },
+      ],
+      faqTitle: 'Car insurance in Duval County: common questions',
+      faq: [
+        { q: 'Do you have an office in Duval County?', a: 'No. The only office is in Florida City. Jacksonville City Hall is about 377 miles and about 7 hours away in light traffic. We have not published a separate drive time for the beach cities or Baldwin. The county is served by phone, WhatsApp, text and email.' },
+        { q: 'Which places have their own page?', a: 'Jacksonville has a car page and a homeowners page. Jacksonville Beach, Atlantic Beach, Neptune Beach and Baldwin are listed here without a page. The garaging address should still be the place where the car sleeps.' },
+        { q: 'Does the 2017 river record apply to the beaches?', a: 'The National Weather Service crest of 5.57 feet NAVD88 is the Main Street Bridge gauge in downtown Jacksonville. The 2016 state beach assessment is a different fact: pier damage and sand loss at Jacksonville Beach. Neither number is a depth for Baldwin. Comprehensive still has to be on the policy before a storm is threatening.' },
+        { q: 'Is the county in the High-Velocity Hurricane Zone?', a: 'No. Only Miami-Dade and Broward are. That building line is not a statement that the river or the beach was spared.' },
+        { q: 'Can I insure a car with a foreign license?', a: 'You may be able to. A nonresident may drive on a valid foreign license. Once you are a Florida resident you have 30 days to get a Florida license, and you need a Florida policy to register the car. If your country is not on the handbook’s waiver list, plan on both exams. Send a photo of the license by WhatsApp and name the city. We do not promise an approval.' },
+      ],
+      sources: sources('en', [...SRC]),
+    },
+    es: {
+      metaTitle: 'Seguro de Auto en el condado Duval, FL | M&K Agency',
+      metaDesc: 'Seguro de auto en el condado de Duval: Jacksonville, las ciudades de la playa, la I-95 y el St. Johns. Reglas de PIP. A distancia desde Florida City.',
+      breadcrumb: 'Condado Duval',
+      kicker: 'Seguro de auto · condado de Duval',
+      h1a: 'Seguro de auto en el condado de Duval,',
+      h1b: 'atendido a distancia desde Florida City.',
+      sub: 'Jacksonville tiene su propia página. Las ciudades de la playa y Baldwin, todavía no. El río y el Atlántico no son el mismo garaje. Envíe la póliza. En español, inglés o ruso.',
+      serviceType: 'Seguro de auto',
+      intro: [
+        { type: 'h2', text: 'Casi todo el condado es una ciudad, y el resto no lo es' },
+        { type: 'p', text: 'El condado de Duval tenía unos 1.02 millones de residentes en las estimaciones del Censo de 2020–2024. Cerca del 15% tiene 65 años o más. Cerca del 12% nació fuera de Estados Unidos. La tabla C16001 junta ruso, polaco y otras lenguas eslavas en una sola línea: unas 7,800 personas de 5 años o más, menos del 1% de ese grupo. Dentro de esa línea, la ciudad de Jacksonville explica unas 7,400. El conteo de la ciudad es el más alto de cualquier lugar de Florida. El conteo del condado no es el total de condado más alto del estado, y la línea no es un conteo solo de ruso. Trabajamos con clientes de habla rusa. No describimos a Duval como un condado de habla rusa apoyados en esa línea. La dirección del garaje es la ciudad donde duerme el carro. Jacksonville, Jacksonville Beach, Atlantic Beach, Neptune Beach y Baldwin no son etiquetas intercambiables. FEMA lista los cuatro nombres de playa y pueblo como comunidades de inundación distintas de la ciudad de Jacksonville.' },
+        { type: 'p', text: 'La **I-95** cruza el condado urbano de norte a sur. La **I-10** se encuentra con ella en Jacksonville y sale al oeste. La **I-295** es el anillo, y las dos interestatales cruzan el río St. Johns. Las playas quedan al este del Intracoastal, fuera de esas millas de autopista. El viaje promedio de ida en el condado dura unos 24 minutos, y cerca del 4% de quienes salen de casa a trabajar tarda 60 minutos o más. La ciudad de Jacksonville muestra el mismo promedio. Ninguna de las dos cifras es el viaje hasta Florida City.' },
+        { type: 'p', text: 'Atendemos el condado a distancia. No tenemos oficina en el condado de Duval. El único tiempo de manejo que calculamos es hasta el ayuntamiento de Jacksonville, 117 West Duval Street: unas 377 millas y unas 7 horas sin tráfico pesado. No publicamos un tiempo distinto para Jacksonville Beach, Atlantic Beach, Neptune Beach o Baldwin. El expediente se mueve por teléfono, WhatsApp, texto y correo.' },
+      ],
+      checklistTitle: 'Lo que revisamos en las pólizas de auto del condado de Duval',
+      checklist: [
+        '**Responsabilidad por lesiones (BI).** Florida no se la exige a la mayoría. La I-95, la I-10 y la I-295 son vías rápidas.',
+        '**Conductor sin seguro (UM) con los mismos límites que la BI**, y cualquier rechazo firmado que siga en el expediente.',
+        '**La dirección del garaje.** Un carro en Jacksonville Beach no debería escribirse como si durmiera en el centro de Jacksonville, y un carro en Baldwin no debería escribirse como si durmiera en la isla.',
+        '**Cobertura integral** para el agua del río en el centro y para escombros de viento. El choque no paga por el agua que sube. El récord del río de 2017 no es una profundidad para cada calle de playa.',
+        '**Un deducible de choque que pueda pagar.**',
+        '**Pagos médicos (MedPay)** además del PIP, que paga el 80% de las facturas, no la factura completa.',
+        '**Todos los conductores con licencia de la casa**, incluida una persona que está aquí con licencia extranjera.',
+        '**GAP solo como un anexo de su póliza de auto**, cuando el saldo del préstamo puede quedar por encima del valor del carro.',
+        '**Uso de trabajo.** Manejar para entregas o para una app suele necesitar un endoso.',
+      ],
+      body: [
+        { type: 'h2', text: 'El mínimo de Florida es el mismo en Baldwin y en la playa' },
+        { type: 'p', text: 'Todo carro registrado necesita **$10,000 de Protección contra Lesiones Personales (PIP)** y **$10,000 de Responsabilidad por Daños a la Propiedad (PDL)**, sin interrupciones. El PIP es cobertura sin culpa para sus propias lesiones: 80% de los gastos médicos razonables y 60% del ingreso perdido. Por lo general también cubre a usted y a los familiares que viven con usted si un carro los atropella caminando o en bicicleta. La primera atención tiene que empezar dentro de 14 días, y por encima de $2,500 normalmente hace falta que un médico determine una condición de emergencia. Los proyectos para eliminar el PIP murieron en comité en marzo de 2026, así que el sistema sigue igual.' },
+        { type: 'p', text: 'Lo que la ley no exige a la mayoría es la responsabilidad por lesiones corporales. El Insurance Research Council estimó que en 2023 cerca del 20.6% de los conductores de Florida no tenía seguro, más o menos uno de cada cinco. Si ese conductor le lesiona, lo que responde por encima del PIP es la **cobertura de conductor sin seguro (UM)**. La aseguradora debe ofrecerla con los límites de su BI. Solo se puede bajar o rechazar por escrito. Sin BI, normalmente no se puede comprar UM. Si en la casa hay dos carros o más, pregunte si la UM es acumulable. Desde el 24 de marzo de 2023, la regla de negligencia comparativa modificada impide cobrarle al otro conductor cuando a usted lo encuentran responsable en más del 50% de sus propias lesiones, y la mayoría de las demandas por negligencia tienen ahora un plazo de dos años en vez de cuatro.' },
+        { type: 'h2', text: 'El récord del río está en el centro. La pérdida del muelle está en la playa.' },
+        { type: 'p', text: 'El condado de Duval no está en la High-Velocity Hurricane Zone. La sección 1620 del Código de Construcción de Florida limita esa zona a Miami-Dade y Broward. Estar fuera de esa zona no es una costa tranquila. El huracán Irma, el 11 de septiembre de 2017, marcó el récord que el Servicio Meteorológico Nacional en Jacksonville da para el medidor del puente Main Street: una cresta cerca de las 12:30 p.m. en 5.57 pies NAVD88, por encima de la marca de Dora de 1964, de 4.12 pies en el mismo datum. La oficina ata esa agua a un nor’easter anterior, mareas altas, empuje del río y lluvia, y cuenta unos 350 rescates en el agua en el condado, sobre todo en Riverside, San Marco y el centro. Eso es el río. La evaluación estatal de playas de 2016 es el lado del Atlántico: Matthew destruyó más de 300 pies del extremo este del muelle de pesca de Jacksonville Beach y se llevó unas 205,000 yardas cúbicas de arena y vegetación del proyecto de costa de Duval. Un carro en una calle de playa no está automáticamente en la historia del río del centro, y un carro en Baldwin no está automáticamente en la historia del muelle. La cobertura integral para agua y escombros tenía que estar en la póliza antes de que una tormenta estuviera encima. El informe del centro de huracanes sobre Milton midió después 3.01 pies por encima de la pleamar media más alta en el medidor del puente Buckman. Es otro datum, distinto de la cresta de Irma, y esta página no los ordena. Después de un choque con heridos, una muerte o daños aparentes de al menos $2,000, Florida exige reportarlo a la policía, al alguacil o a la Patrulla de Carreteras. Fotografíe los carros, atienda las lesiones dentro de 14 días para no perder el PIP y llámenos con el número de reclamo. Nombre la ciudad. Jacksonville tiene su propia página. Las playas y Baldwin están en esta página sin una.' },
+        { type: 'p', text: 'Un no residente puede manejar con una licencia extranjera vigente, llevándola consigo. El Permiso Internacional de Conducir es una traducción, no un sustituto. Cuando usted es residente de Florida tiene 30 días para obtener la licencia del estado, y necesita una póliza de Florida para registrar el carro, en general dentro de 10 días. La lista de exención de la Clase E en el manual es Canadá, Francia, Taiwán y Corea del Sur, con una exención más estrecha para Alemania. Los demás países significan los dos exámenes, y el de conocimientos es solo en inglés. Un historial de crédito corto en Estados Unidos es suscripción. Envíenos la licencia y la ciudad. No prometemos colocar una póliza. M&K Agency es una agencia familiar con un equipo de 12 personas y más de 5,000 clientes en toda Florida. **Envíenos su póliza y la revisamos.**' },
+      ],
+      officeTitle: 'Condado de Duval, desde Florida City',
+      office: [
+        { type: 'p', text: 'Nuestra única oficina está en **33550 S Dixie Hwy, Suite 102, Florida City, FL 33034**. No tenemos oficina en Jacksonville, en las playas, en Baldwin ni en ningún otro punto del condado. El trayecto que calculamos, hasta el ayuntamiento de Jacksonville, es de unas 377 millas y unas 7 horas sin tráfico pesado. Cotizaciones, revisiones, cambios y reclamos van por teléfono, WhatsApp, texto y correo. La visita a Florida City es con cita.' },
+        { type: 'p', text: 'Horario: lunes a viernes de 9 a 6, sábados con cita. Llame al (305) 859-3953 o escriba por WhatsApp al (971) 998-7313. Si la solicitud llega en horario de oficina, un agente devuelve la llamada en menos de una hora.' },
+      ],
+      faqTitle: 'Seguro de auto en el condado de Duval: preguntas',
+      faq: [
+        { q: '¿Tienen oficina en el condado de Duval?', a: 'No. La única oficina está en Florida City. El ayuntamiento de Jacksonville queda a unas 377 millas y unas 7 horas sin tráfico pesado. No publicamos un tiempo de manejo distinto para las ciudades de la playa ni para Baldwin. El condado se atiende por teléfono, WhatsApp, texto y correo.' },
+        { q: '¿Qué lugares tienen su propia página?', a: 'Jacksonville tiene una página de auto y una de casa. Jacksonville Beach, Atlantic Beach, Neptune Beach y Baldwin figuran aquí sin página. La dirección del garaje igual debe ser el lugar donde duerme el carro.' },
+        { q: '¿El récord del río de 2017 aplica a las playas?', a: 'La cresta de 5.57 pies NAVD88 del Servicio Meteorológico Nacional es el medidor del puente Main Street en el centro de Jacksonville. La evaluación estatal de playas de 2016 es otro hecho: daño al muelle y pérdida de arena en Jacksonville Beach. Ninguno de los dos números es una profundidad para Baldwin. La cobertura integral igual tiene que estar en la póliza antes de que una tormenta esté encima.' },
+        { q: '¿El condado está en la High-Velocity Hurricane Zone?', a: 'No. Solo Miami-Dade y Broward lo están. Esa línea de construcción no dice que el río o la playa hayan quedado al margen.' },
+        { q: '¿Puedo asegurar un carro con licencia extranjera?', a: 'Puede ser. Un no residente puede manejar con una licencia extranjera vigente. Cuando usted es residente de Florida tiene 30 días para obtener la licencia del estado, y necesita una póliza de Florida para registrar el carro. Si su país no está en la lista de exención del manual, cuente con los dos exámenes. Envíe una foto de la licencia por WhatsApp y nombre la ciudad. No prometemos una aprobación.' },
+      ],
+      sources: sources('es', [...SRC]),
+    },
+    ru: {
+      metaTitle: 'Автостраховка округа Duval, FL | M&K Agency',
+      metaDesc: 'Страховка автомобиля в округе Duval: Jacksonville, пляжные города, I-95 и река St. Johns. Правила PIP. Удалённо из офиса во Florida City.',
+      breadcrumb: 'Округ Duval',
+      kicker: 'Автостраховка · округ Duval',
+      h1a: 'Страховка автомобиля в округе Duval —',
+      h1b: 'ведём удалённо из Florida City.',
+      sub: 'У Jacksonville есть своя страница. У пляжных городов и у Baldwin — пока нет. Река и Атлантика — не один гараж. Пришлите полис. По-русски, по-английски или по-испански.',
+      serviceType: 'Автострахование',
+      intro: [
+        { type: 'h2', text: 'Почти весь округ — один город, а остальное — нет' },
+        { type: 'p', text: 'По оценке Census за 2020–2024 годы в округе Duval около 1,02 миллиона жителей. Около 15% старше 65 лет. Около 12% родились за пределами США. В таблице C16001 русский, польский и другие славянские языки идут одной строкой: около 7 800 человек от 5 лет, меньше 1% этой группы. Из этой строки на город Jacksonville приходится около 7 400. Счёт города — самый большой среди мест Флориды. Счёт округа — не самый большой окружной итог в штате, и строка — не число «только русских». Мы работаем с русскоязычными клиентами. По этой строке мы не называем Duval русскоязычным округом. Адрес гаража — город, где машина ночует. Jacksonville, Jacksonville Beach, Atlantic Beach, Neptune Beach и Baldwin — не взаимозаменяемые ярлыки. FEMA ведёт четыре пляжных и городских имени как сообщества по наводнению отдельно от города Jacksonville.' },
+        { type: 'p', text: '**I-95** идёт через городскую часть округа с севера на юг. **I-10** стыкуется с ней в Jacksonville и уходит на запад. **I-295** — кольцо, и обе межштатные пересекают реку St. Johns. Пляжи лежат к востоку от Intracoastal, в стороне от этих миль автомагистрали. Дорога на работу в округе в одну сторону в среднем около 24 минут, и около 4% тех, кто ездит не из дома, тратят 60 минут и больше. Город Jacksonville показывает ту же среднюю. Ни та ни другая цифра — не путь до Florida City.' },
+        { type: 'p', text: 'Округ мы ведём удалённо. Офиса в округе Duval нет. Единственное время в пути, которое мы посчитали, — до Jacksonville City Hall, 117 West Duval Street: около 377 миль и около 7 часов без плотного трафика. Отдельное время для Jacksonville Beach, Atlantic Beach, Neptune Beach и Baldwin мы не публикуем. Дело идёт по телефону, в WhatsApp, по SMS и почте.' },
+      ],
+      checklistTitle: 'Что мы проверяем у водителей округа Duval',
+      checklist: [
+        '**Bodily injury liability (BI), ответственность за вред здоровью.** Для большинства водителей Флориды она не обязательна. I-95, I-10 и I-295 — скоростные.',
+        '**UM с теми же лимитами, что и BI**, и письменный отказ, если он ещё лежит в деле.',
+        '**Адрес гаража.** Машина в Jacksonville Beach не должна быть записана так, будто ночует в центре Jacksonville, а машина в Baldwin — так, будто ночует на острове.',
+        '**Comprehensive** на речную воду в центре и на обломки ветра. Collision не платит за подъём воды. Рекорд реки 2017 года — не глубина для каждой пляжной улицы.',
+        '**Франшиза collision, которую вы можете заплатить.**',
+        '**Medical payments** сверху PIP: PIP платит 80% медицинских счетов, не весь счёт.',
+        '**Каждый водитель в доме с правами**, включая человека с иностранными правами.',
+        '**GAP только как дополнение к автополису**, если остаток кредита может быть выше стоимости машины.',
+        '**Работа за рулём.** Доставка и поездки через приложение обычно требуют отдельного endorsement.',
+      ],
+      body: [
+        { type: 'h2', text: 'Минимум Флориды в Baldwin и на пляже один и тот же' },
+        { type: 'p', text: 'Каждой зарегистрированной машине нужны **$10 000 PIP** и **$10 000 PDL**, без перерыва. PIP — это не ОСАГО. PIP платит за ваши собственные травмы: 80% разумных медицинских счетов и 60% потерянного дохода. Обычно он также покрывает вас и родственников, которые живут с вами, если машину собьёт пешехода или велосипедиста. Первое лечение нужно начать в течение 14 дней, а выплаты сверх $2 500, как правило, требуют emergency medical condition. Законопроекты об отмене PIP не прошли комитет в марте 2026 года.' },
+        { type: 'p', text: 'BI, ответственность за вред здоровью другого человека, для большинства водителей Флориды не обязательна. Insurance Research Council оценил, что в 2023 году около 20,6% водителей Флориды были без страховки. Выше PIP отвечает **UM**, если она куплена вместе с BI. Без BI UM, как правило, не купить. Отказ от UM — только письменный. КАСКО ближе к comprehensive и collision. Comprehensive, если он уже был на полисе, — это про воду и мусор. С 24 марта 2023 года модифицированная сравнительная вина закрывает взыскание, если ваша вина в собственных травмах больше 50%, и срок большинства исков о небрежности — два года.' },
+        { type: 'h2', text: 'Рекорд реки — в центре. Потеря пирса — на пляже.' },
+        { type: 'p', text: 'Округ Duval не входит в High-Velocity Hurricane Zone. Раздел 1620 ограничивает эту зону округами Miami-Dade и Broward. Вне зоны — не тихий берег. Ураган Irma 11 сентября 2017 года поставил рекорд, который Национальная служба погоды в Jacksonville даёт для датчика моста Main Street: гребень около 12:30 дня, 5,57 фута NAVD88, выше отметки Dora 1964 года в 4,12 фута на том же datum. Служба связывает эту воду с предшествовавшим норд-остом, высокой водой, речным нагоном и дождём и считает около 350 спасений на воде в округе, особенно в Riverside, San Marco и в центре. Это река. Оценка пляжей штата за 2016 год — атлантическая сторона: Matthew снёс больше 300 футов восточного конца рыбацкого пирса Jacksonville Beach и унёс около 205 000 кубических ярдов песка и растительности с берегового проекта Duval. Машина на пляжной улице не попадает автоматически в историю реки в центре, а машина в Baldwin — в историю пирса. Comprehensive на воду и мусор должен был уже стоять на полисе. В отчёте центра ураганов о Milton позже измерено 3,01 фута выше средней высшей полной воды на датчике моста Buckman. Это другой datum, и на этой странице мы их не ранжируем. После ДТП с пострадавшими, гибелью или видимым ущербом от $2 000 нужно сообщить в полицию, шерифу или патрулю, получить помощь в течение 14 дней и позвонить нам. Назовите город. У Jacksonville есть своя страница. Пляжи и Baldwin — на этой странице, без отдельной.' },
+        { type: 'p', text: 'Нерезидент может ездить с действующими иностранными правами, если они при нём. International Driving Permit — перевод, а не замена. Когда вы резидент Флориды, на права штата есть 30 дней, а для регистрации нужен полис Флориды, как правило в течение 10 дней. Список Class E в справочнике — Канада, Франция, Тайвань и Южная Корея, плюс более узкое послабление для Германии. Остальные страны — оба экзамена, теория только на английском. Короткая кредитная история — андеррайтинг. Пришлите права и город. Полис мы не обещаем. M&K Agency — семейное агентство: в команде 12 человек и больше 5 000 клиентов по всей Флориде. **Пришлите нам свой полис — мы проверим покрытие.**' },
+      ],
+      officeTitle: 'Округ Duval обслуживаем из Florida City',
+      office: [
+        { type: 'p', text: 'Наш единственный офис — **33550 S Dixie Hwy, Suite 102, Florida City, FL 33034**. Офиса в Jacksonville, на пляжах, в Baldwin и в любой другой точке округа нет. Посчитанный путь, до мэрии Jacksonville, — около 377 миль и около 7 часов без плотного трафика. Расчёты, проверка, изменения и клеймы идут по телефону, в WhatsApp, по SMS и почте. Визит во Florida City — по записи.' },
+        { type: 'p', text: 'Часы: понедельник–пятница с 9 до 6, суббота по записи. Телефон (305) 859-3953, WhatsApp (971) 998-7313. В рабочее время агент перезванивает в течение часа.' },
+      ],
+      faqTitle: 'Страховка автомобиля в округе Duval: вопросы',
+      faq: [
+        { q: 'У вас есть офис в округе Duval?', a: 'Нет. Единственный офис во Florida City. До мэрии Jacksonville около 377 миль и около 7 часов без плотного трафика. Отдельное время для пляжных городов и для Baldwin мы не публикуем. Округ ведём по телефону, в WhatsApp, по SMS и почте.' },
+        { q: 'У каких мест есть своя страница?', a: 'У Jacksonville есть страница авто и страница дома. Jacksonville Beach, Atlantic Beach, Neptune Beach и Baldwin перечислены здесь без страницы. Адрес гаража всё равно должен быть местом, где машина ночует.' },
+        { q: 'Рекорд реки 2017 года относится к пляжам?', a: 'Гребень 5,57 фута NAVD88 Национальной службы погоды — это датчик моста Main Street в центре Jacksonville. Оценка пляжей штата за 2016 год — другой факт: ущерб пирсу и потеря песка в Jacksonville Beach. Ни одно из чисел не является глубиной для Baldwin. Comprehensive всё равно должен был уже стоять на полисе.' },
+        { q: 'Округ входит в High-Velocity Hurricane Zone?', a: 'Нет. Туда входят только Miami-Dade и Broward. Эта строительная линия не говорит, что реку или пляж обошло стороной.' },
+        { q: 'Можно застраховать машину с иностранными правами?', a: 'Иногда можно. Нерезидент может ездить с действующими иностранными правами. Когда вы резидент Флориды, на права штата есть 30 дней, а для регистрации нужен полис Флориды. Если вашей страны нет в списке послаблений справочника, готовьтесь к обоим экзаменам. Пришлите фото прав в WhatsApp и назовите город. Одобрение мы не обещаем.' },
+      ],
+      sources: sources('ru', [...SRC]),
+    },
+  },
+};
