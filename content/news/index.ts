@@ -61,6 +61,7 @@ import { edition as e20261128 } from './posts/2026-11-28-broward-federal-aid-mol
 import { edition as e20261129 } from './posts/2026-11-29-citizens-form-changes-safe-home-portal-monday-rain-hollywood-help';
 import { edition as e20261130 } from './posts/2026-11-30-sba-flood-loans-nfip-countdown-monday-showers';
 import { edition as e20261201 } from './posts/2026-12-01-record-wet-november-citizens-flood-rule-property-tax-session';
+import { edition as e20261202 } from './posts/2026-12-02-broward-sba-loans-insurance-plans-citizens-below-200k';
 
 export const editions: NewsEdition[] = [
   e20260926,
@@ -122,4 +123,5 @@ export const editions: NewsEdition[] = [
   e20261129,
   e20261130,
   e20261201,
+  e20261202,
 ];
