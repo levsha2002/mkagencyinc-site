@@ -19,7 +19,10 @@ type Key =
   | 'pbcFlood' | 'pbcWind' | 'nceiFllFlood' | 'nwsIrma'
   | 'acsNorthPort' | 'acsVenice' | 'acsSouthVenice' | 'acsSarasotaCity' | 'acsSarasota' | 'acsTampa' | 'acsHillsborough'
   | 'femaCis' | 'npFlood' | 'veniceFlood' | 'sarasotaFirm' | 'scgovFirm' | 'hcCoastal' | 'tampaFlood'
-  | 'nhcIan' | 'nhcMilton' | 'nhcHelene' | 'nwsHelene' | 'fdotHfb';
+  | 'nhcIan' | 'nhcMilton' | 'nhcHelene' | 'nwsHelene' | 'fdotHfb'
+  | 'acsJacksonville' | 'acsPalmCoast' | 'acsStPetersburg' | 'acsClearwater' | 'acsDuval' | 'acsFlagler' | 'acsPinellas'
+  | 'nwsIrmaJax' | 'fdepMatthew' | 'fdepIan' | 'nhcIanEast' | 'nhcHelenePinellas' | 'nhcMiltonNorth'
+  | 'palmCoastAbout' | 'palmCoastCharter';
 
 const EN_SUFFIX: Record<Lang, string> = { en: '', es: ' (en inglés)', ru: ' (на английском)' };
 
@@ -340,6 +343,66 @@ const S: Record<Key, { url: string; label: Record<Lang, string> }> = {
     en: 'FDOT District Seven: I-275 Howard Frankland Bridge between Tampa and St. Petersburg, new southbound span opened in 2025, crossing Old Tampa Bay',
     es: 'FDOT, Distrito Siete: puente Howard Frankland de la I-275 entre Tampa y St. Petersburg; el nuevo tramo en dirección sur abrió en 2025 y cruza Old Tampa Bay',
     ru: 'FDOT, District Seven: мост Howard Frankland на I-275 между Tampa и St. Petersburg; новый пролёт на юг открыт в 2025 году и пересекает Old Tampa Bay' } },
+  acsJacksonville: { url: 'https://data.census.gov/table/ACSDT5Y2024.B25024?g=160XX00US1235000', label: {
+    en: 'U.S. Census Bureau, ACS 2020–2024 5-year: population, age, nativity, place of birth, language, housing and commuting (B01003, B01001, B05002, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303, B08013), Jacksonville city',
+    es: 'Oficina del Censo, ACS 2020–2024 (5 años): población, edad, lugar de nacimiento, idioma, vivienda y traslado al trabajo (B01003, B01001, B05002, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303, B08013), ciudad de Jacksonville',
+    ru: 'Бюро переписи США, ACS 2020–2024 (5 лет): население, возраст, место рождения, язык, жильё и поездки на работу (B01003, B01001, B05002, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303, B08013), город Jacksonville' } },
+  acsPalmCoast: { url: 'https://data.census.gov/table/ACSDT5Y2024.B25024?g=160XX00US1254200', label: {
+    en: 'U.S. Census Bureau, ACS 2020–2024 5-year: population, age, nativity, place of birth, language, housing and commuting (B01003, B01001, B05002, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303, B08013), Palm Coast',
+    es: 'Oficina del Censo, ACS 2020–2024 (5 años): población, edad, lugar de nacimiento, idioma, vivienda y traslado al trabajo (B01003, B01001, B05002, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303, B08013), Palm Coast',
+    ru: 'Бюро переписи США, ACS 2020–2024 (5 лет): население, возраст, место рождения, язык, жильё и поездки на работу (B01003, B01001, B05002, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303, B08013), Palm Coast' } },
+  acsStPetersburg: { url: 'https://data.census.gov/table/ACSDT5Y2024.B25024?g=160XX00US1263000', label: {
+    en: 'U.S. Census Bureau, ACS 2020–2024 5-year: population, age, nativity, place of birth, language, housing and commuting (B01003, B01001, B05002, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303, B08013), St. Petersburg',
+    es: 'Oficina del Censo, ACS 2020–2024 (5 años): población, edad, lugar de nacimiento, idioma, vivienda y traslado al trabajo (B01003, B01001, B05002, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303, B08013), St. Petersburg',
+    ru: 'Бюро переписи США, ACS 2020–2024 (5 лет): население, возраст, место рождения, язык, жильё и поездки на работу (B01003, B01001, B05002, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303, B08013), St. Petersburg' } },
+  acsClearwater: { url: 'https://data.census.gov/table/ACSDT5Y2024.B25024?g=160XX00US1212875', label: {
+    en: 'U.S. Census Bureau, ACS 2020–2024 5-year: population, age, nativity, place of birth, language, housing and commuting (B01003, B01001, B05002, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303, B08013), Clearwater',
+    es: 'Oficina del Censo, ACS 2020–2024 (5 años): población, edad, lugar de nacimiento, idioma, vivienda y traslado al trabajo (B01003, B01001, B05002, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303, B08013), Clearwater',
+    ru: 'Бюро переписи США, ACS 2020–2024 (5 лет): население, возраст, место рождения, язык, жильё и поездки на работу (B01003, B01001, B05002, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303, B08013), Clearwater' } },
+  acsDuval: { url: 'https://data.census.gov/table/ACSDT5Y2024.B25024?g=050XX00US12031', label: {
+    en: 'U.S. Census Bureau, ACS 2020–2024 5-year: population, age, nativity, place of birth, language, housing and commuting (B01003, B01001, B05002, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303, B08013), Duval County',
+    es: 'Oficina del Censo, ACS 2020–2024 (5 años): población, edad, lugar de nacimiento, idioma, vivienda y traslado al trabajo (B01003, B01001, B05002, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303, B08013), condado de Duval',
+    ru: 'Бюро переписи США, ACS 2020–2024 (5 лет): население, возраст, место рождения, язык, жильё и поездки на работу (B01003, B01001, B05002, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303, B08013), округ Duval' } },
+  acsFlagler: { url: 'https://data.census.gov/table/ACSDT5Y2024.B25024?g=050XX00US12035', label: {
+    en: 'U.S. Census Bureau, ACS 2020–2024 5-year: population, age, nativity, place of birth, language, housing and commuting (B01003, B01001, B05002, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303, B08013), Flagler County',
+    es: 'Oficina del Censo, ACS 2020–2024 (5 años): población, edad, lugar de nacimiento, idioma, vivienda y traslado al trabajo (B01003, B01001, B05002, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303, B08013), condado de Flagler',
+    ru: 'Бюро переписи США, ACS 2020–2024 (5 лет): население, возраст, место рождения, язык, жильё и поездки на работу (B01003, B01001, B05002, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303, B08013), округ Flagler' } },
+  acsPinellas: { url: 'https://data.census.gov/table/ACSDT5Y2024.B25024?g=050XX00US12103', label: {
+    en: 'U.S. Census Bureau, ACS 2020–2024 5-year: population, age, nativity, place of birth, language, housing and commuting (B01003, B01001, B05002, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303, B08013), Pinellas County',
+    es: 'Oficina del Censo, ACS 2020–2024 (5 años): población, edad, lugar de nacimiento, idioma, vivienda y traslado al trabajo (B01003, B01001, B05002, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303, B08013), condado de Pinellas',
+    ru: 'Бюро переписи США, ACS 2020–2024 (5 лет): население, возраст, место рождения, язык, жильё и поездки на работу (B01003, B01001, B05002, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303, B08013), округ Pinellas' } },
+  nwsIrmaJax: { url: 'https://www.weather.gov/media/jax/TropicalEventSummary/Irma_PSH.pdf', label: {
+    en: 'National Weather Service Jacksonville: post-tropical cyclone report, Hurricane Irma (updated September 22, 2017); St. Johns River crest at the Main Street Bridge',
+    es: 'Servicio Meteorológico Nacional, Jacksonville: informe posterior al ciclón, huracán Irma (actualizado el 22 de septiembre de 2017); cresta del río St. Johns en el puente Main Street',
+    ru: 'Национальная служба погоды, Jacksonville: отчёт после циклона, ураган Irma (обновление 22 сентября 2017 г.); гребень реки St. Johns у моста Main Street' } },
+  fdepMatthew: { url: 'https://floridadep.gov/sites/default/files/HurricaneDamageAssessmentReport-2016.pdf', label: {
+    en: 'Florida Department of Environmental Protection: 2016 hurricane damage assessment of beaches and dunes, including Hurricane Matthew in Duval and Flagler counties',
+    es: 'Departamento de Protección Ambiental de Florida: evaluación de daños de 2016 en playas y dunas, incluido el huracán Matthew en los condados de Duval y Flagler',
+    ru: 'Департамент охраны окружающей среды Флориды: оценка ущерба пляжам и дюнам за 2016 год, включая ураган Matthew в округах Duval и Flagler' } },
+  fdepIan: { url: 'https://floridadep.gov/sites/default/files/Hurricane%20Ian%20%20Nicole_Final%20Report_Aug.%202023.pdf', label: {
+    en: 'Florida Department of Environmental Protection: Hurricane Ian and Hurricane Nicole post-storm beach conditions (revised August 2023), Flagler County Atlantic shore',
+    es: 'Departamento de Protección Ambiental de Florida: condiciones de la playa después de los huracanes Ian y Nicole (revisado en agosto de 2023), costa atlántica del condado de Flagler',
+    ru: 'Департамент охраны окружающей среды Флориды: состояние пляжа после ураганов Ian и Nicole (редакция августа 2023 г.), атлантический берег округа Flagler' } },
+  nhcIanEast: { url: 'https://www.nhc.noaa.gov/data/tcr/AL092022_Ian.pdf', label: {
+    en: 'National Hurricane Center: Tropical Cyclone Report, Hurricane Ian (2022); northeast Florida Atlantic inundation, beach erosion, and rainfall flooding in Flagler County',
+    es: 'Centro Nacional de Huracanes: informe del huracán Ian (2022); inundación en el Atlántico del noreste de Florida, erosión de playa e inundación por lluvia en el condado de Flagler',
+    ru: 'Национальный центр ураганов: отчёт об урагане Ian (2022); затопление атлантического берега северо-востока Флориды, размыв пляжа и дождевое затопление в округе Flagler' } },
+  nhcHelenePinellas: { url: 'https://www.nhc.noaa.gov/data/tcr/AL092024_Helene.pdf', label: {
+    en: 'National Hurricane Center: Tropical Cyclone Report, Hurricane Helene (2024); barrier-island water levels in Pinellas County and the St. Petersburg and Clearwater Beach tide gauges',
+    es: 'Centro Nacional de Huracanes: informe del huracán Helene (2024); niveles de agua en las islas barrera de Pinellas y los mareógrafos de St. Petersburg y Clearwater Beach',
+    ru: 'Национальный центр ураганов: отчёт об урагане Helene (2024); уровни воды на барьерных островах Pinellas и мареографы St. Petersburg и Clearwater Beach' } },
+  nhcMiltonNorth: { url: 'https://www.nhc.noaa.gov/data/tcr/AL142024_Milton.pdf', label: {
+    en: 'National Hurricane Center: Tropical Cyclone Report, Hurricane Milton (2024); 1–2 feet of inundation in Tampa Bay, rainfall near St. Petersburg, and the Buckman Bridge gauge',
+    es: 'Centro Nacional de Huracanes: informe del huracán Milton (2024); 1 a 2 pies de inundación en Tampa Bay, lluvia cerca de St. Petersburg y el medidor del puente Buckman',
+    ru: 'Национальный центр ураганов: отчёт об урагане Milton (2024); 1–2 фута затопления в Tampa Bay, дождь у St. Petersburg и датчик моста Buckman' } },
+  palmCoastAbout: { url: 'https://www.palmcoast.gov/about', label: {
+    en: 'City of Palm Coast: incorporated in 1999, saltwater and freshwater canals and the Intracoastal Waterway; City Hall at 160 Lake Avenue',
+    es: 'Ciudad de Palm Coast: incorporada en 1999, canales de agua salada y dulce y el Intracoastal; ayuntamiento en 160 Lake Avenue',
+    ru: 'City of Palm Coast: муниципалитет с 1999 года, солёные и пресные каналы и Intracoastal; мэрия по адресу 160 Lake Avenue' } },
+  palmCoastCharter: { url: 'https://www.flsenate.gov/Session/Bill/1999/1103', label: {
+    en: 'Florida Senate, HB 1103 (1999): City of Palm Coast created effective December 31, 1999',
+    es: 'Senado de Florida, HB 1103 (1999): la ciudad de Palm Coast se crea con efecto el 31 de diciembre de 1999',
+    ru: 'Сенат Флориды, HB 1103 (1999): город Palm Coast создан с 31 декабря 1999 года' } },
 };
 
 /** Localized source list for a page, in the given order. */

@@ -3,8 +3,8 @@ import { CITY_PAGES } from '@/content/pages/city';
 import s from './City.module.css';
 
 // "Areas we serve" links for the local city/county pages. Server component.
-// Grouped by county: Miami-Dade, Broward, Palm Beach, then the Gulf Coast
-// (Sarasota and Hillsborough). The Gulf Coast groups are remote service.
+// Grouped by county: Miami-Dade, Broward, Palm Beach, then the longer drives
+// (Sarasota, Hillsborough, Pinellas, Flagler, Duval). Those five are remote.
 // - variant 'section': two columns (auto / home) on the homepage, the Florida
 //   City product pages and the city pages themselves.
 // - variant 'footer': compact lines in the site footer.
@@ -13,9 +13,9 @@ type Lang = 'en' | 'es' | 'ru';
 const L = (lang: string): Lang => (lang === 'es' || lang === 'ru' ? lang : 'en');
 
 const T: Record<Lang, { title: string; auto: string; home: string; intro: string }> = {
-  en: { title: 'Areas we serve', auto: 'Car insurance', home: 'Home insurance', intro: 'We serve Miami-Dade, Broward and Palm Beach from our Florida City office, in person by appointment and by phone, WhatsApp, text and email. Sarasota County and Hillsborough County are a much longer drive, so we serve that Gulf Coast remotely by phone, WhatsApp, text and email.' },
-  es: { title: 'Zonas que atendemos', auto: 'Seguro de auto', home: 'Seguro de casa', intro: 'Atendemos Miami-Dade, Broward y Palm Beach desde nuestra oficina en Florida City, en persona con cita y por teléfono, WhatsApp, texto y correo. Los condados de Sarasota y Hillsborough quedan mucho más lejos, así que esa costa del Golfo la atendemos a distancia por teléfono, WhatsApp, texto y correo.' },
-  ru: { title: 'Где мы работаем', auto: 'Автостраховка', home: 'Страховка дома', intro: 'Miami-Dade, Broward и Palm Beach мы обслуживаем из офиса во Florida City — лично по записи, по телефону, в WhatsApp, по SMS и почте. Округа Sarasota и Hillsborough намного дальше, поэтому их мы ведём только удалённо: телефон, WhatsApp, SMS и почта.' },
+  en: { title: 'Areas we serve', auto: 'Car insurance', home: 'Home insurance', intro: 'We serve Miami-Dade, Broward and Palm Beach from our Florida City office, in person by appointment and by phone, WhatsApp, text and email. Sarasota, Hillsborough, Pinellas, Flagler and Duval are a much longer drive, so we serve those counties remotely by phone, WhatsApp, text and email.' },
+  es: { title: 'Zonas que atendemos', auto: 'Seguro de auto', home: 'Seguro de casa', intro: 'Atendemos Miami-Dade, Broward y Palm Beach desde nuestra oficina en Florida City, en persona con cita y por teléfono, WhatsApp, texto y correo. Sarasota, Hillsborough, Pinellas, Flagler y Duval quedan mucho más lejos, así que esos condados los atendemos a distancia por teléfono, WhatsApp, texto y correo.' },
+  ru: { title: 'Где мы работаем', auto: 'Автостраховка', home: 'Страховка дома', intro: 'Miami-Dade, Broward и Palm Beach мы обслуживаем из офиса во Florida City — лично по записи, по телефону, в WhatsApp, по SMS и почте. Округа Sarasota, Hillsborough, Pinellas, Flagler и Duval намного дальше, поэтому их мы ведём только удалённо: телефон, WhatsApp, SMS и почта.' },
 };
 
 const AREA: Record<string, Record<Lang, string>> = {
@@ -39,6 +39,13 @@ const AREA: Record<string, Record<Lang, string>> = {
   sarasota: { en: 'Sarasota County', es: 'Condado Sarasota', ru: 'Округ Sarasota' },
   tampa: { en: 'Tampa', es: 'Tampa', ru: 'Tampa' },
   hillsborough: { en: 'Hillsborough County', es: 'Condado Hillsborough', ru: 'Округ Hillsborough' },
+  jacksonville: { en: 'Jacksonville', es: 'Jacksonville', ru: 'Jacksonville' },
+  'palm-coast': { en: 'Palm Coast', es: 'Palm Coast', ru: 'Palm Coast' },
+  'st-petersburg': { en: 'St. Petersburg', es: 'St. Petersburg', ru: 'St. Petersburg' },
+  clearwater: { en: 'Clearwater', es: 'Clearwater', ru: 'Clearwater' },
+  duval: { en: 'Duval County', es: 'Condado Duval', ru: 'Округ Duval' },
+  flagler: { en: 'Flagler County', es: 'Condado Flagler', ru: 'Округ Flagler' },
+  pinellas: { en: 'Pinellas County', es: 'Condado Pinellas', ru: 'Округ Pinellas' },
 };
 
 const GROUPS: { hub: string; cities: string[] }[] = [
@@ -47,6 +54,9 @@ const GROUPS: { hub: string; cities: string[] }[] = [
   { hub: 'palm-beach', cities: ['boca-raton'] },
   { hub: 'sarasota', cities: ['north-port', 'venice'] },
   { hub: 'hillsborough', cities: ['tampa'] },
+  { hub: 'pinellas', cities: ['st-petersburg', 'clearwater'] },
+  { hub: 'flagler', cities: ['palm-coast'] },
+  { hub: 'duval', cities: ['jacksonville'] },
 ];
 
 function pathFor(line: 'auto' | 'home', area: string): string | undefined {

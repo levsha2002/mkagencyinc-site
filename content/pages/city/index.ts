@@ -19,6 +19,13 @@ import { CAR_NORTH_PORT } from './car-insurance-north-port-fl';
 import { CAR_VENICE } from './car-insurance-venice-fl';
 import { CAR_HILLSBOROUGH } from './car-insurance-hillsborough-county-fl';
 import { CAR_TAMPA } from './car-insurance-tampa-fl';
+import { CAR_DUVAL } from './car-insurance-duval-county-fl';
+import { CAR_JACKSONVILLE } from './car-insurance-jacksonville-fl';
+import { CAR_FLAGLER } from './car-insurance-flagler-county-fl';
+import { CAR_PALM_COAST } from './car-insurance-palm-coast-fl';
+import { CAR_PINELLAS } from './car-insurance-pinellas-county-fl';
+import { CAR_ST_PETERSBURG } from './car-insurance-st-petersburg-fl';
+import { CAR_CLEARWATER } from './car-insurance-clearwater-fl';
 import { HOME_HOMESTEAD } from './homeowners-insurance-homestead-fl';
 import { HOME_CUTLER_BAY } from './homeowners-insurance-cutler-bay-fl';
 import { HOME_KENDALL } from './homeowners-insurance-kendall-fl';
@@ -38,14 +45,21 @@ import { HOME_NORTH_PORT } from './homeowners-insurance-north-port-fl';
 import { HOME_VENICE } from './homeowners-insurance-venice-fl';
 import { HOME_HILLSBOROUGH } from './homeowners-insurance-hillsborough-county-fl';
 import { HOME_TAMPA } from './homeowners-insurance-tampa-fl';
+import { HOME_DUVAL } from './homeowners-insurance-duval-county-fl';
+import { HOME_JACKSONVILLE } from './homeowners-insurance-jacksonville-fl';
+import { HOME_FLAGLER } from './homeowners-insurance-flagler-county-fl';
+import { HOME_PALM_COAST } from './homeowners-insurance-palm-coast-fl';
+import { HOME_PINELLAS } from './homeowners-insurance-pinellas-county-fl';
+import { HOME_ST_PETERSBURG } from './homeowners-insurance-st-petersburg-fl';
+import { HOME_CLEARWATER } from './homeowners-insurance-clearwater-fl';
 import { HERO_IMAGES } from '../../hero/images';
 
 export type { CityPage, CityPageCopy } from './types';
 
 // Local SEO pages: city pages + county hubs. Routes live in app/[lang]/<slug>/.
 export const CITY_PAGES: CityPage[] = [
-  CAR_MIAMI_DADE, CAR_HOMESTEAD, CAR_CUTLER_BAY, CAR_KENDALL, CAR_MIAMI_BEACH, CAR_SUNNY_ISLES, CAR_AVENTURA, CAR_BROWARD, CAR_HALLANDALE, CAR_HOLLYWOOD, CAR_FORT_LAUDERDALE, CAR_POMPANO, CAR_PALM_BEACH, CAR_BOCA, CAR_SARASOTA, CAR_NORTH_PORT, CAR_VENICE, CAR_HILLSBOROUGH, CAR_TAMPA,
-  HOME_MIAMI_DADE, HOME_HOMESTEAD, HOME_CUTLER_BAY, HOME_KENDALL, HOME_MIAMI_BEACH, HOME_SUNNY_ISLES, HOME_AVENTURA, HOME_BROWARD, HOME_HALLANDALE, HOME_HOLLYWOOD, HOME_FORT_LAUDERDALE, HOME_POMPANO, HOME_PALM_BEACH, HOME_BOCA, HOME_SARASOTA, HOME_NORTH_PORT, HOME_VENICE, HOME_HILLSBOROUGH, HOME_TAMPA,
+  CAR_MIAMI_DADE, CAR_HOMESTEAD, CAR_CUTLER_BAY, CAR_KENDALL, CAR_MIAMI_BEACH, CAR_SUNNY_ISLES, CAR_AVENTURA, CAR_BROWARD, CAR_HALLANDALE, CAR_HOLLYWOOD, CAR_FORT_LAUDERDALE, CAR_POMPANO, CAR_PALM_BEACH, CAR_BOCA, CAR_SARASOTA, CAR_NORTH_PORT, CAR_VENICE, CAR_HILLSBOROUGH, CAR_TAMPA, CAR_PINELLAS, CAR_ST_PETERSBURG, CAR_CLEARWATER, CAR_FLAGLER, CAR_PALM_COAST, CAR_DUVAL, CAR_JACKSONVILLE,
+  HOME_MIAMI_DADE, HOME_HOMESTEAD, HOME_CUTLER_BAY, HOME_KENDALL, HOME_MIAMI_BEACH, HOME_SUNNY_ISLES, HOME_AVENTURA, HOME_BROWARD, HOME_HALLANDALE, HOME_HOLLYWOOD, HOME_FORT_LAUDERDALE, HOME_POMPANO, HOME_PALM_BEACH, HOME_BOCA, HOME_SARASOTA, HOME_NORTH_PORT, HOME_VENICE, HOME_HILLSBOROUGH, HOME_TAMPA, HOME_PINELLAS, HOME_ST_PETERSBURG, HOME_CLEARWATER, HOME_FLAGLER, HOME_PALM_COAST, HOME_DUVAL, HOME_JACKSONVILLE,
 ];
 
 export function getCityPage(path: string): CityPage {
