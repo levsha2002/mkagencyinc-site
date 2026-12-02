@@ -60,7 +60,7 @@ const en: PostTranslation = {
     { type: 'ul', items: [
       'The owner or registrant of a vehicle with **four or more wheels** that must be registered in Florida (s. 627.733). Motorcycles fall outside this definition. The tax collector will not issue a registration without proof of PIP and PDL (s. 320.02(5)(a)).',
       'Coverage must stay in force for the **whole registration period**, even if the car is parked, broken down or out of state (FLHSMV).',
-      'A nonresident whose car has been in Florida **more than 90 of the last 365 days** must carry it (s. 627.733(2)). A nonresident who takes a job here or enrolls children in a Florida public school must get a Florida registration and plate **within 10 days** (FLHSMV). Seasonal residents: see our [winter residents guide](/en/blog/winter-residents-florida-license-registration-insurance).',
+      'A nonresident whose car has been in Florida **more than 90 of the last 365 days** must carry it (s. 627.733(2)). A nonresident who takes a job here or enrolls children in a Florida public school must get a Florida registration and plate **within 10 days** (FLHSMV). Seasonal residents: see our [winter residents guide](/en/blog/winter-residents-florida-license-registration-insurance); new arrivals from abroad: [car insurance with a foreign license](/en/blog/seguro-auto-licencia-extranjera-florida).',
       'While driving, keep **proof of coverage** with you, on paper or on your phone (s. 316.646; see [electronic proof of insurance](/en/blog/electronic-proof-of-insurance-florida)).'
     ] },
 

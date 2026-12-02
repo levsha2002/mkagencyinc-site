@@ -57,7 +57,7 @@ const C: Record<Lang, any> = {
     faq: [
       { q: 'What car insurance is required in Florida City, FL?', a: 'Florida law requires $10,000 in Personal Injury Protection (PIP) and $10,000 in Property Damage Liability (PDL). Bodily injury liability is not required for most drivers but is strongly recommended — and required after certain violations (SR-22/FR-44).' },
       { q: 'Why is car insurance so expensive in Miami-Dade County?', a: 'High traffic density, one of the highest uninsured-driver rates in the country, storm exposure, and litigation costs all raise premiums. Reviewing your exact profile and applying every eligible discount is the most effective way to avoid overpaying.' },
-      { q: 'Can you insure drivers with a foreign or international license?', a: 'Yes. We work with newcomers every week in English, Spanish, and Russian, and explain every step of the process.' },
+      { q: 'Can you insure drivers with a foreign or international license?', a: 'Yes. We work with newcomers every week in English, Spanish, and Russian, and explain every step of the process.', link: { href: '/en/blog/seguro-auto-licencia-extranjera-florida', label: 'Guide: car insurance with a foreign license' } },
       { q: 'How fast can I get proof of insurance?', a: 'Usually the same day. Most policies can be quoted, bound, and documented within an hour — you leave with valid Florida proof of insurance.' },
       { q: 'Do you charge a fee for quotes?', a: 'No. Quotes are free and there is no obligation, and requesting one does not affect your credit score.' },
     ],
