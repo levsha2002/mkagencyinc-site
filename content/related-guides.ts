@@ -85,6 +85,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
       { blog: 'non-owner-sr22-florida' },
       { blog: 'sr22-florida-guia' },
       { blog: 'bodily-injury-liability-fr44-florida' },
+      { blog: 'sr22-policy-canceled-or-lapsed-florida' },
     ],
   },
   {
