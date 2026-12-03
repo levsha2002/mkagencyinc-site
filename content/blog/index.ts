@@ -62,6 +62,7 @@ import { post as winterResidentsLicenseRegistration } from './posts/winter-resid
 import { post as electronicProofOfInsurance } from './posts/electronic-proof-of-insurance-florida';
 import { post as spaceHeaterFireSafety } from './posts/space-heater-fire-safety-florida-homes';
 import { post as yearEndHomeownersRenewalChecklist } from './posts/year-end-homeowners-renewal-checklist-florida';
+import { post as sr22PolicyCanceledOrLapsed } from './posts/sr22-policy-canceled-or-lapsed-florida';
 
 
 export const posts: BlogPost[] = [
@@ -125,5 +126,6 @@ export const posts: BlogPost[] = [
   thanksgivingHolidayDriving,
   burstPipesColdWeather,
   addingDriverVehicleCommercialAuto,
+  sr22PolicyCanceledOrLapsed,
 ];
 
