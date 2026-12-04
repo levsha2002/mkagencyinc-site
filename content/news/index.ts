@@ -63,6 +63,7 @@ import { edition as e20261130 } from './posts/2026-11-30-sba-flood-loans-nfip-co
 import { edition as e20261201 } from './posts/2026-12-01-record-wet-november-citizens-flood-rule-property-tax-session';
 import { edition as e20261202 } from './posts/2026-12-02-broward-sba-loans-insurance-plans-citizens-below-200k';
 import { edition as e20261203 } from './posts/2026-12-03-palm-beach-flood-repair-aid-no-special-session-nfip-talks';
+import { edition as e20261204 } from './posts/2026-12-04-funding-deadline-el-nino-winter-miami-dade-budget-roofer-order';
 
 export const editions: NewsEdition[] = [
   e20260926,
@@ -126,4 +127,5 @@ export const editions: NewsEdition[] = [
   e20261201,
   e20261202,
   e20261203,
+  e20261204,
 ];
