@@ -64,6 +64,7 @@ import { edition as e20261201 } from './posts/2026-12-01-record-wet-november-cit
 import { edition as e20261202 } from './posts/2026-12-02-broward-sba-loans-insurance-plans-citizens-below-200k';
 import { edition as e20261203 } from './posts/2026-12-03-palm-beach-flood-repair-aid-no-special-session-nfip-talks';
 import { edition as e20261204 } from './posts/2026-12-04-funding-deadline-el-nino-winter-miami-dade-budget-roofer-order';
+import { edition as e20261205 } from './posts/2026-12-05-safe-home-portal-live-g20-turnpike-closures-record-warm-nights-funding-talks';
 
 export const editions: NewsEdition[] = [
   e20260926,
@@ -128,4 +129,5 @@ export const editions: NewsEdition[] = [
   e20261202,
   e20261203,
   e20261204,
+  e20261205,
 ];
