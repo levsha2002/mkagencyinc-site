@@ -91,6 +91,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
   {
     pages: ['/flood-insurance-homestead-fl'],
     links: [
+      { blog: 'flood-zone-x-elevation-certificate-florida' },
       { blog: 'king-tides-flood-insurance-miami-dade' },
       { blog: 'water-backup-vs-flood-insurance-florida' },
       { blog: 'burst-pipes-cold-weather-florida-insurance' },

@@ -63,6 +63,7 @@ import { post as electronicProofOfInsurance } from './posts/electronic-proof-of-
 import { post as spaceHeaterFireSafety } from './posts/space-heater-fire-safety-florida-homes';
 import { post as yearEndHomeownersRenewalChecklist } from './posts/year-end-homeowners-renewal-checklist-florida';
 import { post as sr22PolicyCanceledOrLapsed } from './posts/sr22-policy-canceled-or-lapsed-florida';
+import { post as floodZoneXElevationCertificate } from './posts/flood-zone-x-elevation-certificate-florida';
 
 
 export const posts: BlogPost[] = [
@@ -127,5 +128,6 @@ export const posts: BlogPost[] = [
   burstPipesColdWeather,
   addingDriverVehicleCommercialAuto,
   sr22PolicyCanceledOrLapsed,
+  floodZoneXElevationCertificate,
 ];
 
