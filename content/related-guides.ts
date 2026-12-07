@@ -91,6 +91,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
   {
     pages: ['/flood-insurance-homestead-fl'],
     links: [
+      { blog: 'nfip-reauthorization-deadline-december-2026' },
       { blog: 'flood-zone-x-elevation-certificate-florida' },
       { blog: 'king-tides-flood-insurance-miami-dade' },
       { blog: 'water-backup-vs-flood-insurance-florida' },
