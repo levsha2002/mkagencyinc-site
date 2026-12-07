@@ -66,6 +66,7 @@ import { edition as e20261203 } from './posts/2026-12-03-palm-beach-flood-repair
 import { edition as e20261204 } from './posts/2026-12-04-funding-deadline-el-nino-winter-miami-dade-budget-roofer-order';
 import { edition as e20261205 } from './posts/2026-12-05-safe-home-portal-live-g20-turnpike-closures-record-warm-nights-funding-talks';
 import { edition as e20261206 } from './posts/2026-12-06-flood-deadline-options-condo-meeting-rules-record-warmth-early-front';
+import { edition as e20261207 } from './posts/2026-12-07-flood-deadline-countdown-hottest-december-start-doral-g20-closures';
 
 export const editions: NewsEdition[] = [
   e20260926,
@@ -132,4 +133,5 @@ export const editions: NewsEdition[] = [
   e20261204,
   e20261205,
   e20261206,
+  e20261207,
 ];
