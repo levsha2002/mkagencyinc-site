@@ -64,6 +64,7 @@ import { post as spaceHeaterFireSafety } from './posts/space-heater-fire-safety-
 import { post as yearEndHomeownersRenewalChecklist } from './posts/year-end-homeowners-renewal-checklist-florida';
 import { post as sr22PolicyCanceledOrLapsed } from './posts/sr22-policy-canceled-or-lapsed-florida';
 import { post as floodZoneXElevationCertificate } from './posts/flood-zone-x-elevation-certificate-florida';
+import { post as nfipReauthorizationDeadline } from './posts/nfip-reauthorization-deadline-december-2026';
 
 
 export const posts: BlogPost[] = [
@@ -129,5 +130,6 @@ export const posts: BlogPost[] = [
   addingDriverVehicleCommercialAuto,
   sr22PolicyCanceledOrLapsed,
   floodZoneXElevationCertificate,
+  nfipReauthorizationDeadline,
 ];
 
