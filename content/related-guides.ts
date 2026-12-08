@@ -180,6 +180,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
   {
     pages: ['/work-truck-insurance-florida'],
     links: [
+      { blog: 'work-truck-helper-driver-florida' },
       { blog: 'commercial-auto-renewal-checklist-florida' },
       { blog: 'usdot-number-florida-work-trucks' },
     ],
