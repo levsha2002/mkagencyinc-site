@@ -67,6 +67,7 @@ import { edition as e20261204 } from './posts/2026-12-04-funding-deadline-el-nin
 import { edition as e20261205 } from './posts/2026-12-05-safe-home-portal-live-g20-turnpike-closures-record-warm-nights-funding-talks';
 import { edition as e20261206 } from './posts/2026-12-06-flood-deadline-options-condo-meeting-rules-record-warmth-early-front';
 import { edition as e20261207 } from './posts/2026-12-07-flood-deadline-countdown-hottest-december-start-doral-g20-closures';
+import { edition as e20261208 } from './posts/2026-12-08-home-rate-filings-flood-deadline-dense-fog-fema-aid-expands';
 
 export const editions: NewsEdition[] = [
   e20260926,
@@ -134,4 +135,5 @@ export const editions: NewsEdition[] = [
   e20261205,
   e20261206,
   e20261207,
+  e20261208,
 ];
