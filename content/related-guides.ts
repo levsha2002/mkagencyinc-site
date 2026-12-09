@@ -135,6 +135,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
   {
     pages: ['/contractor-insurance-florida'],
     links: [
+      { blog: 'general-liability-renewal-checklist-florida-trades' },
       { blog: 'certificate-of-insurance-contractors-florida' },
       { blog: 'additional-insured-vs-certificate-florida' },
       { blog: 'subcontractor-insurance-certificates-florida' },
