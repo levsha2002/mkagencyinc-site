@@ -66,6 +66,7 @@ import { post as sr22PolicyCanceledOrLapsed } from './posts/sr22-policy-canceled
 import { post as floodZoneXElevationCertificate } from './posts/flood-zone-x-elevation-certificate-florida';
 import { post as nfipReauthorizationDeadline } from './posts/nfip-reauthorization-deadline-december-2026';
 import { post as workTruckHelperDriver } from './posts/work-truck-helper-driver-florida';
+import { post as generalLiabilityRenewalChecklist } from './posts/general-liability-renewal-checklist-florida-trades';
 
 
 export const posts: BlogPost[] = [
@@ -133,5 +134,6 @@ export const posts: BlogPost[] = [
   floodZoneXElevationCertificate,
   nfipReauthorizationDeadline,
   workTruckHelperDriver,
+  generalLiabilityRenewalChecklist,
 ];
 
