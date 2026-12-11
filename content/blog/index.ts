@@ -6,6 +6,7 @@ import { post as hurricaneClaimChecklist } from './posts/hurricane-claim-checkli
 import { post as comprehensiveVsCollision } from './posts/comprehensive-vs-collision-florida';
 import { post as citizensFlood2027 } from './posts/citizens-flood-insurance-requirement-2027';
 import { post as citizensTakeoutOffer } from './posts/citizens-takeout-offer';
+import { post as citizensSsnFein } from './posts/citizens-ssn-fein-requirement-named-insured';
 import { post as uninsuredMotoristFlorida } from './posts/uninsured-motorist-coverage-florida';
 import { post as sr22FloridaGuia } from './posts/sr22-florida-guia';
 import { post as nonOwnerSr22Florida } from './posts/non-owner-sr22-florida';
@@ -73,6 +74,7 @@ import { post as generalLiabilityRenewalChecklist } from './posts/general-liabil
 export const posts: BlogPost[] = [
   citizensFlood2027,
   citizensTakeoutOffer,
+  citizensSsnFein,
   uninsuredMotoristFlorida,
   sr22FloridaGuia,
   nonOwnerSr22Florida,
