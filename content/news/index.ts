@@ -72,6 +72,7 @@ import { edition as e20261209 } from './posts/2026-12-09-flood-extension-text-ci
 import { edition as e20261210 } from './posts/2026-12-10-house-passes-flood-extension-citizens-interim-ceo-storms-el-nino';
 import { edition as e20261211 } from './posts/2026-12-11-flood-deadline-senate-vote-weekend-severe-storms-claim-rules';
 import { edition as e20261212 } from './posts/2026-12-12-congress-passes-flood-extension-storms-sunday-tuesday-doral-schools';
+import { edition as e20261213 } from './posts/2026-12-13-flood-extension-signed-storms-later-citizens-flood-rule';
 
 export const editions: NewsEdition[] = [
   e20260926,
@@ -144,4 +145,5 @@ export const editions: NewsEdition[] = [
   e20261210,
   e20261211,
   e20261212,
+  e20261213,
 ];
