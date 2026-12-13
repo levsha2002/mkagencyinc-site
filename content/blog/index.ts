@@ -69,6 +69,7 @@ import { post as nfipReauthorizationDeadline } from './posts/nfip-reauthorizatio
 import { post as workTruckHelperDriver } from './posts/work-truck-helper-driver-florida';
 import { post as floridaTextingWhileDriving } from './posts/florida-texting-while-driving-law';
 import { post as newYearsEveFireworks } from './posts/new-years-eve-fireworks-florida';
+import { post as sinkholeInsuranceFlorida } from './posts/sinkhole-insurance-florida';
 import { post as generalLiabilityRenewalChecklist } from './posts/general-liability-renewal-checklist-florida-trades';
 
 
@@ -141,5 +142,6 @@ export const posts: BlogPost[] = [
   generalLiabilityRenewalChecklist,
   floridaTextingWhileDriving,
   newYearsEveFireworks,
+  sinkholeInsuranceFlorida,
 ];
 

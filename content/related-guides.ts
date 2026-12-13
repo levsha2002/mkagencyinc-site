@@ -61,6 +61,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
       { blog: 'end-of-hurricane-season-checklist-florida' },
       { blog: 'space-heater-fire-safety-florida-homes' },
       { blog: 'new-years-eve-fireworks-florida' },
+      { blog: 'sinkhole-insurance-florida' },
       { blog: 'year-end-homeowners-renewal-checklist-florida' },
       { blog: 'florida-insurance-changes-january-2027' },
       { blog: 'king-tides-flood-insurance-miami-dade' },
