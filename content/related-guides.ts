@@ -30,6 +30,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
     links: [
       { blog: 'florida-minimum-car-insurance-requirements' },
       { blog: 'comprehensive-vs-collision-florida' },
+      { blog: 'windshield-claims-florida' },
       { blog: 'flood-damaged-used-car-florida' },
       { blog: 'florida-license-suspended-no-insurance' },
       { blog: 'uninsured-motorist-coverage-florida' },
