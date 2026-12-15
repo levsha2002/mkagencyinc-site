@@ -63,6 +63,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
       { blog: 'space-heater-fire-safety-florida-homes' },
       { blog: 'new-years-eve-fireworks-florida' },
       { blog: 'sinkhole-insurance-florida' },
+      { blog: 'dog-bite-liability-florida' },
       { blog: 'year-end-homeowners-renewal-checklist-florida' },
       { blog: 'florida-insurance-changes-january-2027' },
       { blog: 'king-tides-flood-insurance-miami-dade' },
@@ -129,6 +130,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
     links: [
       { blog: 'umbrella-insurance-explained-florida' },
       { blog: 'lending-your-car-florida-owner-liability' },
+      { blog: 'dog-bite-liability-florida' },
     ],
   },
   {
