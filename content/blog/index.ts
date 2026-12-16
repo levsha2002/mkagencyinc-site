@@ -72,6 +72,7 @@ import { post as newYearsEveFireworks } from './posts/new-years-eve-fireworks-fl
 import { post as sinkholeInsuranceFlorida } from './posts/sinkhole-insurance-florida';
 import { post as windshieldClaimsFlorida } from './posts/windshield-claims-florida';
 import { post as dogBiteLiabilityFlorida } from './posts/dog-bite-liability-florida';
+import { post as treeFellOnHouseOrCarFlorida } from './posts/tree-fell-on-house-or-car-florida';
 import { post as generalLiabilityRenewalChecklist } from './posts/general-liability-renewal-checklist-florida-trades';
 
 
@@ -147,5 +148,6 @@ export const posts: BlogPost[] = [
   sinkholeInsuranceFlorida,
   windshieldClaimsFlorida,
   dogBiteLiabilityFlorida,
+  treeFellOnHouseOrCarFlorida,
 ];
 
