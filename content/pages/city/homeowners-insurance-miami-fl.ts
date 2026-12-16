@@ -1,0 +1,186 @@
+import type { CityPage } from './types';
+import { sources } from './sources';
+
+// /[lang]/homeowners-insurance-miami-fl. Facts checked 2026-12-16.
+// ACS 2020–2024, Miami city: units 223,826; detached 50,247 (22.4%);
+// 50+ unit buildings 89,817 (40.1%); median year 1979; pre-1970 87,789 (39.2%);
+// 2000 or later 81,463 (36.4%); occupied 194,821; owner 60,068 (30.8%);
+// seasonal vacant 9,480 (4.2% of units); age 65+ 15.9%.
+// Flood: county page says maps effective Sept 11, 2009; 2021 preliminary not effective.
+// Status book retrieved 2026-12-16 lists 02/19/27(>) for the city. CRS class 6, eff 10/01/22.
+// Do not treat Feb 19, 2027 as the map in force on the day this page was written.
+// Drive to City Hall: 30.0 mi / 41.4 min (Census geocoder + OSRM).
+const SRC = ['acsMiami', 'fbcHvhz', 'mdProductControl', 'windForm', 'mitigation', 'roofAge', 'deductibles', 'claimDeadline', 'condoMaster', 'lossAssessment', 'condoInspections', 'floodsmart', 'mdFloodMaps', 'miamiKing', 'mdKing', 'andrew', 'nwsIrma', 'femaCis'] as const;
+
+export const HOME_MIAMI: CityPage = {
+  path: '/homeowners-insurance-miami-fl',
+  line: 'home',
+  kind: 'city',
+  area: 'miami',
+  parent: '/homeowners-insurance-miami-dade-county-fl',
+  heroImage: 'condo-01',
+  published: '2026-12-16',
+  modified: '2026-12-16',
+  areaServed: [
+    { '@type': 'City', name: 'Miami, FL' },
+    { '@type': 'AdministrativeArea', name: 'Miami-Dade County, FL' },
+  ],
+  copy: {
+    en: {
+      metaTitle: 'Home and Condo Insurance in Miami, FL | M&K Agency',
+      metaDesc: 'Home and condo insurance in the City of Miami: HO-6, master policies, older houses, king tides, and the flood-map date. Served from Florida City.',
+      breadcrumb: 'Miami',
+      kicker: 'Home and condo insurance · Miami, FL',
+      h1a: 'Home and condo insurance in Miami,',
+      h1b: 'for a tower on the bay and a house inland.',
+      sub: 'Brickell, downtown and Edgewater are not the whole city. We read the policy against the building you actually have. English, Spanish or Russian. The office is in Florida City.',
+      serviceType: 'Homeowners and condo insurance',
+      intro: [
+        { type: 'h2', text: 'Two housing stocks in one city limit' },
+        { type: 'p', text: 'The City of Miami had about 224,000 housing units in the 2020–2024 Census estimates, and about 460,000 residents. About 40% of the units are in buildings of 50 or more. About 22% are detached houses. The median year built is 1979, and that average hides two waves. About 39% of units were built before 1970. About 36% were built in 2000 or later. Of the occupied homes, only about 31% are owner-occupied. About 9,500 units were vacant for seasonal use, roughly 4% of the stock. This is not the barrier island. Miami Beach is a separate city, with its own page. The high-rises people mean when they say Brickell, downtown and Edgewater sit inside this city, on the bay. So do older house blocks away from the water.' },
+        { type: 'p', text: 'The city is in the High-Velocity Hurricane Zone. Florida Building Code section 1620 sets design wind speeds by risk category: 165 mph for Category I, 175 mph for Category II, 186 mph for Category III and 195 mph for Category IV. Openings and roofing used here need an approved HVHZ product, such as a Miami-Dade Notice of Acceptance. A large share of both the pre-1970 houses and the older condominium buildings was standing before that rule. A 2010s tower and a 1950s house do not take the same policy form, even when they share a ZIP code.' },
+        { type: 'p', text: 'About 69% of people age 5 and older speak Spanish at home. Census table C16001 counts about 1,900 people in that age group who speak Russian, Polish or another Slavic language. The line is not Russian alone. The policy conversation has to work in the language the declarations are actually read in. We do that in English, Spanish or Russian.' },
+      ],
+      checklistTitle: 'What we check on a Miami house or condo policy',
+      checklist: [
+        '**Which form you have.** A detached house, a rented apartment and a unit you own in a tower are three different policies.',
+        '**The master policy’s exclusions,** if the home is a condominium: flooring, cabinets, appliances and your belongings stay on the HO-6.',
+        '**Loss assessment above the $2,000 minimum,** and the difference between a covered loss and a reserve or milestone assessment.',
+        '**Law and ordinance** on a pre-1970 house or an older tower, where a repair has to meet today’s HVHZ rule.',
+        '**The hurricane deductible** you can actually pay, once per calendar year, on a house policy.',
+        '**Wind-mitigation credits** where the OIR-B1-1802 form is the right document. A unit in a tower usually is not that form.',
+        '**Flood as its own policy.** King-tide water on a street is not what an HO-3 or an HO-6 pays.',
+        '**The roof-age rule** on a house: a roof under 15 years is not, by itself, a reason to refuse a policy issued or renewed since July 1, 2022.',
+      ],
+      body: [
+        { type: 'h2', text: 'A tower policy starts where the association’s stops' },
+        { type: 'p', text: 'Florida Statute 718.111(11) requires the condominium association to insure the building and to exclude the interior of the unit: floor, wall and ceiling coverings, electrical fixtures, appliances, the water heater, built-in cabinets and countertops, window treatments and personal property. That interior is an HO-6, together with your liability and loss of use if you cannot live in the unit. Statute 627.714 requires at least $2,000 of loss-assessment coverage for an assessment tied to a loss the association insures. Two thousand dollars is a floor. A hurricane deductible on a large building, split across the owners, is often larger. Read the form.' },
+        { type: 'p', text: 'A special assessment to fund reserves, or to pay for work a milestone inspection required, is generally not that kind of loss. Residential condominiums of three or more habitable stories need a milestone inspection, generally at 30 years and every 10 years after, or at 25 years if the local building official requires the earlier date, plus a structural integrity reserve study at least every 10 years. The certificate of occupancy is the clock. In a city where about 39% of units were built before 1970, a large share of buildings is past the first inspection date, and the newer bayfront towers have their own calendar. Send the notice, the association’s certificate and your declarations. We will say which document a policy might respond to. We will not say you are covered until the form says so.' },
+        { type: 'h2', text: 'The house, the renter, and the roof' },
+        { type: 'p', text: 'Most occupied homes in the city are rented. The landlord’s building policy and the tenant’s belongings are not the same contract. If you own the detached house, the questions are the ones the HVHZ was written for: the roof, the openings, the hurricane deductible and flood. Insurers must give credit for wind-resistant features the mitigation form actually documents. Hurricane deductibles are offered at $500 or at 2%, 5% or 10% of the dwelling limit and apply once per calendar year. For a roof, an insurer cannot refuse a policy issued or renewed since July 1, 2022 only because the roof is under 15 years old. Property claims have a clock: notice of a new claim is generally due within one year, a hurricane’s date of loss is landfall, and supplemental claims generally have 18 months.' },
+        { type: 'h2', text: 'King tides, and which flood map is actually in force' },
+        { type: 'p', text: 'No homeowners policy and no HO-6 covers flood, including storm surge and the water a king tide leaves on a street. The City of Miami says a king tide can flood streets near the water and low-lying areas when it is not raining, mostly from September through November. The county says these are the highest predicted tides of the year. That water is a separate policy. An NFIP policy usually takes 30 days to start unless it is tied to a loan closing. The program caps are $250,000 for the building and $100,000 for contents. Those caps are not a promise that a unit or a house will be rebuilt for that amount.' },
+        { type: 'p', text: 'Which map is in force is a date question, and the dates do not all say the same thing. Miami-Dade County’s flood page says the current FEMA maps became effective on September 11, 2009, and that the preliminary maps published in 2021 are not effective. The FEMA Community Status Book, retrieved December 16, 2026, lists February 19, 2027 as the current effective map date for the City of Miami and marks it (>). The book’s legend says that mark means the date is after the date of the report. This page does not tell you to treat the February 2027 panels as the map an insurer is using today. On that same book the city’s CRS class is Class 6, with a current effective date of October 1, 2022. The class is not a statement about what your policy will pay.' },
+        { type: 'p', text: 'Hurricane Andrew’s landfall on August 24, 1992 was in southern Miami-Dade, south of the city. The National Hurricane Center’s county figures, about 25,500 homes destroyed and more than 101,000 damaged, are county figures, not a count inside the city limits. The zone the city lives in was written after that storm. Hurricane Irma, in September 2017, is the wind the National Weather Service ties to downtown: sustained winds in coastal Miami-Dade from downtown northward likely peaked around 65 to 70 mph. That is wind. It is not a flood payment, and it is not the Atlantic beach inundation number. M&K Agency is family-owned, with a team of 12 and more than 5,000 clients across Florida. **Send us your policy and we’ll check your coverage.**' },
+      ],
+      officeTitle: 'Serving the city from Florida City',
+      office: [
+        { type: 'p', text: 'We do not have an office in Miami. The office is at **33550 S Dixie Hwy, Suite 102, Florida City, FL 33034**, about 30 miles south of Miami City Hall at 3500 Pan American Drive. In light traffic the drive is about 41 minutes. Clients send the declarations, the association certificate and photos by phone, WhatsApp, text or email. A visit is by appointment.' },
+        { type: 'p', text: 'Hours are Monday to Friday, 9 to 6, and Saturday by appointment. Call (305) 859-3953 or WhatsApp (971) 998-7313. During business hours an agent calls back within an hour.' },
+      ],
+      faqTitle: 'Home and condo insurance in Miami: common questions',
+      faq: [
+        { q: 'Is a Brickell unit the same policy as a house in the city?', a: 'No. A unit you own in a condominium is an HO-6 next to the association’s master policy. A detached house is a homeowners form, with its own roof, hurricane deductible and wind-mitigation form. About 40% of the city’s units are in buildings of 50 or more, and about 22% are detached houses. Send the declarations and, for a condo, the association certificate.' },
+        { q: 'The board assessed me after a milestone inspection. Will insurance pay?', a: 'Often no. Loss-assessment coverage, at least $2,000 and more if you bought it, can respond to certain assessments for a covered property loss or, depending on the form, the association’s deductible. An assessment to fill reserves or to pay for milestone repairs is generally not that. Send the notice and both policies.' },
+        { q: 'I rent. What is mine to insure?', a: 'About 69% of occupied homes in the city are rented. The landlord’s policy is not your furniture, and your policy is not the landlord’s building. Flood is a third contract. Send what you have and say whether you own or rent.' },
+        { q: 'Which flood map should I use?', a: 'The county’s page says the maps in use became effective on September 11, 2009, and that the 2021 preliminary maps are not effective. The status book lists February 19, 2027 for the city with a mark that the date is after the report. Do not treat that future date as today’s map. King-tide water on a street is still a flood question, whatever the panel says.' },
+        { q: 'Do you have an office in the city?', a: 'No. We serve Miami from Florida City, about 30 miles and about 41 minutes from City Hall in light traffic, by phone, WhatsApp, text and email. A visit is by appointment. We will not tell you that you are covered until the form says so.' },
+      ],
+      sources: sources('en', [...SRC]),
+    },
+    es: {
+      metaTitle: 'Seguro de Casa y Condominio en Miami | M&K Agency',
+      metaDesc: 'Seguro de casa y condominio en la ciudad de Miami: HO-6, póliza maestra, casas antiguas, marea rey y la fecha del mapa. Desde Florida City.',
+      breadcrumb: 'Miami',
+      kicker: 'Seguro de casa y condominio · Miami, FL',
+      h1a: 'Seguro de casa y condominio en Miami,',
+      h1b: 'para una torre en la bahía y una casa tierra adentro.',
+      sub: 'Brickell, el centro y Edgewater no son toda la ciudad. Leemos la póliza contra el edificio que usted tiene de verdad. En español, inglés o ruso. La oficina está en Florida City.',
+      serviceType: 'Seguro de casa y condominio',
+      intro: [
+        { type: 'h2', text: 'Dos parques de vivienda dentro del mismo límite' },
+        { type: 'p', text: 'La ciudad de Miami tenía unas 224,000 viviendas en las estimaciones del Censo 2020–2024, y unos 460,000 habitantes. Cerca del 40% de las unidades está en edificios de 50 o más. Cerca del 22% son casas separadas. El año mediano de construcción es 1979, y ese promedio esconde dos oleadas. Cerca del 39% de las unidades se construyó antes de 1970. Cerca del 36% se construyó a partir de 2000. De las viviendas ocupadas, solo cerca del 31% tiene dueño ocupante. Unas 9,500 unidades estaban vacías por uso de temporada, más o menos el 4% del parque. Esto no es la isla barrera. Miami Beach es otra ciudad y tiene su propia página. Las torres de las que se habla al decir Brickell, el centro y Edgewater están dentro de esta ciudad, sobre la bahía. También lo están las cuadras de casas más viejas, lejos del agua.' },
+        { type: 'p', text: 'La ciudad está en la High-Velocity Hurricane Zone. La sección 1620 del Código de Construcción de Florida fija velocidades de viento de diseño según la categoría de riesgo: 165 mph para la categoría I, 175 para la II, 186 para la III y 195 para la IV. Las aberturas y el techo que se usan aquí necesitan un producto aprobado para la HVHZ, como un Notice of Acceptance de Miami-Dade. Una parte grande de las casas de antes de 1970 y de los condominios más viejos ya estaba en pie antes de esa regla. Una torre de la década de 2010 y una casa de los años cincuenta no llevan el mismo formulario, aunque compartan código postal.' },
+        { type: 'p', text: 'Cerca del 69% de las personas de 5 años o más habla español en casa. La tabla C16001 cuenta unas 1,900 personas de ese grupo que hablan ruso, polaco u otra lengua eslava. La línea no es solo ruso. La conversación sobre la póliza tiene que hacerse en el idioma en el que de verdad se leen las declaraciones. Lo hacemos en español, inglés o ruso.' },
+      ],
+      checklistTitle: 'Lo que revisamos en una póliza de casa o condominio en Miami',
+      checklist: [
+        '**Qué formulario tiene.** Una casa separada, un apartamento alquilado y una unidad propia en una torre son tres pólizas distintas.',
+        '**Las exclusiones de la póliza maestra,** si la vivienda es un condominio: pisos, gabinetes, electrodomésticos y sus cosas quedan en el HO-6.',
+        '**La evaluación por pérdida por encima del mínimo de $2,000,** y la diferencia entre una pérdida cubierta y una evaluación de reservas o de hito.',
+        '**Ley y ordenanza** en una casa de antes de 1970 o en una torre vieja, donde la reparación tiene que cumplir la regla HVHZ de hoy.',
+        '**El deducible de huracán** que de verdad puede pagar, una vez por año calendario, en una póliza de casa.',
+        '**Créditos de mitigación de viento** cuando el formulario OIR-B1-1802 es el documento correcto. Una unidad en una torre, por lo general, no es ese formulario.',
+        '**La inundación como póliza aparte.** El agua de una marea rey en la calle no es lo que paga un HO-3 o un HO-6.',
+        '**La regla de edad del techo** en una casa: un techo de menos de 15 años no es, por sí solo, motivo para rechazar una póliza emitida o renovada desde el 1 de julio de 2022.',
+      ],
+      body: [
+        { type: 'h2', text: 'La póliza de una torre empieza donde termina la de la asociación' },
+        { type: 'p', text: 'El estatuto 718.111(11) exige que la asociación del condominio asegure el edificio y excluya el interior de la unidad: revestimientos de piso, pared y techo, instalaciones eléctricas, electrodomésticos, el calentador de agua, gabinetes y encimeras empotrados, tratamientos de ventana y bienes personales. Ese interior es un HO-6, junto con su responsabilidad y la pérdida de uso si no puede vivir en la unidad. El estatuto 627.714 exige al menos $2,000 de cobertura de evaluación por pérdida cuando la evaluación está atada a una pérdida que asegura la asociación. Dos mil dólares es un piso. El deducible de huracán de un edificio grande, repartido entre los dueños, suele ser mayor. Lea el formulario.' },
+        { type: 'p', text: 'Una evaluación especial para fondear reservas, o para pagar un trabajo que exigió una inspección de hito, en general no es ese tipo de pérdida. Los condominios residenciales de tres pisos habitables o más necesitan una inspección de hito, en general a los 30 años y después cada 10, o a los 25 si el funcionario local exige la fecha anterior, más un estudio de reservas de integridad estructural al menos cada 10 años. El reloj es el certificado de ocupación. En una ciudad donde cerca del 39% de las unidades se construyó antes de 1970, una parte grande de los edificios ya pasó la primera fecha, y las torres nuevas de la bahía tienen su propio calendario. Envíe el aviso, el certificado de la asociación y sus declaraciones. Le diremos a qué documento podría responder la póliza. No le diremos que está cubierto hasta que el formulario lo diga.' },
+        { type: 'h2', text: 'La casa, quien alquila y el techo' },
+        { type: 'p', text: 'La mayoría de las viviendas ocupadas de la ciudad se alquilan. La póliza del edificio del propietario y las cosas de quien alquila no son el mismo contrato. Si usted es dueño de la casa separada, las preguntas son las que motivaron la HVHZ: el techo, las aberturas, el deducible de huracán y la inundación. La aseguradora debe dar crédito por los elementos resistentes al viento que el formulario de mitigación documenta de verdad. El deducible de huracán se ofrece en $500 o en 2%, 5% o 10% del límite de la vivienda y se aplica una vez por año calendario. En el techo, la aseguradora no puede rechazar una póliza emitida o renovada desde el 1 de julio de 2022 solo porque el techo tiene menos de 15 años. Los reclamos de propiedad tienen reloj: el aviso de un reclamo nuevo, en general, vence en un año; en un huracán la fecha de la pérdida es la llegada a tierra; los suplementarios, en general, tienen 18 meses.' },
+        { type: 'h2', text: 'La marea rey, y qué mapa de inundación está vigente' },
+        { type: 'p', text: 'Ninguna póliza de casa y ningún HO-6 cubre la inundación, incluida la marejada y el agua que una marea rey deja en la calle. La ciudad de Miami dice que una marea rey puede inundar calles cerca del agua y zonas bajas cuando no llueve, sobre todo de septiembre a noviembre. El condado dice que son las mareas previstas más altas del año. Esa agua es otra póliza. Una póliza del NFIP normalmente tarda 30 días en empezar, salvo que esté atada al cierre de un préstamo. Los topes del programa son $250,000 para el edificio y $100,000 para el contenido. Esos topes no prometen que una unidad o una casa se reconstruya por esa suma.' },
+        { type: 'p', text: 'Cuál mapa está vigente es una pregunta de fechas, y las fechas no dicen todas lo mismo. La página de inundación del condado dice que los mapas actuales de FEMA entraron en vigor el 11 de septiembre de 2009 y que los mapas preliminares publicados en 2021 no están vigentes. El Community Status Book de FEMA, consultado el 16 de diciembre de 2026, lista el 19 de febrero de 2027 como fecha vigente del mapa de la ciudad de Miami y la marca con (>). La leyenda del libro dice que esa marca significa que la fecha es posterior a la fecha del informe. Esta página no le pide que trate los paneles de febrero de 2027 como el mapa que una aseguradora usa hoy. En ese mismo libro la clase CRS de la ciudad es la clase 6, con fecha vigente del 1 de octubre de 2022. La clase no dice lo que pagará su póliza.' },
+        { type: 'p', text: 'La llegada a tierra del huracán Andrew, el 24 de agosto de 1992, fue en el sur de Miami-Dade, al sur de la ciudad. Las cifras del condado en el Centro Nacional de Huracanes, unas 25,500 viviendas destruidas y más de 101,000 dañadas, son cifras del condado, no un conteo dentro de los límites de la ciudad. La zona en la que vive la ciudad se escribió después de esa tormenta. El huracán Irma, en septiembre de 2017, es el viento que el Servicio Meteorológico Nacional ata al centro: los vientos sostenidos en la costa de Miami-Dade, desde el downtown hacia el norte, probablemente llegaron a unos 65 a 70 mph. Eso es viento. No es un pago por inundación, y no es la cifra de agua en la playa atlántica. M&K Agency es una agencia familiar, con un equipo de 12 personas y más de 5,000 clientes en toda Florida. **Envíenos su póliza y la revisamos.**' },
+      ],
+      officeTitle: 'La ciudad se atiende desde Florida City',
+      office: [
+        { type: 'p', text: 'No tenemos oficina en Miami. La oficina está en **33550 S Dixie Hwy, Suite 102, Florida City, FL 33034**, a unas 30 millas al sur del ayuntamiento, en 3500 Pan American Drive. Sin tráfico pesado el viaje es de unos 41 minutos. Los clientes mandan las declaraciones, el certificado de la asociación y las fotos por teléfono, WhatsApp, texto o correo. La visita es con cita.' },
+        { type: 'p', text: 'El horario es de lunes a viernes, de 9 a 6, y el sábado con cita. Llame al (305) 859-3953 o por WhatsApp al (971) 998-7313. En horario de oficina un agente devuelve la llamada dentro de una hora.' },
+      ],
+      faqTitle: 'Seguro de casa y condominio en Miami: preguntas frecuentes',
+      faq: [
+        { q: '¿Una unidad en Brickell es la misma póliza que una casa en la ciudad?', a: 'No. Una unidad propia en un condominio es un HO-6 junto a la póliza maestra de la asociación. Una casa separada es un formulario de propietarios, con su techo, su deducible de huracán y su formulario de mitigación. Cerca del 40% de las unidades de la ciudad está en edificios de 50 o más, y cerca del 22% son casas separadas. Envíe las declaraciones y, si es condominio, el certificado de la asociación.' },
+        { q: 'La junta me evaluó después de una inspección de hito. ¿Lo paga el seguro?', a: 'Muchas veces no. La cobertura de evaluación por pérdida, de al menos $2,000 y más si usted la compró, puede responder a ciertas evaluaciones por una pérdida cubierta o, según el formulario, al deducible de la asociación. Una evaluación para llenar reservas o pagar reparaciones de hito, en general, no es eso. Envíe el aviso y las dos pólizas.' },
+        { q: 'Alquilo. ¿Qué me toca asegurar?', a: 'Cerca del 69% de las viviendas ocupadas de la ciudad se alquilan. La póliza del propietario no son sus muebles, y su póliza no es el edificio del propietario. La inundación es un tercer contrato. Envíe lo que tenga y diga si es dueño o inquilino.' },
+        { q: '¿Qué mapa de inundación debo usar?', a: 'La página del condado dice que los mapas en uso entraron en vigor el 11 de septiembre de 2009 y que los preliminares de 2021 no están vigentes. El libro de estado lista el 19 de febrero de 2027 para la ciudad, con una marca de que la fecha es posterior al informe. No trate esa fecha futura como el mapa de hoy. El agua de una marea rey en la calle sigue siendo una pregunta de inundación, diga lo que diga el panel.' },
+        { q: '¿Tienen oficina en la ciudad?', a: 'No. Atendemos Miami desde Florida City, a unas 30 millas y unos 41 minutos del ayuntamiento sin tráfico pesado, por teléfono, WhatsApp, texto y correo. La visita es con cita. No le diremos que está cubierto hasta que el formulario lo diga.' },
+      ],
+      sources: sources('es', [...SRC]),
+    },
+    ru: {
+      metaTitle: 'Страховка дома и кондо в Miami, FL | M&K Agency',
+      metaDesc: 'Дом и кондо в городе Miami: HO-6, мастер-полис, старые дома, king tide и дата карты затопления. Обслуживаем из офиса во Florida City.',
+      breadcrumb: 'Miami',
+      kicker: 'Страховка дома и кондо · Miami, FL',
+      h1a: 'Страховка дома и кондо в Miami,',
+      h1b: 'для башни у залива и для дома в глубине города.',
+      sub: 'Brickell, даунтаун и Edgewater — не весь город. Читаем полис против того здания, которое у вас есть. По-русски, по-английски или по-испански. Офис во Florida City.',
+      serviceType: 'Страхование дома и кондоминиума',
+      intro: [
+        { type: 'h2', text: 'Два жилых фонда внутри одной городской черты' },
+        { type: 'p', text: 'В городе Miami по оценке Census 2020–2024 около 224 000 единиц жилья и около 460 000 жителей. Около 40% единиц — в зданиях от 50 квартир. Около 22% — отдельные дома. Медианный год постройки — 1979, и эта цифра прячет две волны. Около 39% единиц построены до 1970 года. Около 36% — с 2000 года. Среди занятых жилищ только около 31% занимают собственники. Около 9 500 единиц пустовали как сезонные, примерно 4% фонда. Это не барьерный остров. Miami Beach — другой город, у него своя страница. Высотки, о которых говорят, называя Brickell, даунтаун и Edgewater, стоят внутри этого города, у залива. Стоят здесь и кварталы старых домов в стороне от воды.' },
+        { type: 'p', text: 'Город входит в High-Velocity Hurricane Zone. Раздел 1620 Florida Building Code задаёт расчётную скорость ветра по категории риска: 165 миль в час для категории I, 175 для II, 186 для III и 195 для IV. Проёмы и кровля, которые ставят здесь, требуют одобренного продукта HVHZ, например Miami-Dade Notice of Acceptance. Большая доля домов до 1970 года и более старых кондо уже стояла до этого правила. Башня 2010-х и дом 1950-х не получают одну и ту же форму полиса, даже если у них один ZIP.' },
+        { type: 'p', text: 'Около 69% людей от 5 лет говорят дома по-испански. Таблица C16001 считает около 1 900 человек этого возраста, которые говорят по-русски, по-польски или на другом славянском языке. Строка — не один только русский. Разговор о полисе должен идти на том языке, на котором declarations действительно читают. Мы делаем это по-русски, по-английски или по-испански.' },
+      ],
+      checklistTitle: 'Что мы смотрим в полисе дома или кондо в Miami',
+      checklist: [
+        '**Какая форма.** Отдельный дом, съёмная квартира и своя единица в башне — три разных полиса.',
+        '**Исключения мастер-полиса,** если жильё — кондоминиум: полы, шкафы, техника и ваши вещи остаются на HO-6.',
+        '**Loss assessment выше минимума $2 000** и разница между покрытым убытком и взносом в резерв или на milestone.',
+        '**Law and ordinance** на доме до 1970 года или в старой башне, где ремонт должен соответствовать сегодняшнему правилу HVHZ.',
+        '**Ураганная франшиза,** которую вы реально можете заплатить, один раз за календарный год, на полисе дома.',
+        '**Кредиты wind mitigation,** где форма OIR-B1-1802 — правильный документ. Единица в башне обычно не эта форма.',
+        '**Наводнение отдельным полисом.** Вода king tide на улице — не то, что платит HO-3 или HO-6.',
+        '**Правило возраста крыши** на доме: крыша моложе 15 лет сама по себе не повод отказать в полисе, выпущенном или продлённом с 1 июля 2022 года.',
+      ],
+      body: [
+        { type: 'h2', text: 'Полис башни начинается там, где кончается полис ассоциации' },
+        { type: 'p', text: 'Статут 718.111(11) требует, чтобы ассоциация страховала здание и исключала внутренность единицы: покрытия пола, стен и потолка, электрику, технику, водонагреватель, встроенные шкафы и столешницы, оформление окон и личные вещи. Эта внутренность — HO-6, вместе с вашей ответственностью и loss of use, если в единице нельзя жить. Статут 627.714 требует минимум $2 000 loss assessment на взнос, связанный с убытком, который страхует ассоциация. Две тысячи — это пол, не потолок. Ураганная франшиза большого здания, разложенная на собственников, часто больше. Читайте форму.' },
+        { type: 'p', text: 'Специальный взнос в резервы или на работу, которую потребовала milestone inspection, как правило, не является таким убытком. Жилым кондоминиумам от трёх жилых этажей нужна milestone inspection, как правило в 30 лет и затем каждые 10, или в 25, если местный чиновник требует раньше, плюс SIRS не реже чем раз в 10 лет. Часы идут от certificate of occupancy. В городе, где около 39% единиц построены до 1970 года, большая доля зданий уже прошла первую дату, а у новых башен у залива свой календарь. Пришлите уведомление, сертификат ассоциации и declarations. Скажем, на какой документ полис может ответить. Не скажем, что вы покрыты, пока этого нет в форме.' },
+        { type: 'h2', text: 'Дом, арендатор и крыша' },
+        { type: 'p', text: 'Большинство занятых жилищ в городе снимают. Полис здания арендодателя и вещи арендатора — не один договор. Если отдельный дом ваш, вопросы те, ради которых писали HVHZ: крыша, проёмы, ураганная франшиза и наводнение. Страховая обязана дать кредит за ветроустойчивые элементы, которые форма mitigation действительно фиксирует. Ураганную франшизу предлагают как $500 или как 2%, 5% либо 10% от лимита строения, один раз за календарный год. По крыше отказ в полисе, выпущенном или продлённом с 1 июля 2022 года, только потому, что крыше меньше 15 лет, не допускается. У имущественного клейма есть срок: уведомление о новом убытке, как правило, в течение года; у урагана дата убытка — выход на сушу; дополнительные клеймы, как правило, имеют 18 месяцев.' },
+        { type: 'h2', text: 'King tide и какая карта затопления действительно действует' },
+        { type: 'p', text: 'Ни полис дома, ни HO-6 не покрывают наводнение, включая штормовой нагон и воду, которую king tide оставляет на улице. Город Miami пишет, что king tide может залить улицы у воды и низины, когда дождя нет, в основном с сентября по ноябрь. Округ называет это самыми высокими предсказанными приливами года. Эта вода — отдельный полис. Полис NFIP обычно начинает действовать через 30 дней, если он не привязан к закрытию кредита. Потолки программы — $250 000 на здание и $100 000 на содержимое. Эти потолки не обещают, что единица или дом будут восстановлены на эту сумму.' },
+        { type: 'p', text: 'Какая карта действует — вопрос дат, и даты говорят не одно и то же. Страница округа о затоплении пишет, что действующие карты FEMA вступили в силу 11 сентября 2009 года, а предварительные карты 2021 года не действуют. FEMA Community Status Book на 16 декабря 2026 года указывает 19 февраля 2027 года как текущую дату карты города Miami и помечает её знаком (>). Легенда книги говорит, что знак означает: дата позже даты отчёта. Эта страница не просит считать панели февраля 2027 года картой, которой страховщик пользуется сегодня. В той же книге класс CRS города — класс 6, текущая дата класса — 1 октября 2022 года. Класс не говорит, что заплатит ваш полис.' },
+        { type: 'p', text: 'Выход урагана Andrew на сушу 24 августа 1992 года был на юге округа Miami-Dade, южнее города. Окружные цифры Национального центра ураганов — около 25 500 разрушенных домов и более 101 000 повреждённых — это цифры округа, не счёт внутри городской черты. Зона, в которой живёт город, написана после того шторма. Ураган Irma в сентябре 2017 года — ветер, который Национальная служба погоды связывает с даунтауном: устойчивый ветер на побережье Miami-Dade от центра к северу, вероятно, был около 65–70 миль в час. Это ветер. Это не выплата за наводнение и не цифра воды на атлантическом пляже. M&K Agency — семейное агентство: в команде 12 человек и больше 5 000 клиентов по всей Флориде. **Пришлите нам свой полис — мы проверим покрытие.**' },
+      ],
+      officeTitle: 'Город мы ведём из Florida City',
+      office: [
+        { type: 'p', text: 'Офиса в Miami нет. Офис — **33550 S Dixie Hwy, Suite 102, Florida City, FL 33034**, около 30 миль к югу от Miami City Hall на 3500 Pan American Drive. Без плотного трафика дорога занимает около 41 минуты. Клиенты присылают declarations, сертификат ассоциации и фото по телефону, в WhatsApp, по SMS или почте. Визит — по записи.' },
+        { type: 'p', text: 'Часы: понедельник–пятница, с 9 до 18, суббота по записи. Телефон (305) 859-3953, WhatsApp (971) 998-7313. В рабочие часы агент перезванивает в течение часа.' },
+      ],
+      faqTitle: 'Дом и кондо в Miami: частые вопросы',
+      faq: [
+        { q: 'Единица в Brickell и дом в городе — один полис?', a: 'Нет. Своя единица в кондоминиуме — это HO-6 рядом с мастер-полисом ассоциации. Отдельный дом — форма домовладельца, со своей крышей, ураганной франшизой и формой wind mitigation. Около 40% единиц города — в зданиях от 50 квартир, около 22% — отдельные дома. Пришлите declarations и, для кондо, сертификат ассоциации.' },
+        { q: 'Правление выставило взнос после milestone inspection. Страховка заплатит?', a: 'Часто нет. Loss assessment, минимум $2 000 и больше, если лимит докупили, может ответить на часть взносов за покрытый имущественный убыток или, в зависимости от формы, на франшизу ассоциации. Взнос в резервы или на ремонт по milestone, как правило, не это. Пришлите уведомление и оба полиса.' },
+        { q: 'Я снимаю жильё. Что страховать мне?', a: 'Около 69% занятых жилищ города снимают. Полис арендодателя — не ваша мебель, ваш полис — не его здание. Наводнение — третий договор. Пришлите то, что есть, и напишите, собственник вы или арендатор.' },
+        { q: 'Какой картой затопления пользоваться?', a: 'Страница округа говорит, что карты в силе с 11 сентября 2009 года, а предварительные карты 2021 года не действуют. Книга статуса указывает 19 февраля 2027 года для города со знаком, что дата позже отчёта. Не считайте эту будущую дату сегодняшней картой. Вода king tide на улице всё равно вопрос наводнения, что бы ни было на панели.' },
+        { q: 'Офис в городе есть?', a: 'Нет. Miami мы обслуживаем из Florida City, около 30 миль и около 41 минуты от мэрии без плотного трафика: телефон, WhatsApp, SMS и почта. Приехать можно по записи. Не скажем, что вы покрыты, пока этого нет в форме.' },
+      ],
+      sources: sources('ru', [...SRC]),
+    },
+  },
+};

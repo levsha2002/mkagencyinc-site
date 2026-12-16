@@ -1,0 +1,196 @@
+import type { CityPage } from './types';
+import { sources } from './sources';
+
+// /[lang]/car-insurance-davie-fl. Facts checked 2026-12-16.
+// ACS 2020–2024, Davie town (1216475): pop 108,346; age 5+ 102,006;
+// Spanish 36,676 (36.0%); Slavic line 1,410; units 41,755; detached 16,769 (40.2%);
+// mobile homes 5,730 (13.7%); 50+ buildings 2,764 (6.6%); commuters 45,766;
+// 30+ minutes 20,155 (44.0%). Median year built 1989. Owner-occupied 67.1%. Age 65+ 14.0%.
+// Drive: Census geocoder, office to Town Hall (6591 Orange Dr), OSRM 55.6 mi / 66.9 min.
+// Drainage: town engineering criteria, CBWCD for most of the town, C-11 (SFWMD).
+// Equestrian facilities conditional in RR, AG, A-1, R-1. HVHZ. Broward FIRM 2024-07-31.
+const SRC = ['acsDavie', 'flhsmv', 'pip', 'pip2026', 'um', 'iiiUm', 'hb837', 'crashReport', 'davieDrainage', 'davieEquestrian', 'fbcHvhz', 'flhsmvNew', 'flhsmvHandbook', 'flhsmvVisit'] as const;
+
+export const CAR_DAVIE: CityPage = {
+  path: '/car-insurance-davie-fl',
+  line: 'auto',
+  kind: 'city',
+  area: 'davie',
+  parent: '/car-insurance-broward-county-fl',
+  heroImage: 'auto-11',
+  published: '2026-12-16',
+  modified: '2026-12-16',
+  areaServed: [
+    { '@type': 'City', name: 'Davie, FL' },
+    { '@type': 'AdministrativeArea', name: 'Broward County, FL' },
+  ],
+  copy: {
+    en: {
+      metaTitle: 'Car Insurance in Davie, FL | M&K Agency',
+      metaDesc: 'Car insurance in Davie: I-595, I-75 and the Turnpike, canal roads, horse trailers, Florida PIP and uninsured-motorist rules. Office in Florida City.',
+      breadcrumb: 'Davie',
+      kicker: 'Auto insurance · Davie, FL',
+      h1a: 'Car insurance in Davie,',
+      h1b: 'between the Turnpike and a rural lot.',
+      sub: 'We serve the town from Florida City. There is no office in Davie. Send the declarations and we will read them with you, in English, Spanish or Russian.',
+      serviceType: 'Auto insurance',
+      intro: [
+        { type: 'h2', text: 'A western Broward town, not a beach commute' },
+        { type: 'p', text: 'Davie is a town in western Broward, not a coastal city. The 2020–2024 Census estimates count about 108,000 residents. About 36% of people age 5 and older speak Spanish at home. Census table C16001 counts about 1,400 people in that age group who speak Russian, Polish or another Slavic language at home. The line is not a count of Russian alone. About 44% of commuters reported a one-way trip of 30 minutes or more. The housing count is led by detached houses, about 40% of units, with mobile homes at about 14%. Buildings of 50 or more units are about 7%. This is not a high-rise garage city.' },
+        { type: 'p', text: 'Three limited-access roads cross or edge the town. **I-595** runs east–west, with reversible express lanes, from the port and airport side of the county toward the western suburbs. **Florida’s Turnpike** runs north–south through the middle of Broward and has interchanges the town uses every day. **I-75** continues west toward Weston and Alligator Alley. On the surface, Griffin Road, Orange Drive, Davie Road and University Drive carry the local trips, including the ones that are not a freeway commute at all: a horse trailer, a truck from a large lot, a car turning onto a road with no curb.' },
+        { type: 'p', text: 'The land development code treats equestrian facilities as conditional in the rural-residential, agricultural, A-1 and R-1 districts. That is a zoning fact, not a claim that every street in Davie is a barn. It does mean some policies have to say whether a trailer is on the auto policy, on a separate form, or not listed at all. A personal auto policy also does not automatically cover delivery or rideshare. Tell us how the vehicle is used and where it is kept overnight.' },
+      ],
+      checklistTitle: 'What we check on a Davie auto policy',
+      checklist: [
+        '**Bodily injury liability,** which Florida does not require of most drivers.',
+        '**Uninsured motorist coverage** at the BI limits, not an old rejection form.',
+        '**Stacked UM** if the household has more than one vehicle, including a trailer that is scheduled.',
+        '**Comprehensive** for canal-road flooding, a falling tree, hail or theft, including on a vehicle parked on an open lot.',
+        '**A mobile home used as the residence** is not the same file as the car parked beside it. Send both if you have both.',
+        '**The garaging ZIP and the real overnight spot,** especially after a move inside Broward.',
+        '**Trailers and work use.** A horse trailer and a delivery car are listed on purpose, not assumed.',
+        '**Every household driver,** including an adult child home from school.',
+      ],
+      body: [
+        { type: 'h2', text: 'The Florida minimum is small on purpose' },
+        { type: 'p', text: 'A car registered in Florida needs **$10,000 of PIP** and **$10,000 of property damage liability**, with no lapse. PIP pays 80% of reasonable medical bills and 60% of lost income for you and your household, regardless of fault, if care starts within 14 days. Without an emergency medical condition, the medical benefit stops at $2,500. The 2026 bills to repeal PIP died in committee in March. **Bodily injury liability is still not required for most drivers.** The Insurance Research Council estimated that about 20.6% of Florida drivers were uninsured in 2023. UM pays you and your passengers when that driver has nothing, or too little. It must be offered at your BI limits and can be cut only in writing. Since March 24, 2023, more than 50% of your own fault generally bars a recovery from the other driver, and most negligence suits have two years. On I-595 that math is the same as on a two-lane road in the west of town.' },
+        { type: 'h2', text: 'Canals, not a beach, and the car still floods' },
+        { type: 'p', text: 'The town’s engineering criteria put most of Davie in the Central Broward Water Control District. The C-11 canal is operated by the South Florida Water Management District. The town describes a system of primary, secondary and tertiary canals that is pumped west toward the Everglades and east toward the ocean. A smaller area, bounded in the town’s criteria by State Road 441, State Road 84, Southwest 36th Street, Davie Road and College Avenue, sits in a separate irrigation and soil conservation district. None of that is a storm-surge beach. It is still water in the road after a long rain, and a car left in it is a comprehensive claim only if comprehensive was already on the policy. Davie is inside Broward, so it is inside the High-Velocity Hurricane Zone even though the lots feel inland. The building rule does not change the auto contract. Wind debris on an open lot does.' },
+        { type: 'h2', text: 'After a crash' },
+        { type: 'ul', items: [
+          'Call 911 if anyone is hurt. A report is required for injury, death, or apparent damage of at least $2,000.',
+          'On I-595 or the Turnpike, move out of the travel lane if you can do it safely, then photograph the vehicles and the other driver’s documents.',
+          'See a doctor within 14 days so the PIP clock is not missed.',
+          'Send us the claim number. We will help you read the policy. We will not tell you the outcome before the insurer does.',
+        ] },
+        { type: 'p', text: 'M&K Agency is family-owned, with a team of 12 and more than 5,000 clients across Florida. **Send us your policy and we’ll check your coverage.**' },
+      ],
+      officeTitle: 'Davie is served from Florida City',
+      office: [
+        { type: 'p', text: 'We do not have an office in Davie. The office is at **33550 S Dixie Hwy, Suite 102, Florida City, FL 33034**. Town Hall, at 6591 Orange Drive, is about 56 miles north. In light traffic the drive is about 67 minutes, mostly the Turnpike. Phone, WhatsApp, text and email are how the work gets done. A visit to Florida City is by appointment.' },
+        { type: 'p', text: 'Hours are Monday to Friday, 9 to 6, and Saturday by appointment. Call (305) 859-3953 or WhatsApp (971) 998-7313. During business hours an agent calls back within an hour.' },
+      ],
+      faqTitle: 'Car insurance in Davie: common questions',
+      faq: [
+        { q: 'Do you have an office in Davie?', a: 'No. The office is in Florida City, about 56 miles and about 67 minutes from Davie Town Hall in light traffic. We work by phone, WhatsApp, text and email, and in person by appointment.' },
+        { q: 'Does the policy cover a horse trailer?', a: 'Only if the trailer is on the policy. The town’s code allows equestrian facilities, on conditions, in the rural-residential, agricultural, A-1 and R-1 districts. That does not put a trailer on your auto policy by itself. Send the declarations and say what is titled in your name.' },
+        { q: 'The car is parked next to a mobile home. Is that one policy?', a: 'No. About 14% of Davie’s housing units are mobile homes. The home and the car are separate contracts. Comprehensive on the car is what responds to flood water and falling debris, if it was already there. Send both declarations if you want both read.' },
+        { q: 'What does Florida actually require?', a: 'PIP of $10,000 and property damage liability of $10,000. Bodily injury is not required for most drivers. Without it, uninsured motorist coverage is generally not available. About one in five Florida drivers was estimated to be uninsured in 2023.' },
+        { q: 'I still have a foreign license. Can the car be insured?', a: 'Sometimes. A nonresident may drive with a valid home-country license. The International Driving Permit translates the license; the statute does not make the permit the document you drive on. A new resident has 30 days to get a Florida license. The handbook waives exams for Canada, France, Taiwan and South Korea, with a narrower waiver for Germany. The knowledge exam is in English only. Credit history is underwriting. Send the license photo and the garaging address. We do not promise a placement.' },
+      ],
+      sources: sources('en', [...SRC]),
+    },
+    es: {
+      metaTitle: 'Seguro de Auto en Davie, FL | M&K Agency',
+      metaDesc: 'Seguro de auto en Davie: I-595, I-75 y el Turnpike, caminos de canal, remolques de caballo, PIP y conductor sin seguro. Oficina en Florida City.',
+      breadcrumb: 'Davie',
+      kicker: 'Seguro de auto · Davie, FL',
+      h1a: 'Seguro de auto en Davie,',
+      h1b: 'entre el Turnpike y un lote rural.',
+      sub: 'Atendemos el pueblo desde Florida City. No tenemos oficina en Davie. Envíenos las declaraciones y las leemos con usted, en español, inglés o ruso.',
+      serviceType: 'Seguro de auto',
+      intro: [
+        { type: 'h2', text: 'Un pueblo del oeste de Broward, no un viaje a la playa' },
+        { type: 'p', text: 'Davie es un pueblo en el oeste de Broward, no una ciudad costera. Las estimaciones del Censo 2020–2024 cuentan unos 108,000 habitantes. Cerca del 36% de las personas de 5 años o más habla español en casa. La tabla C16001 cuenta unas 1,400 personas de ese grupo que hablan ruso, polaco u otra lengua eslava en casa. La línea no es un conteo solo de ruso. Cerca del 44% de quienes van a trabajar reportó un viaje de ida de 30 minutos o más. El parque de vivienda lo encabezan las casas separadas, cerca del 40% de las unidades, y las casas móviles son cerca del 14%. Los edificios de 50 unidades o más son cerca del 7%. Esto no es una ciudad de garajes en torres.' },
+        { type: 'p', text: 'Tres vías de acceso limitado cruzan el pueblo o lo bordean. La **I-595** va de este a oeste, con carriles exprés reversibles, desde el lado del puerto y el aeropuerto hacia los suburbios del oeste. El **Turnpike** corre de norte a sur por el centro de Broward y tiene salidas que el pueblo usa todos los días. La **I-75** sigue al oeste, hacia Weston y el Alligator Alley. En la superficie, Griffin Road, Orange Drive, Davie Road y University Drive llevan los viajes locales, incluidos los que no son un viaje por autopista: un remolque de caballos, una camioneta que sale de un lote grande, un carro que dobla en una calle sin bordillo.' },
+        { type: 'p', text: 'El código de desarrollo trata las instalaciones ecuestres como uso condicional en los distritos rural-residencial, agrícola, A-1 y R-1. Eso es un hecho de zonificación, no una afirmación de que cada calle de Davie es un establo. Sí significa que algunas pólizas tienen que decir si el remolque está en la póliza de auto, en otro formulario o en ninguno. Una póliza personal tampoco cubre sola las entregas o Uber y Lyft. Díganos cómo se usa el vehículo y dónde pasa la noche.' },
+      ],
+      checklistTitle: 'Lo que revisamos en una póliza de auto de Davie',
+      checklist: [
+        '**Responsabilidad por lesiones (BI),** que Florida no exige a la mayoría.',
+        '**Conductor sin seguro (UM)** con los límites de la BI, no un formulario viejo de rechazo.',
+        '**UM acumulable** si en la casa hay más de un vehículo, incluido un remolque que esté en la lista.',
+        '**Cobertura integral** por inundación en un camino de canal, un árbol, granizo o robo, también si el vehículo duerme en un lote abierto.',
+        '**Una casa móvil como vivienda** no es el mismo expediente que el carro estacionado al lado. Si tiene las dos, mande las dos.',
+        '**El código postal y el lugar real de la noche,** sobre todo después de una mudanza dentro de Broward.',
+        '**Remolques y uso de trabajo.** Un remolque de caballos y un carro de entregas se anotan a propósito, no se suponen.',
+        '**Todos los conductores de la casa,** incluido un hijo adulto que volvió de la universidad.',
+      ],
+      body: [
+        { type: 'h2', text: 'El mínimo de Florida es pequeño a propósito' },
+        { type: 'p', text: 'Un carro registrado en Florida necesita **$10,000 de PIP** y **$10,000 de responsabilidad por daños a la propiedad**, sin interrupciones. El PIP paga el 80% de los gastos médicos razonables y el 60% del ingreso perdido para usted y su familia, sin importar la culpa, si la atención empieza dentro de 14 días. Sin una condición médica de emergencia, el beneficio médico se detiene en $2,500. Los proyectos de 2026 para eliminar el PIP murieron en comité en marzo. **La responsabilidad por lesiones sigue sin ser obligatoria para la mayoría.** El Insurance Research Council estimó que en 2023 cerca del 20.6% de los conductores de Florida no tenía seguro. El UM le paga a usted y a sus pasajeros cuando ese conductor no tiene nada, o tiene muy poco. Debe ofrecerse con los límites de su BI y solo se recorta por escrito. Desde el 24 de marzo de 2023, más del 50% de su propia culpa en general cierra el cobro al otro conductor, y la mayoría de las demandas por negligencia tiene dos años. En la I-595 esa cuenta es la misma que en una calle de dos carriles al oeste del pueblo.' },
+        { type: 'h2', text: 'Canales, no playa, y el carro igual se inunda' },
+        { type: 'p', text: 'Los criterios de ingeniería del pueblo ponen la mayor parte de Davie en el Central Broward Water Control District. El canal C-11 lo opera el South Florida Water Management District. El pueblo describe un sistema de canales primarios, secundarios y terciarios que se bombea al oeste, hacia los Everglades, y al este, hacia el océano. Un área más pequeña, que los criterios delimitan con la State Road 441, la State Road 84, Southwest 36th Street, Davie Road y College Avenue, queda en un distrito aparte de riego y conservación de suelos. Nada de eso es marejada de playa. Sigue siendo agua en la calle después de una lluvia larga, y un carro dejado ahí es un reclamo de cobertura integral solo si esa cobertura ya estaba en la póliza. Davie está dentro de Broward, así que está dentro de la High-Velocity Hurricane Zone aunque los lotes se sientan tierra adentro. La regla de construcción no cambia el contrato del auto. Los escombros de viento en un lote abierto, sí.' },
+        { type: 'h2', text: 'Después de un choque' },
+        { type: 'ul', items: [
+          'Llame al 911 si hay heridos. El reporte es obligatorio si hay lesión, muerte o daños aparentes de $2,000 o más.',
+          'En la I-595 o en el Turnpike, salga del carril de circulación si puede hacerlo con seguridad y después fotografíe los vehículos y los documentos del otro conductor.',
+          'Vea a un médico dentro de 14 días para no perder el reloj del PIP.',
+          'Mándenos el número de reclamo. Le ayudamos a leer la póliza. No le diremos el resultado antes que la aseguradora.',
+        ] },
+        { type: 'p', text: 'M&K Agency es una agencia familiar, con un equipo de 12 personas y más de 5,000 clientes en toda Florida. **Envíenos su póliza y la revisamos.**' },
+      ],
+      officeTitle: 'Davie se atiende desde Florida City',
+      office: [
+        { type: 'p', text: 'No tenemos oficina en Davie. La oficina está en **33550 S Dixie Hwy, Suite 102, Florida City, FL 33034**. El ayuntamiento, en 6591 Orange Drive, queda a unas 56 millas al norte. Sin tráfico pesado el viaje es de unos 67 minutos, casi todo por el Turnpike. El teléfono, WhatsApp, el texto y el correo son la forma de trabajar. La visita a Florida City es con cita.' },
+        { type: 'p', text: 'El horario es de lunes a viernes, de 9 a 6, y el sábado con cita. Llame al (305) 859-3953 o por WhatsApp al (971) 998-7313. En horario de oficina un agente devuelve la llamada dentro de una hora.' },
+      ],
+      faqTitle: 'Seguro de auto en Davie: preguntas frecuentes',
+      faq: [
+        { q: '¿Tienen oficina en Davie?', a: 'No. La oficina está en Florida City, a unas 56 millas y unos 67 minutos del ayuntamiento de Davie sin tráfico pesado. Trabajamos por teléfono, WhatsApp, texto y correo, y en persona con cita.' },
+        { q: '¿La póliza cubre un remolque de caballos?', a: 'Solo si el remolque está en la póliza. El código del pueblo permite instalaciones ecuestres, con condiciones, en los distritos rural-residencial, agrícola, A-1 y R-1. Eso no pone el remolque en su póliza de auto por sí solo. Envíe las declaraciones y diga qué está titulado a su nombre.' },
+        { q: 'El carro está junto a una casa móvil. ¿Es una sola póliza?', a: 'No. Cerca del 14% de las viviendas de Davie son casas móviles. La vivienda y el carro son contratos distintos. La cobertura integral del carro es la que responde al agua y a los escombros, si ya estaba. Mande las dos declaraciones si quiere que leamos las dos.' },
+        { q: '¿Qué exige Florida de verdad?', a: 'PIP de $10,000 y responsabilidad por daños a la propiedad de $10,000. La responsabilidad por lesiones no es obligatoria para la mayoría. Sin ella, el conductor sin seguro en general no está disponible. Se estimó que cerca de uno de cada cinco conductores de Florida no tenía seguro en 2023.' },
+        { q: 'Todavía tengo licencia de otro país. ¿Se puede asegurar el carro?', a: 'A veces. Quien no es residente puede manejar con una licencia vigente de su país. El permiso internacional traduce la licencia; el estatuto no lo convierte en el documento con el que se maneja. Un residente nuevo tiene 30 días para sacar la licencia de Florida. El manual exime exámenes a Canadá, Francia, Taiwán y Corea del Sur, con una exención más estrecha para Alemania. El examen de conocimientos es solo en inglés. El crédito es suscripción. Mande la foto de la licencia y la dirección donde guarda el carro. No prometemos la colocación.' },
+      ],
+      sources: sources('es', [...SRC]),
+    },
+    ru: {
+      metaTitle: 'Автостраховка в Davie, FL | M&K Agency',
+      metaDesc: 'Автостраховка в Davie: I-595, I-75 и Turnpike, каналы, прицепы, правила PIP и UM. Офис во Florida City, не в самом Davie.',
+      breadcrumb: 'Davie',
+      kicker: 'Автостраховка · Davie, FL',
+      h1a: 'Автостраховка в Davie,',
+      h1b: 'между Turnpike и участком у канала.',
+      sub: 'Город мы обслуживаем из Florida City. Офиса в Davie нет. Пришлите declarations — разберём их с вами, по-русски, по-английски или по-испански.',
+      serviceType: 'Автострахование',
+      intro: [
+        { type: 'h2', text: 'Запад Broward, а не дорога на пляж' },
+        { type: 'p', text: 'Davie — город на западе Broward, не у океана. Оценка Census 2020–2024 — около 108 000 жителей. Около 36% людей от 5 лет говорят дома по-испански. Таблица C16001 считает около 1 400 человек этого возраста, которые дома говорят по-русски, по-польски или на другом славянском языке. Строка — не число только русского. Около 44% тех, кто ездит на работу, указали дорогу в одну сторону от 30 минут. В жилье лидируют отдельные дома, около 40% единиц, мобильные дома — около 14%. Здания от 50 квартир — около 7%. Это не город гаражей в башнях.' },
+        { type: 'p', text: 'Три дороги с ограниченным доступом пересекают город или идут по его краю. **I-595** идёт с востока на запад, с реверсивными экспресс-полосами, от стороны порта и аэропорта к западным пригородам. **Turnpike** идёт с севера на юг через середину Broward, и развязки, которыми город пользуется каждый день, стоят на нём. **I-75** продолжается на запад, к Weston и Alligator Alley. На обычных улицах Griffin Road, Orange Drive, Davie Road и University Drive везут местные поездки, в том числе те, что вообще не про магистраль: конный прицеп, пикап с большого участка, машина, которая сворачивает на дорогу без бордюра.' },
+        { type: 'p', text: 'Кодекс застройки считает конюшни условным использованием в районах rural-residential, agricultural, A-1 и R-1. Это факт зонирования, а не утверждение, что каждая улица Davie — конюшня. Из него следует другое: в полисе надо сказать, стоит ли прицеп на автополисе, на отдельной форме или нигде. Личный автополис сам по себе не покрывает доставку и поездки с пассажирами за плату. Напишите, как машину используют и где она ночует.' },
+      ],
+      checklistTitle: 'Что мы смотрим в автополисе для Davie',
+      checklist: [
+        '**Bodily injury liability,** которой Флорида от большинства не требует.',
+        '**UM** с лимитами BI, а не старый письменный отказ.',
+        '**Stacked UM,** если в доме больше одной машины, включая прицеп, который внесён в список.',
+        '**Comprehensive** на воду с канальной дороги, дерево, град или угон, в том числе если машина стоит на открытом участке.',
+        '**Мобильный дом как жильё** — не то же дело, что машина рядом. Если есть оба, пришлите оба.',
+        '**ZIP и настоящее место ночёвки,** особенно после переезда внутри Broward.',
+        '**Прицепы и работа.** Конный прицеп и машина для доставки вписываются нарочно, их не предполагают.',
+        '**Все водители дома,** включая взрослого ребёнка, который вернулся из учёбы.',
+      ],
+      body: [
+        { type: 'h2', text: 'Минимум Флориды маленький не случайно' },
+        { type: 'p', text: 'Зарегистрированной машине нужны **$10 000 PIP** и **$10 000 ответственности за чужое имущество**, без перерыва. PIP — это не ОСАГО. Он платит за ваши травмы независимо от вины: 80% разумных медицинских счетов и 60% потерянного дохода, если лечение начато в течение 14 дней. Без emergency medical condition медицинская часть останавливается на $2 500. Законопроекты 2026 года об отмене PIP не прошли комитет в марте. **Bodily injury для большинства по-прежнему не обязательна.** Это как раз та ответственность перед другими людьми, которую от ОСАГО ждут как обязательную. Insurance Research Council оценил, что в 2023 году около 20,6% водителей Флориды были без страховки. UM платит вам и пассажирам, когда у такого водителя ничего нет или слишком мало. Его обязаны предложить с лимитами BI, урезать можно только письменно. С 24 марта 2023 года вина больше 50% в собственных травмах, как правило, закрывает взыскание с другого, и у большинства исков о небрежности два года. На I-595 эта арифметика та же, что на двухполосной дороге на западе города. КАСКО ближе к comprehensive и collision. Воду платит comprehensive, если он уже был.' },
+        { type: 'h2', text: 'Каналы, не пляж, и машина всё равно может встать в воде' },
+        { type: 'p', text: 'Инженерные критерии города относят большую часть Davie к Central Broward Water Control District. Канал C-11 эксплуатирует South Florida Water Management District. Город описывает систему первичных, вторичных и третичных каналов, воду из которой качают на запад, к Everglades, и на восток, к океану. Меньший участок, который критерии ограничивают State Road 441, State Road 84, Southwest 36th Street, Davie Road и College Avenue, относится к отдельному ирригационному округу. Это не пляжный нагон. Это всё равно вода на дороге после долгого дождя, и машина в ней — клейм comprehensive только если покрытие уже стояло на полисе. Davie внутри Broward, значит внутри High-Velocity Hurricane Zone, даже если участки ощущаются как внутренние. Строительное правило автодоговор не меняет. Мусор от ветра на открытом участке — меняет вопрос покрытия.' },
+        { type: 'h2', text: 'После ДТП' },
+        { type: 'ul', items: [
+          'Звоните 911, если есть пострадавшие. Сообщение обязательно при травме, гибели или видимом ущербе от $2 000.',
+          'На I-595 или Turnpike съедьте с полосы, если это безопасно, и потом фотографируйте машины и документы второго водителя.',
+          'Покажитесь врачу в течение 14 дней, чтобы не пропустить срок PIP.',
+          'Пришлите номер клейма. Поможем прочитать полис. Исход раньше страховой мы не назовём.',
+        ] },
+        { type: 'p', text: 'Что прислать в первом сообщении, если вы живёте в Davie. Фото declarations на каждую машину и на прицеп, если он есть. Адрес, где машина ночует, а не адрес работы. Сколько человек в доме садится за руль, включая взрослого ребёнка. Стоит ли машина у мобильного дома: дом и машина — разные полисы, и мы не будем читать один вместо другого. Если на участке конюшня или конный прицеп, напишите, оформлен ли прицеп на автополисе. Кодекс города допускает конюшни не на каждой улице, а в отдельных районах и с условиями. Это не ставит прицеп в полис само по себе. Каналы C-11 и местные каналы Central Broward Water Control District — про воду на дороге после дождя. Comprehensive должен уже стоять на полисе до этой воды. Когда шторм близко, страховая часто перестаёт принимать изменения.' },
+        { type: 'p', text: 'Для человека, который знает ОСАГО и КАСКО, короткий перевод такой. ОСАГО здесь нет. Обязательны PIP на свои травмы и небольшая ответственность за чужое имущество. Чужое здоровье для большинства не обязательно, и именно поэтому UM имеет смысл: около одного из пяти водителей штата в оценке 2023 года был без страховки. КАСКО ближе к comprehensive плюс collision. Вода, дерево и угон — comprehensive. Удар — collision. Мы не обещаем цену и не обещаем, что полис одобрят. Пришлите документы, и лицензированный агент скажет, чего на листе не хватает.' },
+        { type: 'p', text: 'M&K Agency — семейное агентство: в команде 12 человек и больше 5 000 клиентов по всей Флориде. **Пришлите нам свой полис — мы проверим покрытие.**' },
+      ],
+      officeTitle: 'Davie мы ведём из Florida City',
+      office: [
+        { type: 'p', text: 'Офиса в Davie нет. Офис — **33550 S Dixie Hwy, Suite 102, Florida City, FL 33034**. Town Hall на 6591 Orange Drive — около 56 миль к северу. Без плотного трафика дорога занимает около 67 минут, почти всё время по Turnpike. Работа идёт по телефону, в WhatsApp, по SMS и почте. Приехать во Florida City можно по записи.' },
+        { type: 'p', text: 'Часы: понедельник–пятница, с 9 до 18, суббота по записи. Телефон (305) 859-3953, WhatsApp (971) 998-7313. В рабочие часы агент перезванивает в течение часа.' },
+      ],
+      faqTitle: 'Автостраховка в Davie: частые вопросы',
+      faq: [
+        { q: 'Офис в Davie есть?', a: 'Нет. Офис во Florida City, около 56 миль и около 67 минут от мэрии Davie без плотного трафика. Работаем по телефону, в WhatsApp, по SMS и почте, лично — по записи.' },
+        { q: 'Полис покрывает конный прицеп?', a: 'Только если прицеп внесён в полис. Кодекс города допускает конюшни, с условиями, в районах rural-residential, agricultural, A-1 и R-1. Само по себе это не ставит прицеп на автополис. Пришлите declarations и напишите, что оформлено на ваше имя.' },
+        { q: 'Машина стоит у мобильного дома. Это один полис?', a: 'Нет. Около 14% единиц жилья Davie — мобильные дома. Дом и машина — разные договоры. Comprehensive на машине отвечает на воду и обломки, если покрытие уже было. Пришлите обе declarations, если нужно прочитать обе.' },
+        { q: 'Что Флорида действительно требует?', a: 'PIP $10 000 и ответственность за чужое имущество $10 000. Bodily injury для большинства не обязательна. Без неё UM, как правило, не купить. Оценка 2023 года — около одного из пяти водителей штата без страховки.' },
+        { q: 'Права пока иностранные. Машину можно застраховать?', a: 'Иногда. Нерезидент может ездить с действующими правами своей страны. International Driving Permit — перевод, а не документ, которого требует статут. Новому резиденту на права штата дают 30 дней. Справочник снимает экзамены для Канады, Франции, Тайваня и Южной Кореи и даёт более узкое послабление Германии. Теория — только на английском. Кредитная история — андеррайтинг. Пришлите фото прав и адрес гаража. Одобрение не обещаем.' },
+      ],
+      sources: sources('ru', [...SRC]),
+    },
+  },
+};

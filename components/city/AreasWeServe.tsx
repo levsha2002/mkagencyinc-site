@@ -23,10 +23,14 @@ const AREA: Record<string, Record<Lang, string>> = {
   homestead: { en: 'Homestead', es: 'Homestead', ru: 'Homestead' },
   'cutler-bay': { en: 'Cutler Bay', es: 'Cutler Bay', ru: 'Cutler Bay' },
   kendall: { en: 'Kendall', es: 'Kendall', ru: 'Kendall' },
+  miami: { en: 'Miami', es: 'Miami', ru: 'Miami' },
   'sunny-isles-beach': { en: 'Sunny Isles Beach', es: 'Sunny Isles Beach', ru: 'Sunny Isles Beach' },
   aventura: { en: 'Aventura', es: 'Aventura', ru: 'Aventura' },
   'hallandale-beach': { en: 'Hallandale Beach', es: 'Hallandale Beach', ru: 'Hallandale Beach' },
   hollywood: { en: 'Hollywood', es: 'Hollywood', ru: 'Hollywood' },
+  davie: { en: 'Davie', es: 'Davie', ru: 'Davie' },
+  'pembroke-pines': { en: 'Pembroke Pines', es: 'Pembroke Pines', ru: 'Pembroke Pines' },
+  'deerfield-beach': { en: 'Deerfield Beach', es: 'Deerfield Beach', ru: 'Deerfield Beach' },
   'miami-beach': { en: 'Miami Beach', es: 'Miami Beach', ru: 'Miami Beach' },
   'fort-lauderdale': { en: 'Fort Lauderdale', es: 'Fort Lauderdale', ru: 'Fort Lauderdale' },
   'pompano-beach': { en: 'Pompano Beach', es: 'Pompano Beach', ru: 'Pompano Beach' },
@@ -49,8 +53,8 @@ const AREA: Record<string, Record<Lang, string>> = {
 };
 
 const GROUPS: { hub: string; cities: string[] }[] = [
-  { hub: 'miami-dade', cities: ['florida-city', 'homestead', 'cutler-bay', 'kendall', 'miami-beach', 'sunny-isles-beach', 'aventura'] },
-  { hub: 'broward', cities: ['hallandale-beach', 'hollywood', 'fort-lauderdale', 'pompano-beach'] },
+  { hub: 'miami-dade', cities: ['florida-city', 'homestead', 'cutler-bay', 'kendall', 'miami', 'miami-beach', 'sunny-isles-beach', 'aventura'] },
+  { hub: 'broward', cities: ['hallandale-beach', 'hollywood', 'fort-lauderdale', 'davie', 'pembroke-pines', 'deerfield-beach', 'pompano-beach'] },
   { hub: 'palm-beach', cities: ['boca-raton'] },
   { hub: 'sarasota', cities: ['north-port', 'venice'] },
   { hub: 'hillsborough', cities: ['tampa'] },
