@@ -22,7 +22,10 @@ type Key =
   | 'nhcIan' | 'nhcMilton' | 'nhcHelene' | 'nwsHelene' | 'fdotHfb'
   | 'acsJacksonville' | 'acsPalmCoast' | 'acsStPetersburg' | 'acsClearwater' | 'acsDuval' | 'acsFlagler' | 'acsPinellas'
   | 'nwsIrmaJax' | 'fdepMatthew' | 'fdepIan' | 'nhcIanEast' | 'nhcHelenePinellas' | 'nhcMiltonNorth'
-  | 'palmCoastAbout' | 'palmCoastCharter';
+  | 'palmCoastAbout' | 'palmCoastCharter'
+  | 'acsMiami' | 'acsDavie' | 'acsDeerfield' | 'acsPines'
+  | 'miamiKing' | 'mdKing' | 'davieDrainage' | 'davieEquestrian'
+  | 'cveAbout' | 'cveAssociations' | 'pinesFlood' | 'pinesAbout' | 'sbddMaps';
 
 const EN_SUFFIX: Record<Lang, string> = { en: '', es: ' (en inglés)', ru: ' (на английском)' };
 
@@ -403,6 +406,58 @@ const S: Record<Key, { url: string; label: Record<Lang, string> }> = {
     en: 'Florida Senate, HB 1103 (1999): City of Palm Coast created effective December 31, 1999',
     es: 'Senado de Florida, HB 1103 (1999): la ciudad de Palm Coast se crea con efecto el 31 de diciembre de 1999',
     ru: 'Сенат Флориды, HB 1103 (1999): город Palm Coast создан с 31 декабря 1999 года' } },
+  acsMiami: { url: 'https://data.census.gov/table/ACSDT5Y2024.B25024?g=160XX00US1245000', label: {
+    en: 'U.S. Census Bureau, ACS 2020–2024 5-year: population, age, language, housing and commuting (B01003, B01001, C16001, B25024, B25034, B25035, B25003, B25004, B08303), Miami city',
+    es: 'Oficina del Censo, ACS 2020–2024 (5 años): población, edad, idioma, vivienda y traslado al trabajo (B01003, B01001, C16001, B25024, B25034, B25035, B25003, B25004, B08303), ciudad de Miami',
+    ru: 'Бюро переписи США, ACS 2020–2024 (5 лет): население, возраст, язык, жильё и поездки на работу (B01003, B01001, C16001, B25024, B25034, B25035, B25003, B25004, B08303), город Miami' } },
+  acsDavie: { url: 'https://data.census.gov/table/ACSDT5Y2024.B25024?g=160XX00US1216475', label: {
+    en: 'U.S. Census Bureau, ACS 2020–2024 5-year: population, age, language, housing and commuting (B01003, B01001, C16001, B25024, B25034, B25035, B25003, B25004, B08303), Davie town',
+    es: 'Oficina del Censo, ACS 2020–2024 (5 años): población, edad, idioma, vivienda y traslado al trabajo (B01003, B01001, C16001, B25024, B25034, B25035, B25003, B25004, B08303), Davie',
+    ru: 'Бюро переписи США, ACS 2020–2024 (5 лет): население, возраст, язык, жильё и поездки на работу (B01003, B01001, C16001, B25024, B25034, B25035, B25003, B25004, B08303), Davie' } },
+  acsDeerfield: { url: 'https://data.census.gov/table/ACSDT5Y2024.B25024?g=160XX00US1216725', label: {
+    en: 'U.S. Census Bureau, ACS 2020–2024 5-year: population, age, place of birth, language, housing and commuting (B01003, B01001, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303), Deerfield Beach',
+    es: 'Oficina del Censo, ACS 2020–2024 (5 años): población, edad, lugar de nacimiento, idioma, vivienda y traslado al trabajo (B01003, B01001, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303), Deerfield Beach',
+    ru: 'Бюро переписи США, ACS 2020–2024 (5 лет): население, возраст, место рождения, язык, жильё и поездки на работу (B01003, B01001, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303), Deerfield Beach' } },
+  acsPines: { url: 'https://data.census.gov/table/ACSDT5Y2024.B25024?g=160XX00US1255775', label: {
+    en: 'U.S. Census Bureau, ACS 2020–2024 5-year: population, age, language, housing and commuting (B01003, B01001, C16001, B25024, B25034, B25035, B25003, B25004, B08303), Pembroke Pines; compared with Fort Lauderdale, Hollywood, Miramar and Coral Springs on B01003',
+    es: 'Oficina del Censo, ACS 2020–2024 (5 años): población, edad, idioma, vivienda y traslado al trabajo (B01003, B01001, C16001, B25024, B25034, B25035, B25003, B25004, B08303), Pembroke Pines; comparación de B01003 con Fort Lauderdale, Hollywood, Miramar y Coral Springs',
+    ru: 'Бюро переписи США, ACS 2020–2024 (5 лет): население, возраст, язык, жильё и поездки на работу (B01003, B01001, C16001, B25024, B25034, B25035, B25003, B25004, B08303), Pembroke Pines; сравнение B01003 с Fort Lauderdale, Hollywood, Miramar и Coral Springs' } },
+  miamiKing: { url: 'https://www.miami.gov/My-Government/Climate-Change-in-the-City-of-Miami/King-Tides', label: {
+    en: 'City of Miami: king tides, sunny-day flooding on streets near the water and in low-lying areas, September through November',
+    es: 'Ciudad de Miami: mareas rey, inundación en día soleado en calles cerca del agua y en zonas bajas, de septiembre a noviembre',
+    ru: 'City of Miami: king tides, затопление улиц у воды и в низинах в солнечный день, с сентября по ноябрь' } },
+  mdKing: { url: 'https://www.miamidade.gov/initiative/weather-ready/flooding/king-tides.page', label: {
+    en: 'Miami-Dade County: king tides as the highest predicted tides of the year, most often along the coast and in very low areas near other water',
+    es: 'Condado de Miami-Dade: las mareas rey como las mareas previstas más altas del año, sobre todo en la costa y en zonas muy bajas junto a otra agua',
+    ru: 'Округ Miami-Dade: king tides как самые высокие предсказанные приливы года, чаще всего у берега и в очень низких местах у другой воды' } },
+  davieDrainage: { url: 'https://www.davie-fl.gov/DocumentCenter/View/1193/Section-II-PDF', label: {
+    en: 'Town of Davie engineering criteria: most of the town is in the Central Broward Water Control District; the C-11 canal is operated by the South Florida Water Management District',
+    es: 'Criterios de ingeniería de Davie: la mayor parte del pueblo está en el Central Broward Water Control District; el canal C-11 lo opera el South Florida Water Management District',
+    ru: 'Инженерные критерии Davie: большая часть города в Central Broward Water Control District; канал C-11 эксплуатирует South Florida Water Management District' } },
+  davieEquestrian: { url: 'https://library.municode.com/fl/davie/codes/code_of_ordinances', label: {
+    en: 'Town of Davie land development code: equestrian facilities are conditional in the rural-residential, agricultural, A-1 and R-1 districts',
+    es: 'Código de desarrollo de Davie: las instalaciones ecuestres son condicionales en los distritos rural-residencial, agrícola, A-1 y R-1',
+    ru: 'Кодекс застройки Davie: конюшни допустимы условно в районах rural-residential, agricultural, A-1 и R-1' } },
+  cveAbout: { url: 'https://www.centuryvillageeast.com/157/About-Our-Village', label: {
+    en: 'Century Village East (Deerfield Beach): a 55-plus community built in the late 1970s on about 750 acres, about 3.3 miles from the beach',
+    es: 'Century Village East (Deerfield Beach): comunidad 55+ construida a finales de los años setenta en unas 750 acres, a unas 3.3 millas de la playa',
+    ru: 'Century Village East (Deerfield Beach): сообщество 55+, построенное в конце 1970-х на примерно 750 акрах, около 3,3 мили от пляжа' } },
+  cveAssociations: { url: 'https://cambridgee.pilera.com/userfiles/cambridgee/documents/CVE%20Welcome%20Brochure.pdf', label: {
+    en: 'Condominium Owners Organization of Century Village East, welcome guide: 253 separate condominium associations, each registered as 55-plus housing',
+    es: 'Guía de bienvenida de la organización de propietarios de Century Village East: 253 asociaciones de condominio separadas, cada una registrada como vivienda 55+',
+    ru: 'Путеводитель организации собственников Century Village East: 253 отдельные ассоциации кондоминиума, каждая зарегистрирована как жильё 55+' } },
+  pinesFlood: { url: 'https://www.ppines.com/1066/Flood-Zone-Information', label: {
+    en: 'City of Pembroke Pines: FEMA flood maps effective July 31, 2024, and flooding risk in low-lying neighborhoods during long rain',
+    es: 'Ciudad de Pembroke Pines: mapas de inundación de FEMA vigentes desde el 31 de julio de 2024 y riesgo en barrios bajos durante lluvias largas',
+    ru: 'City of Pembroke Pines: карты затопления FEMA с 31 июля 2024 г. и риск в низинных районах при долгом дожде' } },
+  pinesAbout: { url: 'https://www.ppines.com/106/About-Pembroke-Pines', label: {
+    en: 'City of Pembroke Pines: City Hall at 601 City Center Way, in the Charles F. Dodge City Center',
+    es: 'Ciudad de Pembroke Pines: ayuntamiento en 601 City Center Way, en el Charles F. Dodge City Center',
+    ru: 'City of Pembroke Pines: мэрия по адресу 601 City Center Way, в Charles F. Dodge City Center' } },
+  sbddMaps: { url: 'https://www.sbdd.org/maps-charts/', label: {
+    en: 'South Broward Drainage District: drainage-basin map covering the developed area that includes the Pines Boulevard corridor',
+    es: 'South Broward Drainage District: mapa de cuencas del área urbanizada que incluye el corredor de Pines Boulevard',
+    ru: 'South Broward Drainage District: карта бассейнов застроенной территории, включая коридор Pines Boulevard' } },
 };
 
 /** Localized source list for a page, in the given order. */

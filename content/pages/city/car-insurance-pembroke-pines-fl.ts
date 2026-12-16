@@ -1,0 +1,191 @@
+import type { CityPage } from './types';
+import { sources } from './sources';
+
+// /[lang]/car-insurance-pembroke-pines-fl. Facts checked 2026-12-16.
+// ACS 2020–2024 5-year population: Pembroke Pines 173,194; Fort Lauderdale 185,604;
+// Hollywood 155,082; Miramar 138,600; Coral Springs 136,103. Second in that set.
+// Age 5+ 166,133; Spanish 74,075 (44.6%); Slavic line 224. Commuters 72,835;
+// 30+ minutes 36,131 (49.6%). Drive: Census geocoder did not match 601 City Center Way.
+// Point is the OSM building named Pembroke Pines City Hall at that address.
+// OSRM from the Florida City office: 46.7 miles / 59.1 minutes.
+const SRC = ['acsPines', 'pinesAbout', 'flhsmv', 'pip', 'pip2026', 'um', 'iiiUm', 'hb837', 'crashReport', 'fbcHvhz', 'flhsmvNew', 'flhsmvHandbook', 'flhsmvVisit'] as const;
+
+export const CAR_PINES: CityPage = {
+  path: '/car-insurance-pembroke-pines-fl',
+  line: 'auto',
+  kind: 'city',
+  area: 'pembroke-pines',
+  parent: '/car-insurance-broward-county-fl',
+  heroImage: 'auto-06',
+  published: '2026-12-16',
+  modified: '2026-12-16',
+  areaServed: [
+    { '@type': 'City', name: 'Pembroke Pines, FL' },
+    { '@type': 'AdministrativeArea', name: 'Broward County, FL' },
+  ],
+  copy: {
+    en: {
+      metaTitle: 'Car Insurance in Pembroke Pines, FL | M&K Agency',
+      metaDesc: 'Car insurance in Pembroke Pines: I-75, the Turnpike and Pines Boulevard, long commutes, Florida PIP and uninsured-motorist rules. Office in Florida City.',
+      breadcrumb: 'Pembroke Pines',
+      kicker: 'Auto insurance · Pembroke Pines, FL',
+      h1a: 'Car insurance in Pembroke Pines,',
+      h1b: 'for a commute that leaves the city.',
+      sub: 'Broward’s second-largest city in the latest five-year Census, and not a beach town. We serve it from Florida City. There is no office in Pembroke Pines.',
+      serviceType: 'Auto insurance',
+      intro: [
+        { type: 'h2', text: 'A large western city whose jobs are often somewhere else' },
+        { type: 'p', text: 'Pembroke Pines had about 173,000 residents in the 2020–2024 Census estimates. In that same release Fort Lauderdale is larger, about 186,000, and Hollywood, Miramar and Coral Springs are smaller. About 45% of people age 5 and older speak Spanish at home. Census table C16001 counts about 220 people in that age group who speak Russian, Polish or another Slavic language. That is not a large community, and the line is not Russian alone. This page does not describe one. About half of commuters, roughly 50%, reported a one-way trip of 30 minutes or more. That share is higher than in the City of Miami and in Davie in the same tables.' },
+        { type: 'p', text: 'The roads that carry those trips are **I-75** on the west, **Florida’s Turnpike** through the city, and **Pines Boulevard** across it. This is not A1A and it is not a causeway. A garaging address in a western subdivision and a job in another Broward city, or south into Miami-Dade, is the ordinary file. Tolls on the Turnpike and on I-75 express lanes are not an insurance claim. The miles on the application are.' },
+        { type: 'p', text: 'The city sits at the developed edge of the conservation area. After a long rain, low streets flood because the canals are full, not because the Atlantic is on the block. Comprehensive is what pays for a flooded car, and only if it was already on the policy. The city is still in Broward, so it is still in the High-Velocity Hurricane Zone. That is a building rule. Wind debris on a car in an open driveway is an auto-policy question.' },
+      ],
+      checklistTitle: 'What we check on a Pembroke Pines auto policy',
+      checklist: [
+        '**Bodily injury liability,** not required of most Florida drivers and often absent.',
+        '**Uninsured motorist coverage** at the BI limits. About one in five Florida drivers was estimated to be uninsured in 2023.',
+        '**Stacked UM** in a household with two cars and a long commute on both.',
+        '**The annual mileage,** because about half of commuters are on the road 30 minutes or more each way.',
+        '**Comprehensive** for canal-street flooding, hail and a tree on a driveway.',
+        '**The garaging address** after a move between Pembroke Pines and another Broward city.',
+        '**Work use** on I-75 and the Turnpike, including delivery.',
+        '**Every driver in the house,** including an adult child who uses a car for that commute.',
+      ],
+      body: [
+        { type: 'h2', text: 'The Florida rules do not shrink because the city is inland' },
+        { type: 'p', text: 'A registered car needs **$10,000 of PIP** and **$10,000 of property damage liability**. PIP pays 80% of reasonable medical bills and 60% of lost income, regardless of fault, if care starts within 14 days, with a $2,500 medical cap unless a doctor finds an emergency medical condition. Bills to repeal PIP died in committee in March 2026. **Bodily injury liability is not required for most drivers.** UM must be offered at your BI limits and can be rejected only in writing. With two or more cars, non-stacked UM must cost at least 20% less than stacked. Since March 24, 2023, more than 50% of your own fault generally bars recovery from the other driver, and most negligence lawsuits have two years. On the Turnpike that is the whole case.' },
+        { type: 'h2', text: 'After a crash on Pines Boulevard, I-75 or the Turnpike' },
+        { type: 'ul', items: [
+          'Call 911 if anyone is hurt. Florida requires a report for injury, death, or apparent damage of at least $2,000.',
+          'If you can do it safely, leave the travel lane on I-75 or the Turnpike before you exchange documents and photographs.',
+          'See a doctor within 14 days so PIP is not lost to a late first visit.',
+          'Send us the claim number. We will help you read the policy. We will not tell you what the insurer will pay.',
+        ] },
+        { type: 'p', text: 'The file we see most often is a two-car household on the west side of the city. One car stays near Pines Boulevard for school and errands. The other spends the day on I-75 or the Turnpike. The declarations should name both cars, the drivers who use them, and a mileage figure that matches a commute of half an hour or more, not a number copied from a previous ZIP code. Electronic tolls are a bill. They are not a claim. If a crash happens in an express lane, the photographs and the report are what the claim needs. The toll invoice does not repair the car. If you moved here from another Broward city, the garaging address is the fact that changes the file. Send the old declarations and the new address together, so we are not reviewing a policy that still thinks the car sleeps somewhere else. About 45% of residents age 5 and older speak Spanish at home. If the declarations are easier to read in Spanish, say so when you send them. The Census count for Russian, Polish and other Slavic languages in the city is about 220 people. We will read a policy in Russian when that is the language you want. We will not describe a larger Russian-speaking community than the table shows.' },
+        { type: 'p', text: 'M&K Agency is family-owned, with a team of 12 and more than 5,000 clients across Florida. **Send us your policy and we’ll check your coverage.**' },
+      ],
+      officeTitle: 'Pembroke Pines is served from Florida City',
+      office: [
+        { type: 'p', text: 'We do not have an office in Pembroke Pines. The office is at **33550 S Dixie Hwy, Suite 102, Florida City, FL 33034**. City Hall is at 601 City Center Way, in the Charles F. Dodge City Center. In light traffic that drive is about 47 miles and about 59 minutes, mostly the Turnpike. Phone, WhatsApp, text and email are how the review is done. A visit is by appointment.' },
+        { type: 'p', text: 'Hours are Monday to Friday, 9 to 6, and Saturday by appointment. Call (305) 859-3953 or WhatsApp (971) 998-7313. During business hours an agent calls back within an hour.' },
+      ],
+      faqTitle: 'Car insurance in Pembroke Pines: common questions',
+      faq: [
+        { q: 'Do you have an office in Pembroke Pines?', a: 'No. The only office is in Florida City, about 47 miles and about 59 minutes from City Hall in light traffic. We work by phone, WhatsApp, text and email, and in person by appointment.' },
+        { q: 'I commute out of the city every day. Does the policy notice?', a: 'The miles do. About half of Pembroke Pines commuters reported a one-way trip of 30 minutes or more. An application that still shows a short local mileage, or a garaging address in another city, is the wrong file. Send the declarations and the real overnight address.' },
+        { q: 'A canal street flooded the car. Which coverage is that?', a: 'Comprehensive, if it was already on the policy. Collision does not pay for rising water. This is not a beach city. The water still comes out of the drainage system in a long rain. Add comprehensive before the storm season, not during a watch.' },
+        { q: 'What does Florida require here?', a: 'The same as everywhere in the state: $10,000 of PIP and $10,000 of property damage liability. Bodily injury is not required for most drivers. Without it, uninsured motorist coverage is generally unavailable.' },
+        { q: 'Can you insure a car on a foreign license?', a: 'Sometimes. A nonresident may drive with a valid home-country license. The International Driving Permit is a translation, not the document the statute requires. A new resident has 30 days to get a Florida license. The handbook’s waiver list is Canada, France, Taiwan, South Korea, and a narrower waiver for Germany. The knowledge exam is in English only. A short credit history is underwriting. Send the license photo and the Pembroke Pines garaging address. We do not promise a placement.' },
+      ],
+      sources: sources('en', [...SRC]),
+    },
+    es: {
+      metaTitle: 'Seguro de Auto en Pembroke Pines | M&K Agency',
+      metaDesc: 'Seguro de auto en Pembroke Pines: I-75, el Turnpike y Pines Boulevard, viajes largos al trabajo, PIP y conductor sin seguro. Oficina en Florida City.',
+      breadcrumb: 'Pembroke Pines',
+      kicker: 'Seguro de auto · Pembroke Pines, FL',
+      h1a: 'Seguro de auto en Pembroke Pines,',
+      h1b: 'para un viaje al trabajo que sale de la ciudad.',
+      sub: 'La segunda ciudad más grande de Broward en el Censo de cinco años más reciente, y no es una ciudad de playa. La atendemos desde Florida City. No tenemos oficina en Pembroke Pines.',
+      serviceType: 'Seguro de auto',
+      intro: [
+        { type: 'h2', text: 'Una ciudad grande del oeste, cuyo trabajo muchas veces está en otro lado' },
+        { type: 'p', text: 'Pembroke Pines tenía unos 173,000 habitantes en las estimaciones del Censo 2020–2024. En esa misma publicación Fort Lauderdale es más grande, unos 186,000, y Hollywood, Miramar y Coral Springs son más pequeños. Cerca del 45% de las personas de 5 años o más habla español en casa. La tabla C16001 cuenta unas 220 personas de ese grupo que hablan ruso, polaco u otra lengua eslava. No es una comunidad grande, y la línea no es solo ruso. Esta página no describe una. Cerca de la mitad de quienes van a trabajar, más o menos el 50%, reportó un viaje de ida de 30 minutos o más. Esa parte es más alta que en la ciudad de Miami y en Davie en las mismas tablas.' },
+        { type: 'p', text: 'Las vías que llevan esos viajes son la **I-75** al oeste, el **Turnpike** a través de la ciudad y **Pines Boulevard** de un lado al otro. Esto no es la A1A ni un puente a una isla. Una dirección donde se guarda el carro en una urbanización del oeste y un trabajo en otra ciudad de Broward, o al sur en Miami-Dade, es el expediente ordinario. Los peajes del Turnpike y de los carriles exprés de la I-75 no son un reclamo de seguro. Las millas de la solicitud, sí.' },
+        { type: 'p', text: 'La ciudad queda en el borde urbanizado del área de conservación. Después de una lluvia larga, las calles bajas se inundan porque los canales están llenos, no porque el Atlántico esté en la cuadra. La cobertura integral es la que paga un carro inundado, y solo si ya estaba en la póliza. La ciudad sigue en Broward, así que sigue en la High-Velocity Hurricane Zone. Esa es una regla de construcción. Los escombros de viento sobre un carro en una entrada abierta son una pregunta de la póliza de auto.' },
+      ],
+      checklistTitle: 'Lo que revisamos en una póliza de auto de Pembroke Pines',
+      checklist: [
+        '**Responsabilidad por lesiones (BI),** no obligatoria para la mayoría en Florida y muchas veces ausente.',
+        '**Conductor sin seguro (UM)** con los límites de la BI. Se estimó que cerca de uno de cada cinco conductores de Florida no tenía seguro en 2023.',
+        '**UM acumulable** en una casa con dos carros y un viaje largo en los dos.',
+        '**El millaje anual,** porque cerca de la mitad de quienes van a trabajar está en la vía 30 minutos o más por trayecto.',
+        '**Cobertura integral** por inundación en una calle de canal, granizo y un árbol en la entrada.',
+        '**La dirección donde se guarda el carro** después de una mudanza entre Pembroke Pines y otra ciudad de Broward.',
+        '**Uso de trabajo** en la I-75 y el Turnpike, incluidas las entregas.',
+        '**Todos los conductores de la casa,** incluido un hijo adulto que usa un carro para ese viaje.',
+      ],
+      body: [
+        { type: 'h2', text: 'Las reglas de Florida no se achican porque la ciudad esté tierra adentro' },
+        { type: 'p', text: 'Un carro registrado necesita **$10,000 de PIP** y **$10,000 de responsabilidad por daños a la propiedad**. El PIP paga el 80% de los gastos médicos razonables y el 60% del ingreso perdido, sin importar la culpa, si la atención empieza dentro de 14 días, con un tope médico de $2,500 salvo que un médico determine una condición de emergencia. Los proyectos para eliminar el PIP murieron en comité en marzo de 2026. **La responsabilidad por lesiones no es obligatoria para la mayoría.** El UM debe ofrecerse con los límites de su BI y solo se rechaza por escrito. Con dos carros o más, el UM no acumulable debe costar al menos un 20% menos que el acumulable. Desde el 24 de marzo de 2023, más del 50% de su propia culpa en general cierra el cobro al otro conductor, y la mayoría de las demandas por negligencia tiene dos años. En el Turnpike ese es todo el caso.' },
+        { type: 'h2', text: 'Después de un choque en Pines Boulevard, la I-75 o el Turnpike' },
+        { type: 'ul', items: [
+          'Llame al 911 si hay heridos. Florida exige un reporte si hay lesión, muerte o daños aparentes de $2,000 o más.',
+          'Si puede hacerlo con seguridad, salga del carril de circulación en la I-75 o en el Turnpike antes de intercambiar documentos y fotos.',
+          'Vea a un médico dentro de 14 días para no perder el PIP por una primera visita tarde.',
+          'Mándenos el número de reclamo. Le ayudamos a leer la póliza. No le diremos lo que va a pagar la aseguradora.',
+        ] },
+        { type: 'p', text: 'El expediente que más vemos es una casa con dos carros en el lado oeste de la ciudad. Uno se queda cerca de Pines Boulevard para la escuela y los mandados. El otro pasa el día en la I-75 o en el Turnpike. Las declaraciones deben nombrar los dos carros, los conductores que los usan y un millaje que corresponda a un viaje de media hora o más, no una cifra copiada de un código postal anterior. Los peajes electrónicos son una factura. No son un reclamo. Si el choque ocurre en un carril exprés, lo que el reclamo necesita son las fotos y el reporte. La factura del peaje no repara el carro. Si se mudó desde otra ciudad de Broward, la dirección donde se guarda el carro es el dato que cambia el expediente. Mande las declaraciones viejas y la dirección nueva juntas, para no revisar una póliza que todavía cree que el carro duerme en otro lado. Cerca del 45% de los residentes de 5 años o más habla español en casa. Si las declaraciones se leen mejor en español, dígalo al enviarlas.' },
+        { type: 'p', text: 'M&K Agency es una agencia familiar, con un equipo de 12 personas y más de 5,000 clientes en toda Florida. **Envíenos su póliza y la revisamos.**' },
+      ],
+      officeTitle: 'Pembroke Pines se atiende desde Florida City',
+      office: [
+        { type: 'p', text: 'No tenemos oficina en Pembroke Pines. La oficina está en **33550 S Dixie Hwy, Suite 102, Florida City, FL 33034**. El ayuntamiento está en 601 City Center Way, en el Charles F. Dodge City Center. Sin tráfico pesado ese viaje es de unas 47 millas y unos 59 minutos, casi todo por el Turnpike. El teléfono, WhatsApp, el texto y el correo son la forma de hacer la revisión. La visita es con cita.' },
+        { type: 'p', text: 'El horario es de lunes a viernes, de 9 a 6, y el sábado con cita. Llame al (305) 859-3953 o por WhatsApp al (971) 998-7313. En horario de oficina un agente devuelve la llamada dentro de una hora.' },
+      ],
+      faqTitle: 'Seguro de auto en Pembroke Pines: preguntas frecuentes',
+      faq: [
+        { q: '¿Tienen oficina en Pembroke Pines?', a: 'No. La única oficina está en Florida City, a unas 47 millas y unos 59 minutos del ayuntamiento sin tráfico pesado. Trabajamos por teléfono, WhatsApp, texto y correo, y en persona con cita.' },
+        { q: 'Salgo de la ciudad todos los días para trabajar. ¿La póliza lo nota?', a: 'Las millas, sí. Cerca de la mitad de quienes van a trabajar desde Pembroke Pines reportó un viaje de ida de 30 minutos o más. Una solicitud que todavía muestra un millaje corto, o una dirección de garaje en otra ciudad, es el expediente equivocado. Envíe las declaraciones y la dirección real de la noche.' },
+        { q: 'Una calle de canal inundó el carro. ¿Qué cobertura es esa?', a: 'La integral, si ya estaba en la póliza. La colisión no paga el agua que sube. Esta no es una ciudad de playa. El agua igual sale del drenaje en una lluvia larga. Agregue la cobertura integral antes de la temporada de tormentas, no durante una vigilancia.' },
+        { q: '¿Qué exige Florida aquí?', a: 'Lo mismo que en todo el estado: $10,000 de PIP y $10,000 de responsabilidad por daños a la propiedad. La responsabilidad por lesiones no es obligatoria para la mayoría. Sin ella, el conductor sin seguro en general no está disponible.' },
+        { q: '¿Pueden asegurar un carro con licencia de otro país?', a: 'A veces. Quien no es residente puede manejar con una licencia vigente de su país. El permiso internacional es una traducción, no el documento que pide el estatuto. Un residente nuevo tiene 30 días para sacar la licencia de Florida. La lista de exención del manual es Canadá, Francia, Taiwán, Corea del Sur y una exención más estrecha para Alemania. El examen de conocimientos es en inglés. Un crédito corto es suscripción. Mande la foto de la licencia y la dirección donde guarda el carro en Pembroke Pines. No prometemos la colocación.' },
+      ],
+      sources: sources('es', [...SRC]),
+    },
+    ru: {
+      metaTitle: 'Автостраховка в Pembroke Pines, FL | M&K Agency',
+      metaDesc: 'Автостраховка в Pembroke Pines: I-75, Turnpike и Pines Boulevard, долгая дорога на работу, правила PIP и UM. Офис во Florida City.',
+      breadcrumb: 'Pembroke Pines',
+      kicker: 'Автостраховка · Pembroke Pines, FL',
+      h1a: 'Автостраховка в Pembroke Pines,',
+      h1b: 'для дороги на работу, которая уходит из города.',
+      sub: 'Второй по величине город Broward в последней пятилетней переписи, и это не пляжный город. Мы обслуживаем его из Florida City. Офиса в Pembroke Pines нет.',
+      serviceType: 'Автострахование',
+      intro: [
+        { type: 'h2', text: 'Большой западный город, работа часто в другом месте' },
+        { type: 'p', text: 'В Pembroke Pines по оценке Census 2020–2024 около 173 000 жителей. В том же выпуске Fort Lauderdale больше, около 186 000, а Hollywood, Miramar и Coral Springs меньше. Около 45% людей от 5 лет говорят дома по-испански. Таблица C16001 считает около 220 человек этого возраста, которые говорят по-русски, по-польски или на другом славянском языке. Это не большое сообщество, и строка — не один только русский. Эта страница такое сообщество не описывает. Около половины тех, кто ездит на работу, примерно 50%, указали дорогу в одну сторону от 30 минут. Доля выше, чем в городе Miami и в Davie в тех же таблицах.' },
+        { type: 'p', text: 'Дороги этих поездок — **I-75** на западе, **Turnpike** через город и **Pines Boulevard** поперёк него. Это не A1A и не дамба. Адрес ночной стоянки в западном районе и работа в другом городе Broward или к югу, в Miami-Dade, — обычное дело. Платные полосы Turnpike и I-75 — не страховой клейм. Мили в заявке — да.' },
+        { type: 'p', text: 'Город стоит на застроенном краю природоохранной территории. После долгого дождя низкие улицы затапливает, потому что каналы полны, а не потому что Атлантика на квартале. Залитую машину оплачивает comprehensive, и только если он уже был на полисе. Город всё равно в Broward, значит в High-Velocity Hurricane Zone. Это строительное правило. Мусор от ветра на машине у открытого подъезда — вопрос автополиса.' },
+      ],
+      checklistTitle: 'Что мы смотрим в автополисе для Pembroke Pines',
+      checklist: [
+        '**Bodily injury liability,** для большинства во Флориде необязательная и часто отсутствующая.',
+        '**UM** с лимитами BI. Оценка 2023 года — около одного из пяти водителей Флориды без страховки.',
+        '**Stacked UM** в доме с двумя машинами и долгой дорогой на обеих.',
+        '**Годовой пробег,** потому что около половины поездок на работу — от 30 минут в одну сторону.',
+        '**Comprehensive** на воду с канальной улицы, град и дерево у подъезда.',
+        '**Адрес гаража** после переезда между Pembroke Pines и другим городом Broward.',
+        '**Работа на машине** по I-75 и Turnpike, включая доставку.',
+        '**Все водители дома,** включая взрослого ребёнка, который ездит на этой дороге.',
+      ],
+      body: [
+        { type: 'h2', text: 'Правила Флориды не уменьшаются от того, что город в глубине округа' },
+        { type: 'p', text: 'Зарегистрированной машине нужны **$10 000 PIP** и **$10 000 ответственности за чужое имущество**. PIP — не ОСАГО. Он платит 80% разумных медицинских счетов и 60% потерянного дохода независимо от вины, если помощь начата в течение 14 дней, с медицинским потолком $2 500, пока врач не установит emergency medical condition. Законопроекты об отмене PIP не прошли комитет в марте 2026 года. **Bodily injury для большинства не обязательна.** UM обязаны предложить с лимитами BI, отказ — только письменно. При двух и более машинах non-stacked UM должен стоить как минимум на 20% меньше, чем stacked. С 24 марта 2023 года вина больше 50% в собственных травмах, как правило, закрывает взыскание с другого, и у большинства исков о небрежности два года. На Turnpike это и есть весь спор. КАСКО ближе к comprehensive и collision. Воду платит comprehensive.' },
+        { type: 'h2', text: 'После ДТП на Pines Boulevard, I-75 или Turnpike' },
+        { type: 'ul', items: [
+          'Звоните 911, если есть пострадавшие. Флорида требует сообщение при травме, гибели или видимом ущербе от $2 000.',
+          'Если это безопасно, съедьте с полосы на I-75 или Turnpike до обмена документами и фотографиями.',
+          'Покажитесь врачу в течение 14 дней, чтобы не потерять PIP из-за позднего первого визита.',
+          'Пришлите номер клейма. Поможем прочитать полис. Что заплатит страховая, заранее не скажем.',
+        ] },
+        { type: 'p', text: 'Чаще всего мы видим дом с двумя машинами на западе города. Одна остаётся у Pines Boulevard: школа, магазин, врач. Вторая день проводит на I-75 или на Turnpike. На declarations должны быть обе машины, водители, которые на них ездят, и пробег, который похож на дорогу от получаса, а не цифра, скопированная со старого ZIP. Электронные tolls — это счёт. Это не клейм. Если ДТП случилось на экспресс-полосе, клейму нужны фотографии и сообщение полиции. Квитанция за проезд машину не чинит. Если вы переехали из другого города Broward, адрес ночной стоянки — тот факт, который меняет дело. Пришлите старые declarations и новый адрес вместе, чтобы мы не разбирали полис, который всё ещё думает, что машина ночует в другом месте.' },
+        { type: 'p', text: 'ОСАГО здесь не подставишь вместо флоридского минимума. Обязательны PIP и ответственность за чужое имущество. Ответственность за чужое здоровье для большинства не обязательна, и без неё UM обычно не купить. КАСКО ближе к comprehensive и collision: своя машина. Вода с канальной улицы — comprehensive, если он уже был. Collision эту воду не оплачивает. Около 45% жителей от 5 лет говорят дома по-испански. Если declarations удобнее читать по-испански, так и напишите. Строка славянских языков в переписи — около 220 человек. Мы разберём полис по-русски, если вам так нужно. Большое русскоязычное сообщество в этом городе таблица не показывает, и мы его не сочиняем. По той же переписи в городе около 173 000 жителей: больше, чем в Hollywood, Miramar и Coral Springs, и меньше, чем в Fort Lauderdale. Это второй город Broward в этом выпуске Census, не пляжный город. До мэрии на 601 City Center Way без плотного трафика около 47 миль и около 59 минут. Офиса здесь нет. После ДТП на Pines Boulevard, I-75 или Turnpike порядок тот же, что в остальной Флориде: 911, если есть пострадавшие; сообщение при травме, гибели или видимом ущербе от $2 000; фото машин, полосы и документов второго водителя; врач в течение 14 дней, чтобы не потерять PIP. На магистрали сначала, если это безопасно, съедьте с полосы. Номер клейма пришлите нам. Мы поможем прочитать полис. Сумму выплаты заранее не назовём и не скажем, что вы покрыты, пока этого нет в форме.' },
+        { type: 'p', text: 'M&K Agency — семейное агентство: в команде 12 человек и больше 5 000 клиентов по всей Флориде. **Пришлите нам свой полис — мы проверим покрытие.**' },
+      ],
+      officeTitle: 'Pembroke Pines мы ведём из Florida City',
+      office: [
+        { type: 'p', text: 'Офиса в Pembroke Pines нет. Офис — **33550 S Dixie Hwy, Suite 102, Florida City, FL 33034**. Мэрия — 601 City Center Way, в Charles F. Dodge City Center. Без плотного трафика это около 47 миль и около 59 минут, почти всё по Turnpike. Разбор идёт по телефону, в WhatsApp, по SMS и почте. Визит — по записи.' },
+        { type: 'p', text: 'Часы: понедельник–пятница, с 9 до 18, суббота по записи. Телефон (305) 859-3953, WhatsApp (971) 998-7313. В рабочие часы агент перезванивает в течение часа.' },
+      ],
+      faqTitle: 'Автостраховка в Pembroke Pines: частые вопросы',
+      faq: [
+        { q: 'Офис в Pembroke Pines есть?', a: 'Нет. Единственный офис — во Florida City, около 47 миль и около 59 минут от мэрии без плотного трафика. Работаем по телефону, в WhatsApp, по SMS и почте, лично — по записи.' },
+        { q: 'Каждый день езжу из города на работу. Полис это замечает?', a: 'Мили — да. Около половины поездок на работу из Pembroke Pines — от 30 минут в одну сторону. Заявка со старым коротким пробегом или с адресом гаража в другом городе — неверное дело. Пришлите declarations и настоящий ночной адрес.' },
+        { q: 'Канальная улица залила машину. Какое это покрытие?', a: 'Comprehensive, если он уже был на полисе. Collision подъём воды не оплачивает. Это не пляжный город. Вода всё равно выходит из дренажа в долгий дождь. Добавляйте comprehensive до сезона штормов, не во время предупреждения.' },
+        { q: 'Что Флорида требует здесь?', a: 'То же, что во всём штате: PIP $10 000 и ответственность за чужое имущество $10 000. Bodily injury для большинства не обязательна. Без неё UM, как правило, не купить.' },
+        { q: 'Можно застраховать машину с иностранными правами?', a: 'Иногда. Нерезидент может ездить с действующими правами своей страны. International Driving Permit — перевод, не документ, которого требует статут. Новому резиденту на права штата дают 30 дней. Список послаблений справочника — Канада, Франция, Тайвань, Южная Корея и более узкое послабление для Германии. Теория только на английском. Короткая кредитная история — андеррайтинг. Пришлите фото прав и адрес гаража в Pembroke Pines. Одобрение не обещаем.' },
+      ],
+      sources: sources('ru', [...SRC]),
+    },
+  },
+};

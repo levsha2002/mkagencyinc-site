@@ -3,10 +3,14 @@ import type { CityPage, CityPageCopy } from './types';
 import { CAR_HOMESTEAD } from './car-insurance-homestead-fl';
 import { CAR_CUTLER_BAY } from './car-insurance-cutler-bay-fl';
 import { CAR_KENDALL } from './car-insurance-kendall-fl';
+import { CAR_MIAMI } from './car-insurance-miami-fl';
 import { CAR_SUNNY_ISLES } from './car-insurance-sunny-isles-beach-fl';
 import { CAR_AVENTURA } from './car-insurance-aventura-fl';
 import { CAR_HALLANDALE } from './car-insurance-hallandale-beach-fl';
 import { CAR_HOLLYWOOD } from './car-insurance-hollywood-fl';
+import { CAR_DAVIE } from './car-insurance-davie-fl';
+import { CAR_PINES } from './car-insurance-pembroke-pines-fl';
+import { CAR_DEERFIELD } from './car-insurance-deerfield-beach-fl';
 import { CAR_MIAMI_BEACH } from './car-insurance-miami-beach-fl';
 import { CAR_FORT_LAUDERDALE } from './car-insurance-fort-lauderdale-fl';
 import { CAR_POMPANO } from './car-insurance-pompano-beach-fl';
@@ -29,10 +33,14 @@ import { CAR_CLEARWATER } from './car-insurance-clearwater-fl';
 import { HOME_HOMESTEAD } from './homeowners-insurance-homestead-fl';
 import { HOME_CUTLER_BAY } from './homeowners-insurance-cutler-bay-fl';
 import { HOME_KENDALL } from './homeowners-insurance-kendall-fl';
+import { HOME_MIAMI } from './homeowners-insurance-miami-fl';
 import { HOME_SUNNY_ISLES } from './homeowners-insurance-sunny-isles-beach-fl';
 import { HOME_AVENTURA } from './homeowners-insurance-aventura-fl';
 import { HOME_HALLANDALE } from './homeowners-insurance-hallandale-beach-fl';
 import { HOME_HOLLYWOOD } from './homeowners-insurance-hollywood-fl';
+import { HOME_DAVIE } from './homeowners-insurance-davie-fl';
+import { HOME_PINES } from './homeowners-insurance-pembroke-pines-fl';
+import { HOME_DEERFIELD } from './homeowners-insurance-deerfield-beach-fl';
 import { HOME_MIAMI_BEACH } from './homeowners-insurance-miami-beach-fl';
 import { HOME_FORT_LAUDERDALE } from './homeowners-insurance-fort-lauderdale-fl';
 import { HOME_POMPANO } from './homeowners-insurance-pompano-beach-fl';
@@ -58,8 +66,8 @@ export type { CityPage, CityPageCopy } from './types';
 
 // Local SEO pages: city pages + county hubs. Routes live in app/[lang]/<slug>/.
 export const CITY_PAGES: CityPage[] = [
-  CAR_MIAMI_DADE, CAR_HOMESTEAD, CAR_CUTLER_BAY, CAR_KENDALL, CAR_MIAMI_BEACH, CAR_SUNNY_ISLES, CAR_AVENTURA, CAR_BROWARD, CAR_HALLANDALE, CAR_HOLLYWOOD, CAR_FORT_LAUDERDALE, CAR_POMPANO, CAR_PALM_BEACH, CAR_BOCA, CAR_SARASOTA, CAR_NORTH_PORT, CAR_VENICE, CAR_HILLSBOROUGH, CAR_TAMPA, CAR_PINELLAS, CAR_ST_PETERSBURG, CAR_CLEARWATER, CAR_FLAGLER, CAR_PALM_COAST, CAR_DUVAL, CAR_JACKSONVILLE,
-  HOME_MIAMI_DADE, HOME_HOMESTEAD, HOME_CUTLER_BAY, HOME_KENDALL, HOME_MIAMI_BEACH, HOME_SUNNY_ISLES, HOME_AVENTURA, HOME_BROWARD, HOME_HALLANDALE, HOME_HOLLYWOOD, HOME_FORT_LAUDERDALE, HOME_POMPANO, HOME_PALM_BEACH, HOME_BOCA, HOME_SARASOTA, HOME_NORTH_PORT, HOME_VENICE, HOME_HILLSBOROUGH, HOME_TAMPA, HOME_PINELLAS, HOME_ST_PETERSBURG, HOME_CLEARWATER, HOME_FLAGLER, HOME_PALM_COAST, HOME_DUVAL, HOME_JACKSONVILLE,
+  CAR_MIAMI_DADE, CAR_HOMESTEAD, CAR_CUTLER_BAY, CAR_KENDALL, CAR_MIAMI, CAR_MIAMI_BEACH, CAR_SUNNY_ISLES, CAR_AVENTURA, CAR_BROWARD, CAR_HALLANDALE, CAR_HOLLYWOOD, CAR_DAVIE, CAR_PINES, CAR_DEERFIELD, CAR_FORT_LAUDERDALE, CAR_POMPANO, CAR_PALM_BEACH, CAR_BOCA, CAR_SARASOTA, CAR_NORTH_PORT, CAR_VENICE, CAR_HILLSBOROUGH, CAR_TAMPA, CAR_PINELLAS, CAR_ST_PETERSBURG, CAR_CLEARWATER, CAR_FLAGLER, CAR_PALM_COAST, CAR_DUVAL, CAR_JACKSONVILLE,
+  HOME_MIAMI_DADE, HOME_HOMESTEAD, HOME_CUTLER_BAY, HOME_KENDALL, HOME_MIAMI, HOME_MIAMI_BEACH, HOME_SUNNY_ISLES, HOME_AVENTURA, HOME_BROWARD, HOME_HALLANDALE, HOME_HOLLYWOOD, HOME_DAVIE, HOME_PINES, HOME_DEERFIELD, HOME_FORT_LAUDERDALE, HOME_POMPANO, HOME_PALM_BEACH, HOME_BOCA, HOME_SARASOTA, HOME_NORTH_PORT, HOME_VENICE, HOME_HILLSBOROUGH, HOME_TAMPA, HOME_PINELLAS, HOME_ST_PETERSBURG, HOME_CLEARWATER, HOME_FLAGLER, HOME_PALM_COAST, HOME_DUVAL, HOME_JACKSONVILLE,
 ];
 
 export function getCityPage(path: string): CityPage {
