@@ -76,6 +76,7 @@ import { edition as e20261213 } from './posts/2026-12-13-flood-extension-signed-
 import { edition as e20261214 } from './posts/2026-12-14-storm-line-tuesday-citizens-final-takeout-flood-extension-confirmed';
 import { edition as e20261215 } from './posts/2026-12-15-overnight-tornado-warnings-insurance-transition-panel-health-deadline';
 import { edition as e20261216 } from './posts/2026-12-16-health-deadline-extended-crypto-kiosk-rules-rain-rip-currents';
+import { edition as e20261217 } from './posts/2026-12-17-wet-winter-outlook-heavy-rain-today-health-coverage-dates';
 
 export const editions: NewsEdition[] = [
   e20260926,
@@ -152,4 +153,5 @@ export const editions: NewsEdition[] = [
   e20261214,
   e20261215,
   e20261216,
+  e20261217,
 ];
