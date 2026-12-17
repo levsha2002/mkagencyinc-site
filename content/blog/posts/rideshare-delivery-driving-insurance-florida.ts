@@ -28,6 +28,7 @@ const S = {
   s748: LEG + '0600-0699/0627/Sections/0627.748.html',
   s324032: LEG + '0300-0399/0324/Sections/0324.032.html',
   s509103: LEG + '0500-0599/0509/Sections/0509.103.html',
+  s727: LEG + '0600-0699/0627/Sections/0627.727.html',
   s316646: LEG + '0300-0399/0316/Sections/0316.646.html',
   flhsmv: 'https://www.flhsmv.gov/insurance/',
   dfsAuto: 'https://www.myfloridacfo.com/division/consumers/understanding-insurance/personal-automobile-insurance-overview',
@@ -49,14 +50,14 @@ const en: PostTranslation = {
     { type: 'p', text: 'Florida’s rideshare statute, [s. 627.748, F.S.](' + S.s748 + '), calls ride apps “transportation network companies” (TNCs). Which insurance applies depends on where you are in the app:' },
     { type: 'ul', items: [
       '**App off:** you are a regular driver, and your personal policy applies under its own terms.',
-      '**Logged on, waiting for a request:** the law requires primary liability of at least $50,000 per person and $100,000 per incident for death and bodily injury, plus $25,000 for property damage, along with PIP and uninsured/underinsured motorist coverage. Your own insurance, the app company’s, or a combination can meet it.',
-      '**From the moment you accept a ride until the last rider gets out:** at least $1 million of primary liability for death, bodily injury and property damage, PIP at the minimums required of a limousine, and uninsured/underinsured motorist coverage. The drive to the pickup counts.',
+      '**Logged on, waiting for a request:** the law requires primary liability of at least $50,000 per person and $100,000 per incident for death and bodily injury, plus $25,000 for property damage, along with PIP and uninsured/underinsured motorist coverage as required by [s. 627.727](' + S.s727 + '), which lets a named insured reject it in writing. Your own insurance, the app company’s, or a combination can meet it.',
+      '**From the moment you accept a ride until the last rider gets out:** at least $1 million of primary liability for death, bodily injury and property damage, PIP at the minimums required of a limousine, and uninsured motorist coverage on the same terms. The drive to the pickup counts.',
     ] },
     { type: 'p', text: 'If the driver’s insurance for those phases has lapsed or doesn’t provide the required coverage, the app company’s insurance must cover the claim from the first dollar and defend it. Its coverage can’t depend on your personal insurer denying the claim first.' },
 
     { type: 'h2', text: 'Your personal policy can exclude everything while the app is on' },
     { type: 'p', text: 'This is the part most drivers don’t expect. Section 627.748(8) lets a personal auto insurer exclude **any and all** coverage while you are logged on or giving a ride: liability, uninsured motorist, medical payments, comprehensive, collision and personal injury protection. The insurer doesn’t need special policy wording to do it. The same section also keeps older exclusions valid for vehicles used to carry people or property for a charge.' },
-    { type: 'p', text: 'The minimums above are about injuries and damage to others. Damage to your own car is a separate question. Read the written insurance disclosure the app must give you before your first ride. By law it lists the app company’s coverage and limits and warns that your own policy might not cover you. The statute also allows an insurer to cover the vehicle for rideshare use by contract or endorsement, so ask whether your policy can be adjusted for it.' },
+    { type: 'p', text: 'None of those minimums pays to repair your own car; that is a separate question. Read the written insurance disclosure the app must give you before your first ride. By law it lists the app company’s coverage and limits and warns that your own policy might not cover you. The statute also allows an insurer to cover the vehicle for rideshare use by contract or endorsement, so ask whether your policy can be adjusted for it.' },
     { type: 'p', text: 'One piece of good news: these exclusions don’t reduce coverage for family members or other permitted drivers on your policy who are not in the car while you are working.' },
 
     { type: 'h2', text: 'Food and package delivery are different' },
@@ -88,7 +89,7 @@ const en: PostTranslation = {
   ],
   faq: [
     { q: 'Does my personal auto insurance cover me when I drive for a rideshare app in Florida?', a: 'Not necessarily. Florida law lets a personal auto insurer exclude all coverage while you are logged on to the app or giving a ride. The law requires other coverage for those periods, which your own policy, the app company or both can provide. Check your policy and the app’s written disclosure.' },
-    { q: 'How much insurance does Florida require while the app is on?', a: 'While logged on and waiting: at least $50,000 per person and $100,000 per incident for bodily injury and $25,000 for property damage, plus PIP and uninsured motorist coverage. From accepting a ride until the last rider exits: at least $1 million in primary liability, PIP and uninsured motorist coverage.' },
+    { q: 'How much insurance does Florida require while the app is on?', a: 'While logged on and waiting: at least $50,000 per person and $100,000 per incident for bodily injury and $25,000 for property damage, plus PIP and uninsured motorist coverage under the usual rules, which allow a written rejection. From accepting a ride until the last rider exits: at least $1 million in primary liability, plus PIP and uninsured motorist coverage on the same terms.' },
     { q: 'Does the rideshare law apply to food delivery drivers?', a: 'No. Section 627.748 covers prearranged rides for riders. For delivery, coverage depends on your own policy and the delivery app’s terms, and many personal policies exclude carrying property for a fee.' },
     { q: 'Do I need to register my car as a commercial vehicle to drive for a rideshare app?', a: 'No. Florida law says a rideshare driver doesn’t have to register the vehicle used for prearranged rides as a commercial motor vehicle. The insurance requirements for app-on time still apply.' },
   ],
@@ -97,6 +98,7 @@ const en: PostTranslation = {
     { label: 'Florida Statutes s. 324.032 (2026): for-hire passenger vehicles', url: S.s324032 },
     { label: 'Florida Statutes s. 509.103 (2026): food delivery platforms', url: S.s509103 },
     { label: 'Florida Statutes s. 316.646 (2026): proof of insurance', url: S.s316646 },
+    { label: 'Florida Statutes s. 627.727 (2026): uninsured motorist coverage', url: S.s727 },
     { label: 'FLHSMV: Florida insurance requirements', url: S.flhsmv },
     { label: 'Florida DFS: Personal Automobile Insurance Overview', url: S.dfsAuto },
   ],
@@ -117,14 +119,14 @@ const es: PostTranslation = {
     { type: 'p', text: 'La ley de Florida, [s. 627.748, F.S.](' + S.s748 + '), llama a las apps de viajes “compañías de red de transporte” (TNC). El seguro que aplica depende de la etapa en la que usted esté:' },
     { type: 'ul', items: [
       '**App apagada:** es un conductor común y aplica su póliza personal según sus propios términos.',
-      '**Conectado, esperando una solicitud:** la ley exige responsabilidad civil primaria de al menos $50,000 por persona y $100,000 por incidente por muerte y lesiones, y $25,000 por daños a la propiedad, además de PIP y cobertura de motorista sin seguro o con seguro insuficiente. Puede cumplirse con su seguro, con el de la compañía de la app o con ambos.',
-      '**Desde que acepta un viaje hasta que se baja el último pasajero:** al menos $1 millón de responsabilidad civil primaria por muerte, lesiones y daños a la propiedad, PIP con los mínimos que se exigen a una limusina y cobertura de motorista sin seguro. El trayecto para recoger al pasajero también cuenta.',
+      '**Conectado, esperando una solicitud:** la ley exige responsabilidad civil primaria de al menos $50,000 por persona y $100,000 por incidente por muerte y lesiones, y $25,000 por daños a la propiedad, además de PIP y cobertura de motorista sin seguro según [s. 627.727](' + S.s727 + '), que permite rechazarla por escrito. Puede cumplirse con su seguro, con el de la compañía de la app o con ambos.',
+      '**Desde que acepta un viaje hasta que se baja el último pasajero:** al menos $1 millón de responsabilidad civil primaria por muerte, lesiones y daños a la propiedad, PIP con los mínimos de una limusina y motorista sin seguro en los mismos términos. El trayecto para recoger al pasajero también cuenta.',
     ] },
     { type: 'p', text: 'Si el seguro del conductor para esas etapas está vencido o no da la cobertura exigida, el seguro de la compañía de la app debe pagar el reclamo desde el primer dólar y defenderlo. Y no puede depender de que su aseguradora personal lo niegue primero.' },
 
     { type: 'h2', text: 'Su póliza personal puede excluirlo todo mientras la app está encendida' },
     { type: 'p', text: 'Casi nadie lo espera. La sección 627.748(8) permite que una aseguradora de auto personal excluya **toda** la cobertura mientras usted está conectado o lleva a un pasajero: responsabilidad civil, motorista sin seguro, gastos médicos, cobertura integral, choque y protección contra lesiones personales (PIP). No necesita una redacción especial en la póliza para hacerlo. La misma sección mantiene vigentes las exclusiones antiguas para vehículos que transportan personas o bienes a cambio de pago.' },
-    { type: 'p', text: 'Los mínimos de arriba protegen a terceros. Los daños a su propio carro son otro tema. Lea la divulgación escrita sobre seguros que la app debe darle antes de su primer viaje: por ley, indica la cobertura y los límites de la compañía y le advierte que su propia póliza podría no cubrirlo. La ley también permite que una aseguradora cubra el uso para viajes por contrato o endoso, así que pregunte si su póliza se puede ajustar.' },
+    { type: 'p', text: 'Ninguno de esos mínimos paga la reparación de su propio carro; eso es otro tema. Lea la divulgación escrita sobre seguros que la app debe darle antes de su primer viaje: por ley, indica la cobertura y los límites de la compañía y le advierte que su propia póliza podría no cubrirlo. La ley también permite que una aseguradora cubra el uso para viajes por contrato o endoso, así que pregunte si su póliza se puede ajustar.' },
     { type: 'p', text: 'Eso sí, estas exclusiones no reducen la cobertura de familiares u otros conductores autorizados de su póliza que no van en el carro mientras usted trabaja.' },
 
     { type: 'h2', text: 'El delivery de comida y paquetes es otra cosa' },
@@ -156,7 +158,7 @@ const es: PostTranslation = {
   ],
   faq: [
     { q: '¿Mi seguro de auto personal me cubre si manejo para una app de viajes en Florida?', a: 'No necesariamente. La ley de Florida permite que la aseguradora personal excluya toda la cobertura mientras está conectado a la app o lleva a un pasajero. Para esos periodos la ley exige otra cobertura, que puede venir de su póliza, de la compañía de la app o de ambas. Revise su póliza y la divulgación de la app.' },
-    { q: '¿Cuánto seguro exige Florida con la app encendida?', a: 'Conectado y esperando: al menos $50,000 por persona y $100,000 por incidente por lesiones y $25,000 por daños a la propiedad, más PIP y motorista sin seguro. Desde que acepta un viaje hasta que se baja el último pasajero: al menos $1 millón de responsabilidad civil primaria, PIP y motorista sin seguro.' },
+    { q: '¿Cuánto seguro exige Florida con la app encendida?', a: 'Conectado y esperando: al menos $50,000 por persona y $100,000 por incidente por lesiones y $25,000 por daños a la propiedad, más PIP y motorista sin seguro (rechazable por escrito). Desde que acepta un viaje hasta que se baja el último pasajero: al menos $1 millón de responsabilidad civil primaria, PIP y motorista sin seguro.' },
     { q: '¿La ley de viajes por app aplica a los repartidores de comida?', a: 'No. La sección 627.748 cubre viajes reservados para pasajeros. En el delivery, la cobertura depende de su propia póliza y de los términos de la app, y muchas pólizas personales excluyen transportar bienes a cambio de pago.' },
     { q: '¿Tengo que registrar mi carro como vehículo comercial para manejar con una app de viajes?', a: 'No. La ley de Florida dice que el conductor no tiene que registrar como vehículo motorizado comercial el carro que usa para viajes reservados por la app. Los requisitos de seguro con la app encendida siguen aplicando.' },
   ],
@@ -165,6 +167,7 @@ const es: PostTranslation = {
     { label: 'Estatutos de Florida, s. 324.032 (2026): vehículos de pasajeros de alquiler (en inglés)', url: S.s324032 },
     { label: 'Estatutos de Florida, s. 509.103 (2026): plataformas de entrega de comida (en inglés)', url: S.s509103 },
     { label: 'Estatutos de Florida, s. 316.646 (2026): prueba de seguro (en inglés)', url: S.s316646 },
+    { label: 'Estatutos de Florida, s. 627.727 (2026): cobertura de motorista sin seguro (en inglés)', url: S.s727 },
     { label: 'FLHSMV: requisitos de seguro en Florida', url: S.flhsmv },
     { label: 'Florida DFS: resumen del seguro de auto personal (en inglés)', url: S.dfsAuto },
   ],
@@ -185,14 +188,14 @@ const ru: PostTranslation = {
     { type: 'p', text: 'Закон Флориды [s. 627.748, F.S.](' + S.s748 + ') называет такси-приложения «транспортными сетевыми компаниями» (TNC). Какая страховка действует, зависит от того, на каком этапе вы находитесь:' },
     { type: 'ul', items: [
       '**Приложение выключено:** вы обычный водитель, действует личный полис на его собственных условиях.',
-      '**Вы на линии и ждёте заказ:** закон требует первичную страховку ответственности не меньше $50,000 на человека и $100,000 на происшествие за гибель и травмы, плюс $25,000 за ущерб имуществу, а также PIP и покрытие от незастрахованных и недостаточно застрахованных водителей. Требование можно выполнить вашей страховкой, страховкой компании-приложения или их сочетанием.',
-      '**С момента, когда вы приняли заказ, и до выхода последнего пассажира:** не меньше $1 млн первичной ответственности за гибель, травмы и ущерб имуществу, PIP в минимумах, установленных для лимузина, и покрытие от незастрахованных водителей. Дорога к пассажиру тоже считается.',
+      '**Вы на линии и ждёте заказ:** закон требует первичную страховку ответственности не меньше $50,000 на человека и $100,000 на происшествие за гибель и травмы, плюс $25,000 за ущерб имуществу, а также PIP и покрытие от незастрахованных водителей по правилам [s. 627.727](' + S.s727 + '), которые позволяют отказаться от него письменно. Требование можно выполнить вашей страховкой, страховкой компании-приложения или их сочетанием.',
+      '**С момента, когда вы приняли заказ, и до выхода последнего пассажира:** не меньше $1 млн первичной ответственности за гибель, травмы и ущерб имуществу, PIP в минимумах, установленных для лимузина, и покрытие от незастрахованных водителей на тех же условиях. Дорога к пассажиру тоже считается.',
     ] },
     { type: 'p', text: 'Если страховка водителя на эти этапы прекратилась или не даёт нужного покрытия, страховка компании-приложения обязана оплачивать претензию с первого доллара и защищать по ней. И это покрытие не может зависеть от того, откажет ли сначала ваша личная страховая.' },
 
     { type: 'h2', text: 'Личный полис может исключить всё, пока приложение включено' },
     { type: 'p', text: 'Этого не ожидает почти никто. Пункт 627.748(8) позволяет страховщику по личному автополису исключить **любое и всё** покрытие, пока вы на линии или везёте пассажира: ответственность, покрытие от незастрахованных водителей, медицинские расходы, comprehensive, collision и PIP. Особые формулировки в полисе для этого не нужны. Тот же пункт сохраняет в силе старые исключения для машин, которые перевозят людей или грузы за плату.' },
-    { type: 'p', text: 'Минимумы выше защищают других людей. Ущерб вашей собственной машине — отдельный вопрос. Прочитайте письменное уведомление о страховке, которое приложение обязано дать вам до первой поездки: по закону там указаны покрытие и лимиты компании и предупреждение, что ваш личный полис может не действовать. Закон также разрешает страховщику покрывать работу в такси по договору или дополнению (endorsement) — спросите, можно ли так изменить ваш полис.' },
+    { type: 'p', text: 'Ни один из этих минимумов не оплачивает ремонт вашей собственной машины — это отдельный вопрос. Прочитайте письменное уведомление о страховке, которое приложение обязано дать вам до первой поездки: по закону там указаны покрытие и лимиты компании и предупреждение, что ваш личный полис может не действовать. Закон также разрешает страховщику покрывать работу в такси по договору или дополнению (endorsement) — спросите, можно ли так изменить ваш полис.' },
     { type: 'p', text: 'Хорошая новость: эти исключения не уменьшают покрытие для членов семьи и других разрешённых водителей по вашему полису, если их нет в машине, пока вы работаете.' },
 
     { type: 'h2', text: 'Доставка еды и посылок — другое дело' },
@@ -224,7 +227,7 @@ const ru: PostTranslation = {
   ],
   faq: [
     { q: 'Покрывает ли меня личная автостраховка, когда я работаю в такси-приложении во Флориде?', a: 'Не обязательно. Закон Флориды позволяет страховщику по личному полису исключить всё покрытие, пока вы на линии или везёте пассажира. На эти периоды закон требует другое покрытие — его может дать ваш полис, компания-приложение или обе стороны. Проверьте свой полис и письменное уведомление приложения.' },
-    { q: 'Какая страховка требуется во Флориде, когда приложение включено?', a: 'На линии в ожидании заказа: не меньше $50,000 на человека и $100,000 на происшествие за травмы и $25,000 за ущерб имуществу, плюс PIP и покрытие от незастрахованных водителей. С принятия заказа до выхода последнего пассажира: не меньше $1 млн первичной ответственности, PIP и покрытие от незастрахованных водителей.' },
+    { q: 'Какая страховка требуется во Флориде, когда приложение включено?', a: 'На линии в ожидании заказа: не меньше $50,000 на человека и $100,000 на происшествие за травмы и $25,000 за ущерб имуществу, плюс PIP и покрытие от незастрахованных водителей (от него можно письменно отказаться). С принятия заказа до выхода последнего пассажира: не меньше $1 млн первичной ответственности, PIP и покрытие от незастрахованных водителей.' },
     { q: 'Распространяется ли закон о такси-приложениях на курьеров доставки еды?', a: 'Нет. Статья 627.748 касается заказанных поездок пассажиров. При доставке всё зависит от вашего полиса и условий приложения, а многие личные полисы исключают перевозку грузов за плату.' },
     { q: 'Нужно ли регистрировать машину как коммерческую, чтобы работать в такси-приложении?', a: 'Нет. Закон Флориды прямо говорит, что водитель не обязан регистрировать машину для заказанных поездок как коммерческое транспортное средство. Требования к страховке на время работы в приложении при этом действуют.' },
   ],
@@ -233,6 +236,7 @@ const ru: PostTranslation = {
     { label: 'Статуты Флориды, ст. 324.032 (2026): машины для перевозки пассажиров за плату (на англ.)', url: S.s324032 },
     { label: 'Статуты Флориды, ст. 509.103 (2026): платформы доставки еды (на англ.)', url: S.s509103 },
     { label: 'Статуты Флориды, ст. 316.646 (2026): подтверждение страховки (на англ.)', url: S.s316646 },
+    { label: 'Статуты Флориды, ст. 627.727 (2026): покрытие от незастрахованных водителей (на англ.)', url: S.s727 },
     { label: 'FLHSMV: требования к страховке во Флориде (на англ.)', url: S.flhsmv },
     { label: 'Florida DFS: обзор личного автострахования (на англ.)', url: S.dfsAuto },
   ],
