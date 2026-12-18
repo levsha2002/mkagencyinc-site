@@ -37,6 +37,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
       { blog: 'florida-headlight-move-over-law' },
       { blog: 'florida-texting-while-driving-law' },
       { blog: 'rideshare-delivery-driving-insurance-florida' },
+      { blog: 'hit-and-run-car-accident-insurance-florida' },
       { blog: 'rental-car-insurance-florida-holidays' },
       { blog: 'thanksgiving-holiday-driving-florida' },
       { blog: 'lending-your-car-florida-owner-liability' },
