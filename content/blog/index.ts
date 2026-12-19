@@ -76,6 +76,7 @@ import { post as treeFellOnHouseOrCarFlorida } from './posts/tree-fell-on-house-
 import { post as rideshareDeliveryDrivingInsurance } from './posts/rideshare-delivery-driving-insurance-florida';
 import { post as hitAndRunCarAccidentInsurance } from './posts/hit-and-run-car-accident-insurance-florida';
 import { post as generalLiabilityRenewalChecklist } from './posts/general-liability-renewal-checklist-florida-trades';
+import { post as homeownersNonrenewalCancellation } from './posts/homeowners-insurance-nonrenewal-cancellation-florida';
 
 
 export const posts: BlogPost[] = [
@@ -153,5 +154,6 @@ export const posts: BlogPost[] = [
   treeFellOnHouseOrCarFlorida,
   rideshareDeliveryDrivingInsurance,
   hitAndRunCarAccidentInsurance,
+  homeownersNonrenewalCancellation,
 ];
 
