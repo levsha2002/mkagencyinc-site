@@ -68,6 +68,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
       { blog: 'dog-bite-liability-florida' },
       { blog: 'tree-fell-on-house-or-car-florida' },
       { blog: 'year-end-homeowners-renewal-checklist-florida' },
+      { blog: 'homeowners-insurance-nonrenewal-cancellation-florida' },
       { blog: 'florida-insurance-changes-january-2027' },
       { blog: 'king-tides-flood-insurance-miami-dade' },
       { blog: 'water-backup-vs-flood-insurance-florida' },
