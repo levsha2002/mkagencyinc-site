@@ -78,6 +78,7 @@ import { post as hitAndRunCarAccidentInsurance } from './posts/hit-and-run-car-a
 import { post as generalLiabilityRenewalChecklist } from './posts/general-liability-renewal-checklist-florida-trades';
 import { post as homeownersNonrenewalCancellation } from './posts/homeowners-insurance-nonrenewal-cancellation-florida';
 
+import { post as stolenCarTheftClaim } from './posts/stolen-car-theft-claim-florida';
 
 export const posts: BlogPost[] = [
   citizensFlood2027,
@@ -155,5 +156,5 @@ export const posts: BlogPost[] = [
   rideshareDeliveryDrivingInsurance,
   hitAndRunCarAccidentInsurance,
   homeownersNonrenewalCancellation,
+  stolenCarTheftClaim,
 ];
-
