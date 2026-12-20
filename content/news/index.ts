@@ -78,6 +78,7 @@ import { edition as e20261215 } from './posts/2026-12-15-overnight-tornado-warni
 import { edition as e20261216 } from './posts/2026-12-16-health-deadline-extended-crypto-kiosk-rules-rain-rip-currents';
 import { edition as e20261217 } from './posts/2026-12-17-wet-winter-outlook-heavy-rain-today-health-coverage-dates';
 import { edition as e20261218 } from './posts/2026-12-18-yaworsky-stays-at-oir-broward-flooding-holiday-tree-safety';
+import { edition as e20261220 } from './posts/2026-12-20-miami-beach-flash-flood-citizens-renewal-billing-building-code';
 
 export const editions: NewsEdition[] = [
   e20260926,
@@ -156,4 +157,5 @@ export const editions: NewsEdition[] = [
   e20261216,
   e20261217,
   e20261218,
+  e20261220,
 ];
