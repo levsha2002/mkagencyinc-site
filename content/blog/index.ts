@@ -79,6 +79,7 @@ import { post as generalLiabilityRenewalChecklist } from './posts/general-liabil
 import { post as homeownersNonrenewalCancellation } from './posts/homeowners-insurance-nonrenewal-cancellation-florida';
 
 import { post as stolenCarTheftClaim } from './posts/stolen-car-theft-claim-florida';
+import { post as hailLightningSurge } from './posts/hail-lightning-power-surge-home-claims-florida';
 
 export const posts: BlogPost[] = [
   citizensFlood2027,
@@ -157,4 +158,5 @@ export const posts: BlogPost[] = [
   hitAndRunCarAccidentInsurance,
   homeownersNonrenewalCancellation,
   stolenCarTheftClaim,
+  hailLightningSurge,
 ];
