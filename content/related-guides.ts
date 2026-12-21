@@ -68,6 +68,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
       { blog: 'sinkhole-insurance-florida' },
       { blog: 'dog-bite-liability-florida' },
       { blog: 'tree-fell-on-house-or-car-florida' },
+      { blog: 'hail-lightning-power-surge-home-claims-florida' },
       { blog: 'year-end-homeowners-renewal-checklist-florida' },
       { blog: 'homeowners-insurance-nonrenewal-cancellation-florida' },
       { blog: 'florida-insurance-changes-january-2027' },
