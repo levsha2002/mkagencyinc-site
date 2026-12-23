@@ -71,6 +71,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
       { blog: 'tree-fell-on-house-or-car-florida' },
       { blog: 'hail-lightning-power-surge-home-claims-florida' },
       { blog: 'year-end-homeowners-renewal-checklist-florida' },
+      { blog: 'home-inventory-florida-insurance-claims' },
       { blog: 'homeowners-insurance-nonrenewal-cancellation-florida' },
       { blog: 'florida-insurance-changes-january-2027' },
       { blog: 'king-tides-flood-insurance-miami-dade' },
