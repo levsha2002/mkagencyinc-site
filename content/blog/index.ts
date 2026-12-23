@@ -81,6 +81,7 @@ import { post as homeownersNonrenewalCancellation } from './posts/homeowners-ins
 import { post as stolenCarTheftClaim } from './posts/stolen-car-theft-claim-florida';
 import { post as hailLightningSurge } from './posts/hail-lightning-power-surge-home-claims-florida';
 import { post as stagedCarAccidentsFraud } from './posts/staged-car-accidents-insurance-fraud-florida';
+import { post as homeInventoryClaims } from './posts/home-inventory-florida-insurance-claims';
 
 export const posts: BlogPost[] = [
   citizensFlood2027,
@@ -161,4 +162,5 @@ export const posts: BlogPost[] = [
   stolenCarTheftClaim,
   hailLightningSurge,
   stagedCarAccidentsFraud,
+  homeInventoryClaims,
 ];
