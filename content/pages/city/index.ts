@@ -86,7 +86,7 @@ export function cityPageText(c: CityPageCopy): string {
 
 // Build-time guard: owner rules for these pages. No carrier or staff names
 // (other than the default author), no price-superiority claims.
-const FORBIDDEN = /allstate|castle key|citizens|brenda|quiroz|emily|senise|cheap|lowest|discount|descuento|más barato|скидк|дешев|дешёв/i;
+const FORBIDDEN = /allstate|castle key|citizens|brenda|quiroz|emily|senise|chalela|egues|cheap|lowest|discount|descuento|más barato|скидк|дешев|дешёв/i;
 const LANGS: Lang[] = ['en', 'es', 'ru'];
 const seen = new Set<string>();
 for (const p of CITY_PAGES) {

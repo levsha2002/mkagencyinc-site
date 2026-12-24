@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Image from 'next/image';
+import TeamPhoto from '@/components/TeamPhoto';
 import { notFound } from 'next/navigation';
 import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/dictionaries';
 import LeadForm from '@/components/LeadForm';
@@ -206,7 +206,7 @@ export default function BusinessServicePage({ path, lang }: { path: string; lang
             <div className={s.team}>
               {people.map((m) => (
                 <Link key={m.slug} href={`/${l}/team#${m.slug}`} className={s.person}>
-                  <Image src={m.photo} alt={`${m.name}, M&K Agency`} width={264} height={264} sizes="132px" />
+                  <TeamPhoto name={m.name} photo={m.photo} alt={`${m.name}, M&K Agency`} width={264} height={264} sizes="132px" />
                   <strong>{m.name}</strong>
                   <span>{m.slug === 'mikhail-kozlov' ? ui.owner : ui.agent}</span>
                 </Link>

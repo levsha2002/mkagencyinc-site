@@ -30,7 +30,7 @@ export function guidePageText(c: GuidePageCopy): string {
 }
 
 // Build-time guard (owner rules, see types.ts). Citizens is allowed here.
-const FORBIDDEN = /allstate|castle key|natgen|national general|next insurance|\bargo\b|progressive|geico|state farm|brenda|quiroz|emily|senise|cheap|lowest|\bbest\b|guarantee|discount|saving|descuento|ahorr|más barato|garantiz|mejor precio|скидк|дешев|дешёв|экономи|гарантир|лучш(ий|ая|ее|ие|их)|el mejor|la mejor|los mejores|workers.?\s?comp|inland marine|commercial property|LICENSE\/NPN/i;
+const FORBIDDEN = /allstate|castle key|natgen|national general|next insurance|\bargo\b|progressive|geico|state farm|brenda|quiroz|emily|senise|chalela|egues|cheap|lowest|\bbest\b|guarantee|discount|saving|descuento|ahorr|más barato|garantiz|mejor precio|скидк|дешев|дешёв|экономи|гарантир|лучш(ий|ая|ее|ие|их)|el mejor|la mejor|los mejores|workers.?\s?comp|inland marine|commercial property|LICENSE\/NPN/i;
 const LANGS: Lang[] = ['en', 'es', 'ru'];
 const seen = new Set<string>();
 for (const p of GUIDE_PAGES) {

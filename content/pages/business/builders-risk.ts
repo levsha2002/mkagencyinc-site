@@ -8,7 +8,7 @@ export const BUILDERS_RISK: BusinessPage = {
   icon: '🏠',
   published: '2026-09-26',
   modified: '2026-09-26',
-  team: ['mikhail-kozlov', 'carolina-silva', 'jose-egues-chalela'],
+  team: ['mikhail-kozlov', 'carolina-silva', 'craig-fernandes'],
   copy: {
     en: {
       metaTitle: 'Builders Risk Insurance in Florida | M&K Agency',

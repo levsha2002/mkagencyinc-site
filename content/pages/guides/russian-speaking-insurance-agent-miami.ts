@@ -57,7 +57,7 @@ export const RUSSIAN_AGENT: GuidePage = {
         { q: 'Will my policy documents be in Russian?', a: 'No. Policy documents are issued in English; we explain them in your language. We go through the declarations page, limits, deductibles and exclusions with you in Russian, so you know what you are signing.' },
         { q: 'Can you help with a claim in Russian?', a: 'Yes. We help you report the claim, explain what the insurer is asking for and follow up. The insurer adjusts the claim and decides coverage under your policy.' },
         { q: 'Do you serve Sunny Isles Beach, Aventura and other parts of Miami-Dade?', a: 'Yes. We serve clients across Miami-Dade and the rest of Florida by phone, WhatsApp and email. Our only office is in Florida City.' },
-        { q: 'Do you only work with Russian speakers?', a: 'No. We work in English, Spanish and Russian, and many families use more than one. Mikhail (Mike) Kozlov helps in Russian; Jose Chalela, Carolina Silva and Elena De Oña (home insurance) help in Spanish.' },
+        { q: 'Do you only work with Russian speakers?', a: 'No. We work in English, Spanish and Russian, and many families use more than one. Mikhail (Mike) Kozlov helps in Russian; Carolina Silva and Elena De Oña (home insurance) help in Spanish.' },
       ],
       related: [
         { path: '/team', label: 'Our team' },
@@ -113,7 +113,7 @@ export const RUSSIAN_AGENT: GuidePage = {
         { q: '¿Mis documentos de póliza estarán en ruso?', a: 'No. Las pólizas se emiten en inglés; se las explicamos en su idioma. Repasamos con usted en ruso la página de declaraciones, los límites, los deducibles y las exclusiones, para que sepa lo que firma.' },
         { q: '¿Me pueden ayudar con un reclamo en ruso?', a: 'Sí. Le ayudamos a reportar el reclamo, le explicamos lo que pide la aseguradora y damos seguimiento. La aseguradora ajusta el reclamo y decide la cobertura según su póliza.' },
         { q: '¿Atienden Sunny Isles Beach, Aventura y otras partes de Miami-Dade?', a: 'Sí. Atendemos clientes en todo Miami-Dade y el resto de Florida por teléfono, WhatsApp y correo. Nuestra única oficina está en Florida City.' },
-        { q: '¿Solo trabajan con personas de habla rusa?', a: 'No. Trabajamos en inglés, español y ruso, y muchas familias usan más de un idioma. Mikhail (Mike) Kozlov le atiende en ruso; Jose Chalela, Carolina Silva y Elena De Oña (seguros de casa), en español.' },
+        { q: '¿Solo trabajan con personas de habla rusa?', a: 'No. Trabajamos en inglés, español y ruso, y muchas familias usan más de un idioma. Mikhail (Mike) Kozlov le atiende en ruso; Carolina Silva y Elena De Oña (seguros de casa), en español.' },
       ],
       related: [
         { path: '/team', label: 'Nuestro equipo' },
@@ -169,7 +169,7 @@ export const RUSSIAN_AGENT: GuidePage = {
         { q: 'Документы по полису будут на русском?', a: 'Нет. Полисы выдаются на английском языке; мы объясняем их на вашем языке. Мы разберём с вами по-русски декларационную страницу, лимиты, франшизы и исключения, чтобы вы знали, что подписываете.' },
         { q: 'Поможете с клеймом на русском?', a: 'Да. Мы поможем заявить клейм, объясним, что просит страховая, и будем следить за ходом дела. Клейм урегулирует страховая, и она же решает вопрос о покрытии по вашему полису.' },
         { q: 'Вы обслуживаете Sunny Isles Beach, Aventura и другие районы Miami-Dade?', a: 'Да. Мы работаем с клиентами по всему Miami-Dade и Флориде по телефону, в WhatsApp и по почте. Наш единственный офис — во Florida City.' },
-        { q: 'Вы работаете только с русскоязычными?', a: 'Нет. Мы работаем на английском, испанском и русском, и во многих семьях говорят на нескольких языках. По-русски помогает Михаил (Майк) Козлов, по-испански — Jose Chalela, Carolina Silva и Elena De Oña (страховка дома).' },
+        { q: 'Вы работаете только с русскоязычными?', a: 'Нет. Мы работаем на английском, испанском и русском, и во многих семьях говорят на нескольких языках. По-русски помогает Михаил (Майк) Козлов, по-испански — Carolina Silva и Elena De Oña (страховка дома).' },
       ],
       related: [
         { path: '/team', label: 'Наша команда' },

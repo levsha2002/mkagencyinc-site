@@ -58,7 +58,7 @@ export const AGENT_KENDALL: GuidePage = {
         { q: 'Do you have an office in Kendall?', a: 'No. We serve Kendall from Florida City. The drive is roughly 26 to 30 minutes in light traffic and longer at rush hour.' },
         { q: 'Does my condo association’s policy cover my unit?', a: 'Only partly. Florida law requires the master policy to cover the building as originally built, but it excludes your belongings and many items inside your unit. An HO-6 policy is designed for those, subject to its terms.' },
         { q: 'Can you review my current home and auto policies together?', a: 'Yes, at no charge. Send both declarations pages and we will walk you through the gaps we see.' },
-        { q: 'Can you help me in Spanish or Russian?', a: 'Yes. Jose Chalela, Carolina Silva and Elena De Oña (home insurance) help in Spanish, and Mikhail (Mike) Kozlov helps in Russian. Tell us your preferred language when you call or request a callback. Policy documents are issued in English; we explain them in your language.' },
+        { q: 'Can you help me in Spanish or Russian?', a: 'Yes. Carolina Silva and Elena De Oña (home insurance) help in Spanish, and Mikhail (Mike) Kozlov helps in Russian. Tell us your preferred language when you call or request a callback. Policy documents are issued in English; we explain them in your language.' },
       ],
       related: [
         { path: '/car-insurance-kendall-fl', label: 'Car insurance in Kendall' },
@@ -114,7 +114,7 @@ export const AGENT_KENDALL: GuidePage = {
         { q: '¿Tienen oficina en Kendall?', a: 'No. Atendemos a Kendall desde Florida City. El viaje toma unos 26 a 30 minutos con poco tráfico, y más en hora pico.' },
         { q: '¿La póliza de mi asociación de condominio cubre mi unidad?', a: 'Solo en parte. La ley de Florida exige que la póliza maestra cubra el edificio tal como se construyó originalmente, pero excluye sus pertenencias y muchos elementos dentro de su unidad. Una póliza HO-6 está pensada para eso, según sus términos.' },
         { q: '¿Pueden revisar juntas mis pólizas actuales de casa y de auto?', a: 'Sí, sin costo. Envíenos las dos páginas de declaraciones y le explicamos los vacíos que veamos.' },
-        { q: '¿Me pueden atender en español o en ruso?', a: 'Sí. Jose Chalela, Carolina Silva y Elena De Oña (seguros de casa) le atienden en español, y Mikhail (Mike) Kozlov en ruso. Díganos su idioma preferido cuando llame o pida que lo llamemos. Las pólizas se emiten en inglés; se las explicamos en su idioma.' },
+        { q: '¿Me pueden atender en español o en ruso?', a: 'Sí. Carolina Silva y Elena De Oña (seguros de casa) le atienden en español, y Mikhail (Mike) Kozlov en ruso. Díganos su idioma preferido cuando llame o pida que lo llamemos. Las pólizas se emiten en inglés; se las explicamos en su idioma.' },
       ],
       related: [
         { path: '/car-insurance-kendall-fl', label: 'Seguro de auto en Kendall' },
@@ -170,7 +170,7 @@ export const AGENT_KENDALL: GuidePage = {
         { q: 'У вас есть офис в Kendall?', a: 'Нет. Мы обслуживаем Kendall из Florida City. Дорога занимает примерно 26–30 минут без пробок и дольше в час пик.' },
         { q: 'Покрывает ли полис ассоциации кондо мою квартиру?', a: 'Только частично. Закон Флориды требует, чтобы мастер-полис покрывал здание в том виде, в каком оно было построено, но ваши вещи и многое внутри квартиры он исключает. Для этого предназначен полис HO-6 — на его условиях.' },
         { q: 'Можете проверить мои полисы на дом и машину вместе?', a: 'Да, бесплатно. Пришлите обе декларационные страницы, и мы разберём с вами пробелы, которые увидим.' },
-        { q: 'Можно получить помощь на испанском или русском?', a: 'Да. По-испански помогут Jose Chalela, Carolina Silva и Elena De Oña (страховка дома), по-русски — Михаил (Майк) Козлов. Скажите, какой язык вам удобнее, когда звоните или оставляете заявку на звонок. Полисы выдаются на английском языке; мы объясняем их на вашем языке.' },
+        { q: 'Можно получить помощь на испанском или русском?', a: 'Да. По-испански помогут Carolina Silva и Elena De Oña (страховка дома), по-русски — Михаил (Майк) Козлов. Скажите, какой язык вам удобнее, когда звоните или оставляете заявку на звонок. Полисы выдаются на английском языке; мы объясняем их на вашем языке.' },
       ],
       related: [
         { path: '/car-insurance-kendall-fl', label: 'Автостраховка в Kendall' },
