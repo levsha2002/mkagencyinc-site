@@ -6,7 +6,7 @@ export const PAINTING: BusinessPage = {
   icon: '🎨',
   published: '2026-09-26',
   modified: '2026-09-26',
-  team: ['mikhail-kozlov', 'jose-egues-chalela', 'carolina-silva'],
+  team: ['mikhail-kozlov', 'carolina-silva', 'elena-de-ona'],
   copy: {
     en: {
       metaTitle: 'Painting Contractor Insurance in Florida | M&K Agency',

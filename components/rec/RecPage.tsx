@@ -83,9 +83,10 @@ export default function RecPage({ path, lang }: { path: string; lang: string }) 
   const ui = UI[l];
   const url = `${SITE_URL}/${l}${path}`;
   const person = personLd(DEFAULT_AUTHOR, l);
-  const hero = recHero(page.line, l, `${ui.illus}: ${t.breadcrumb}`);
-  const fig = recFigure(page.line, l);
   const isLife = page.line === 'life';
+  // Life insurance pages render without photos or infographics.
+  const hero = isLife ? null : recHero(page.line, l, `${ui.illus}: ${t.breadcrumb}`);
+  const fig = isLife ? null : recFigure(page.line, l);
 
   const crumbs = [
     { name: ui.home, item: `${SITE_URL}/${l}` },
@@ -107,7 +108,7 @@ export default function RecPage({ path, lang }: { path: string; lang: string }) 
       author: person,
       reviewedBy: person,
       publisher: { '@type': 'Organization', name: 'M&K Agency', url: SITE_URL },
-      primaryImageOfPage: `${SITE_URL}${hero.src}`,
+      ...(hero ? { primaryImageOfPage: `${SITE_URL}${hero.src}` } : {}),
       mainEntity: { '@id': `${url}#service` },
     },
     {
@@ -163,8 +164,8 @@ export default function RecPage({ path, lang }: { path: string; lang: string }) 
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
 
-      <section className="hero hero--photo">
-        <HeroBackdrop image={hero} alt="" />
+      <section className={hero ? 'hero hero--photo' : 'hero'}>
+        {hero && <HeroBackdrop image={hero} alt="" />}
         <div className="container hero-grid">
           <div>
             <nav className={a.crumbs} aria-label="Breadcrumb">
@@ -209,7 +210,7 @@ export default function RecPage({ path, lang }: { path: string; lang: string }) 
       <section className="section" style={{ background: '#f2f7ff' }}>
         <div className="container">
           <h2 className={r.sectionTitle}>{t.factsTitle}</h2>
-          <div className={r.factsGrid}>
+          <div className={fig ? r.factsGrid : r.factsGridSolo}>
             <ul className={r.facts}>
               {t.facts.map((f) => (
                 <li key={f.text} className={r.fact}>
@@ -221,12 +222,14 @@ export default function RecPage({ path, lang }: { path: string; lang: string }) 
                 </li>
               ))}
             </ul>
-            <figure className={r.figure}>
-              {/* Localized SVG infographic (text inside); plain <img> keeps it crisp. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={fig.src} width={fig.width} height={fig.height} alt={t.figureAlt} loading="lazy" decoding="async" />
-              <figcaption>{t.figureCaption}</figcaption>
-            </figure>
+            {fig && (
+              <figure className={r.figure}>
+                {/* Localized SVG infographic (text inside); plain <img> keeps it crisp. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={fig.src} width={fig.width} height={fig.height} alt={t.figureAlt} loading="lazy" decoding="async" />
+                <figcaption>{t.figureCaption}</figcaption>
+              </figure>
+            )}
           </div>
         </div>
       </section>

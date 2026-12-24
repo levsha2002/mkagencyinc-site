@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Image from 'next/image';
+import TeamPhoto from '@/components/TeamPhoto';
 import { team } from '@/lib/team-data';
 import { pageMetadata } from '@/lib/seo';
 import RatingBadge from '@/components/RatingBadge';
@@ -120,8 +120,9 @@ export default function AgentsPage({ params }: { params: { lang: string } }) {
                   {/* 120x120 is the rendered size in .agent-row img; giving
                       next/image the real dimensions lets it serve WebP at the
                       right resolution instead of the full-size original. */}
-                  <Image
-                    src={a.photo}
+                  <TeamPhoto
+                    name={a.name}
+                    photo={a.photo}
                     alt={a.name}
                     width={120}
                     height={120}

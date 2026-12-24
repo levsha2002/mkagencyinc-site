@@ -9,7 +9,7 @@ export const WORK_TRUCK: BusinessPage = {
   icon: '🚚',
   published: '2026-09-26',
   modified: '2026-09-26',
-  team: ['mikhail-kozlov', 'shane-henry', 'jose-egues-chalela'],
+  team: ['mikhail-kozlov', 'shane-henry', 'craig-fernandes'],
   copy: {
     en: {
       metaTitle: 'Work Truck Insurance in Florida | M&K Agency',

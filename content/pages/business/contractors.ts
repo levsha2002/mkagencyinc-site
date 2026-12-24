@@ -6,7 +6,7 @@ export const CONTRACTORS: BusinessPage = {
   icon: '🏗️',
   published: '2026-09-26',
   modified: '2026-09-26',
-  team: ['mikhail-kozlov', 'jose-egues-chalela', 'craig-fernandes'],
+  team: ['mikhail-kozlov', 'craig-fernandes', 'elena-de-ona'],
   copy: {
     en: {
       metaTitle: 'Contractor Insurance in Florida | M&K Agency',

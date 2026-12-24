@@ -24,7 +24,7 @@ export { PROTECT_PATH, topicPath } from './types-paths';
 // price promises, and must not mention dealers/lenders/banks (owner's rules).
 // Any hit fails `next build`.
 const FORBIDDEN =
-  /allstate|castle key|citizens|geico|state farm|progressive|nationwide|liberty mutual|travelers|usaa|farmers|brenda|quiroz|emily|senise|cheap|lowest|discount|save money|savings on|descuento|más barato|economic[oa]s? precio|скидк|дешев|дешёв|dealer|lender|\bbank|concesionario|prestamista|banco|дилер|кредитор|банк|attorney|abogado|адвокат|lawyer/i;
+  /allstate|castle key|citizens|geico|state farm|progressive|nationwide|liberty mutual|travelers|usaa|farmers|brenda|quiroz|emily|senise|chalela|egues|cheap|lowest|discount|save money|savings on|descuento|más barato|economic[oa]s? precio|скидк|дешев|дешёв|dealer|lender|\bbank|concesionario|prestamista|banco|дилер|кредитор|банк|attorney|abogado|адвокат|lawyer/i;
 for (const doc of [...TOPICS.map((t) => t.t), HUB, FIGURES, SOURCES]) {
   const text = JSON.stringify(doc);
   const m = text.match(FORBIDDEN);

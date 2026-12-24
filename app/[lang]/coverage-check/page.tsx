@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/dictionaries';
 import { pageMetadata } from '@/lib/seo';
 import { team } from '@/lib/team-data';
+import TeamPhoto from '@/components/TeamPhoto';
 import { CC, CC_PATH, pickLang } from '@/lib/coverage-check';
 import CoverageCheckForm from '@/components/CoverageCheckForm';
 import SendPolicyCta from '@/components/SendPolicyCta';
@@ -148,7 +149,7 @@ export default function CoverageCheckPage({ params }: { params: { lang: string }
           <div className="cc-team" aria-hidden="true">
             {team.map((m) => (
               <div key={m.slug} className="cc-tm">
-                <Image src={m.photo} alt="" width={96} height={96} />
+                <TeamPhoto name={m.name} photo={m.photo} alt="" width={96} height={96} />
                 <span>{m.name.split(' ')[0]}</span>
               </div>
             ))}

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { PHONE_DISPLAY, PHONE_TEL, getDict } from '@/lib/dictionaries';
 import { team } from '@/lib/team-data';
+import TeamPhoto from '@/components/TeamPhoto';
 import { referralBusinesses } from '@/lib/referral-businesses';
 import { pageMetadata } from '@/lib/seo';
 import { pickLang, type Lang } from '@/lib/referral-program';
@@ -467,7 +468,7 @@ export default function ReferralPage({ params }: { params: { lang: string } }) {
           <div className="ref-team">
             {team.map((m) => (
               <div className="ref-tm" key={m.slug}>
-                <Image src={m.photo} alt={m.name} width={216} height={216} />
+                <TeamPhoto name={m.name} photo={m.photo} alt={m.name} width={216} height={216} />
                 <b>{m.name}</b>
                 <span>{role(m.slug)}</span>
               </div>

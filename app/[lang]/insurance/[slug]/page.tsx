@@ -112,6 +112,8 @@ export default function InsuranceProductPage({
   const pp = getDict(params.lang).productPage;
   const heroType = HERO_BY_SLUG[product.slug];
   const hero = heroType ? dailyHero(heroType, params.lang) : null;
+  // Life insurance keeps the rotating headline, without the photo backdrop.
+  const showHeroPhoto = Boolean(hero) && product.slug !== 'life-insurance';
   const recLang = (params.lang === 'es' || params.lang === 'ru' ? params.lang : 'en') as 'en' | 'es' | 'ru';
   const recPath = REC_BY_SLUG[product.slug];
   const recCopy = REC_CALLOUT[recLang];
@@ -122,8 +124,8 @@ export default function InsuranceProductPage({
       {/* Above the fold: real H1, phone digits + call/text CTAs, then the form.
           On phones the grid stacks, so the form now starts right after the
           intro instead of ~1,000px down below the article. */}
-      <section className={`section product-top${hero ? ' hero--photo product-top--photo' : ''}`}>
-        {hero && <HeroBackdrop image={hero.image} alt={hero.alt} />}
+      <section className={`section product-top${showHeroPhoto ? ' hero--photo product-top--photo' : ''}`}>
+        {showHeroPhoto && hero && <HeroBackdrop image={hero.image} alt={hero.alt} />}
         <div className="container about-grid product-top-grid">
           <div>
             <p className="kicker" style={{ textAlign: 'left' }}>{ui.kicker}</p>

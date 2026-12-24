@@ -8,7 +8,7 @@ import type { HeroImageKey } from '../../hero/images';
 // - No carrier names (Citizens Property Insurance is allowed), no rates, savings,
 //   "best/cheapest/lowest/guaranteed", no coverage promises, no testimonials.
 // - Staff may be named only where the text is about language help, and only:
-//   Mikhail (Mike) Kozlov (Russian); Jose Chalela, Carolina Silva,
+//   Mikhail (Mike) Kozlov (Russian); Carolina Silva,
 //   Elena De Oña (Spanish).
 // - "Policy documents are issued in English; we explain them in your language."
 // - Callback wording: "Call us, or we'll contact you within an hour" (business hours).

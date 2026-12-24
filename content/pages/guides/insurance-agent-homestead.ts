@@ -51,7 +51,7 @@ export const AGENT_HOMESTEAD: GuidePage = {
       officeTitle: 'Talk to a licensed agent',
       office: [
         { type: 'p', text: 'Call **(305) 859-3953**, or leave your number and we’ll contact you within an hour during business hours. Our office is at **33550 S Dixie Hwy, Suite 102, Florida City, FL 33034**, open Monday to Friday 9 to 6, with Saturdays by appointment. WhatsApp: (971) 998-7313.' },
-        { type: 'p', text: 'We speak English, Spanish and Russian. Jose Chalela, Carolina Silva and Elena De Oña (home insurance) help in Spanish, and Mikhail (Mike) Kozlov helps in Russian. Policy documents are issued in English; we explain them in your language.' },
+        { type: 'p', text: 'We speak English, Spanish and Russian. Carolina Silva and Elena De Oña (home insurance) help in Spanish, and Mikhail (Mike) Kozlov helps in Russian. Policy documents are issued in English; we explain them in your language.' },
       ],
       faqTitle: 'Insurance agent for Homestead: FAQ',
       faq: [
@@ -109,7 +109,7 @@ export const AGENT_HOMESTEAD: GuidePage = {
       officeTitle: 'Hable con un agente licenciado',
       office: [
         { type: 'p', text: 'Llame al **(305) 859-3953**, o déjenos su número y lo contactamos en menos de una hora en horario de oficina. Nuestra oficina está en **33550 S Dixie Hwy, Suite 102, Florida City, FL 33034**, abierta de lunes a viernes de 9 a 6, y los sábados con cita. WhatsApp: (971) 998-7313.' },
-        { type: 'p', text: 'Hablamos inglés, español y ruso. Jose Chalela, Carolina Silva y Elena De Oña (seguros de casa) le atienden en español, y Mikhail (Mike) Kozlov en ruso. Las pólizas se emiten en inglés; se las explicamos en su idioma.' },
+        { type: 'p', text: 'Hablamos inglés, español y ruso. Carolina Silva y Elena De Oña (seguros de casa) le atienden en español, y Mikhail (Mike) Kozlov en ruso. Las pólizas se emiten en inglés; se las explicamos en su idioma.' },
       ],
       faqTitle: 'Agente de seguros para Homestead: preguntas frecuentes',
       faq: [
@@ -167,7 +167,7 @@ export const AGENT_HOMESTEAD: GuidePage = {
       officeTitle: 'Поговорите с лицензированным агентом',
       office: [
         { type: 'p', text: 'Звоните **(305) 859-3953** или оставьте номер — мы свяжемся с вами в течение часа в рабочее время. Наш офис: **33550 S Dixie Hwy, Suite 102, Florida City, FL 33034**, с понедельника по пятницу с 9 до 6, в субботу — по записи. WhatsApp: (971) 998-7313.' },
-        { type: 'p', text: 'Мы говорим по-английски, по-испански и по-русски. По-испански вам помогут Jose Chalela, Carolina Silva и Elena De Oña (страховка дома), по-русски — Михаил (Майк) Козлов. Полисы выдаются на английском языке; мы объясняем их на вашем языке.' },
+        { type: 'p', text: 'Мы говорим по-английски, по-испански и по-русски. По-испански вам помогут Carolina Silva и Elena De Oña (страховка дома), по-русски — Михаил (Майк) Козлов. Полисы выдаются на английском языке; мы объясняем их на вашем языке.' },
       ],
       faqTitle: 'Страховой агент для Homestead: частые вопросы',
       faq: [

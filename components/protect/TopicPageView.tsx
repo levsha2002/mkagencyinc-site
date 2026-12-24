@@ -37,6 +37,7 @@ function jsonLd(page: TopicPage, l: Lang) {
   const url = `${SITE_URL}/${l}${topicPath(page.slug)}`;
   const person = personLd(DEFAULT_AUTHOR, l);
   const ui = PROTECT_UI[l];
+  const showFigures = page.slug !== 'life-insurance';
   return [
     {
       '@context': 'https://schema.org',
@@ -47,7 +48,7 @@ function jsonLd(page: TopicPage, l: Lang) {
       inLanguage: l,
       url,
       mainEntityOfPage: url,
-      image: `${SITE_URL}${figureSrc(t.heroFigure, l).src}`,
+      image: showFigures ? `${SITE_URL}${figureSrc(t.heroFigure, l).src}` : `${SITE_URL}/og.jpg`,
       datePublished: page.published,
       dateModified: page.modified,
       author: person,
@@ -79,6 +80,7 @@ export default function TopicPageView({ lang, slug }: { lang: string; slug: stri
   const l = asLang(lang);
   const t = page.t[l];
   const ui = PROTECT_UI[l];
+  const showFigures = page.slug !== 'life-insurance';
 
   return (
     <main>
@@ -87,7 +89,7 @@ export default function TopicPageView({ lang, slug }: { lang: string; slug: stri
       <ProtectTabsNav lang={l} current={page.slug} />
 
       <section className="hero">
-        <div className="container hero-grid">
+        <div className={showFigures ? 'container hero-grid' : 'container'}>
           <div>
             <nav className={a.crumbs} aria-label="Breadcrumb">
               <Link href={`/${l}`}>{ui.home}</Link><span aria-hidden>›</span>
@@ -109,7 +111,7 @@ export default function TopicPageView({ lang, slug }: { lang: string; slug: stri
               <span>{ui.langLine}</span>
             </div>
           </div>
-          <ProtectFigure lang={l} name={t.heroFigure} hero priority />
+          {showFigures && <ProtectFigure lang={l} name={t.heroFigure} hero priority />}
         </div>
       </section>
 
@@ -132,7 +134,7 @@ export default function TopicPageView({ lang, slug }: { lang: string; slug: stri
                     {st.ending && <p><RichText text={st.ending} /></p>}
                   </aside>
                 ))}
-                {sec.figure && sec.figure !== t.heroFigure && <ProtectFigure lang={l} name={sec.figure} />}
+                {showFigures && sec.figure && sec.figure !== t.heroFigure && <ProtectFigure lang={l} name={sec.figure} />}
               </div>
             ))}
 
