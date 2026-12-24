@@ -26,7 +26,7 @@ const en: PostTranslation = {
   body: [
     {
       type: 'p',
-      text: 'A cancellation or nonrenewal letter on a Florida City or Homestead home is a deadline. Florida law sets the required notice, when mid-term cancellation is barred, and what happens if escrow fails to pay. Coverage and timelines depend on the policy. Review any notice with a licensed agent.',
+      text: 'A cancellation or nonrenewal letter on a South Florida home is a deadline. Florida law sets the required notice, when cancellation is barred, and what happens if escrow fails to pay. Coverage and timelines depend on the policy. Review the notice with an agent.',
     },
     {
       type: 'callout',
@@ -95,7 +95,7 @@ const en: PostTranslation = {
     {
       type: 'p',
       text:
-        'At expiration, s. 627.4133(8) lets an authorized insurer transfer a residential policy within the same group. That transfer is a **renewal**, not a nonrenewal, if statutory conditions are met, including Office of Insurance Regulation approval. Notice is **45 days**, or **60 days** with a change-in-terms notice under s. 627.43141.',
+        'At expiration, s. 627.4133(8) lets an authorized insurer transfer a residential policy within the same group. That transfer is a **renewal**, not a nonrenewal, only if statutory conditions are met, including Office of Insurance Regulation approval and a notice of change in policy terms under s. 627.43141 at least **60 days** before the transfer.',
     },
     {
       type: 'p',
@@ -249,7 +249,7 @@ const es: PostTranslation = {
     {
       type: 'p',
       text:
-        'Al vencimiento, la sección 627.4133(8) permite transferir una póliza residencial dentro del mismo grupo. Es una **renovación**, no una no renovación, si se cumplen las condiciones, incluida la aprobación de la Oficina de Regulación de Seguros. El aviso es de **45 días**, o **60 días** con aviso de cambio de condiciones según la sección 627.43141.',
+        'Al vencimiento, la sección 627.4133(8) permite transferir una póliza residencial dentro del mismo grupo. Es una **renovación**, no una no renovación, solo si se cumplen las condiciones, incluida la aprobación de la Oficina de Regulación de Seguros y un aviso de cambio de condiciones según la sección 627.43141 al menos **60 días** antes de la transferencia.',
     },
     {
       type: 'p',
@@ -403,7 +403,7 @@ const ru: PostTranslation = {
     {
       type: 'p',
       text:
-        'По окончании срока статья 627.4133(8) позволяет передать жилищный полис другому страховщику той же группы. Такая передача — **продление**, а не непродление, если выполнены условия закона, включая одобрение Управления страхового регулирования. Уведомить нужно за **45 дней**, либо за **60 дней**, если одновременно направляют уведомление об изменении условий по статье 627.43141.',
+        'По окончании срока статья 627.4133(8) позволяет передать жилищный полис другому страховщику той же группы. Такая передача — **продление**, а не непродление, только если выполнены условия закона, включая одобрение Управления страхового регулирования и уведомление об изменении условий по статье 627.43141 не менее чем за **60 дней** до передачи.',
     },
     {
       type: 'p',
@@ -478,5 +478,6 @@ const ru: PostTranslation = {
 export const post: BlogPost = {
   slug: 'homeowners-insurance-nonrenewal-cancellation-florida',
   datePublished: '2026-12-19',
+  dateModified: '2026-12-19',
   translations: { en, es, ru },
 };
