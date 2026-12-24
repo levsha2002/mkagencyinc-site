@@ -13,12 +13,13 @@ type TeamPhotoProps = {
 };
 
 function initials(name: string): string {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? '')
-    .join('');
+  const parts = name.split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return '';
+  if (parts.length === 1) return (parts[0][0] ?? '').toUpperCase();
+  // First + last so two "Juan Pablo …" names stay distinct on the initials tile.
+  const first = parts[0][0] ?? '';
+  const last = parts[parts.length - 1][0] ?? '';
+  return `${first}${last}`.toUpperCase();
 }
 
 // Renders a team photo, or a same-size initials tile when the photo is missing

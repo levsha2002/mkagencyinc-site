@@ -49,6 +49,24 @@ export const team: TeamMember[] = [
     photo: '/images/team/carolina-silva.jpg',
     quote: "Protecting someone's home is personal to me — it's where their whole life happens.",
   },
+  {
+    slug: 'juan-pablo-llanos',
+    name: 'Juan Pablo Llanos',
+    role: 'Licensed Insurance Agent',
+    quote: "I help individuals and families navigate their insurance options with clarity and confidence. By answering your questions in plain English, I cut through the confusion to find reliable coverage that protects what matters most—without breaking your budget.",
+  },
+  {
+    slug: 'roxana-nunex-triana',
+    name: 'Roxana Nunex-Triana',
+    role: 'Licensed Insurance Agent',
+    quote: '',
+  },
+  {
+    slug: 'juan-pablo-orozco',
+    name: 'Juan Pablo Orozco',
+    role: 'Licensed Insurance Agent',
+    quote: '',
+  },
 ];
 
 // Former staff. The build fails if a name comes back onto a team list.
