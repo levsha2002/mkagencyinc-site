@@ -23,7 +23,7 @@ export default function AgentAvatars() {
             title={`Text ${agent.name}`}
           >
             <TeamPhoto name={agent.name} photo={agent.photo} alt={agent.name} width={60} height={60} />
-            <span>{agent.name.split(' ')[0]}</span>
+            <span>{agent.name}</span>
           </a>
         );
       })}

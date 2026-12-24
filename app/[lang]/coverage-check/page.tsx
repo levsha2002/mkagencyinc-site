@@ -150,7 +150,7 @@ export default function CoverageCheckPage({ params }: { params: { lang: string }
             {team.map((m) => (
               <div key={m.slug} className="cc-tm">
                 <TeamPhoto name={m.name} photo={m.photo} alt="" width={96} height={96} />
-                <span>{m.name.split(' ')[0]}</span>
+                <span>{m.name}</span>
               </div>
             ))}
           </div>

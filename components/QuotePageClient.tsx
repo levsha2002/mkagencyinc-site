@@ -271,7 +271,7 @@ export default function ContactAgentsPage({ ratingBadge }: { ratingBadge?: React
               <select id="qh-agent" name="agent" value={agent} onChange={(e) => setAgent(e.target.value)}>
                 <option value="">{t.agentAny}</option>
                 {AGENTS.map((a) => (
-                  <option key={a.slug} value={a.name}>{a.name.split(' ')[0]}</option>
+                  <option key={a.slug} value={a.name}>{a.name}</option>
                 ))}
               </select>
             </div>
