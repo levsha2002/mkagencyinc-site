@@ -83,6 +83,7 @@ import { post as hailLightningSurge } from './posts/hail-lightning-power-surge-h
 import { post as stagedCarAccidentsFraud } from './posts/staged-car-accidents-insurance-fraud-florida';
 import { post as homeInventoryClaims } from './posts/home-inventory-florida-insurance-claims';
 import { post as swimmingPoolSafety } from './posts/swimming-pool-safety-homeowners-insurance-florida';
+import { post as fourPointInspection } from './posts/four-point-inspection-florida-homeowners-insurance';
 
 export const posts: BlogPost[] = [
   citizensFlood2027,
@@ -165,4 +166,5 @@ export const posts: BlogPost[] = [
   stagedCarAccidentsFraud,
   homeInventoryClaims,
   swimmingPoolSafety,
+  fourPointInspection,
 ];

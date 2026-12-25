@@ -73,6 +73,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
       { blog: 'year-end-homeowners-renewal-checklist-florida' },
       { blog: 'home-inventory-florida-insurance-claims' },
       { blog: 'swimming-pool-safety-homeowners-insurance-florida' },
+      { blog: 'four-point-inspection-florida-homeowners-insurance' },
       { blog: 'homeowners-insurance-nonrenewal-cancellation-florida' },
       { blog: 'florida-insurance-changes-january-2027' },
       { blog: 'king-tides-flood-insurance-miami-dade' },
@@ -128,6 +129,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
     links: [
       { blog: 'builder-warranty-vs-homeowners-insurance-florida' },
       { blog: 'roof-age-home-insurance-florida' },
+      { blog: 'four-point-inspection-florida-homeowners-insurance' },
     ],
   },
   {
