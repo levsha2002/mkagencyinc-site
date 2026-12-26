@@ -161,6 +161,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
       { blog: 'chapter-558-notice-contractors-florida' },
       { blog: 'helper-employee-or-1099-florida-workers-comp' },
       { blog: 'construction-stalls-builders-risk-florida' },
+      { blog: 'contractor-tools-stolen-work-truck-florida' },
     ],
   },
   {
@@ -173,6 +174,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
       { blog: 'helper-employee-or-1099-florida-workers-comp' },
       { blog: 'certificate-of-insurance-contractors-florida' },
       { blog: 'subcontractor-insurance-certificates-florida' },
+      { blog: 'contractor-tools-stolen-work-truck-florida' },
     ],
   },
   {
@@ -202,6 +204,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
       { blog: 'work-truck-helper-driver-florida' },
       { blog: 'commercial-auto-renewal-checklist-florida' },
       { blog: 'usdot-number-florida-work-trucks' },
+      { blog: 'contractor-tools-stolen-work-truck-florida' },
     ],
   },
   {
