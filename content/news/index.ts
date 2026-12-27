@@ -82,6 +82,7 @@ import { edition as e20261220 } from './posts/2026-12-20-miami-beach-flash-flood
 import { edition as e20261222 } from './posts/2026-12-22-christmas-week-weather-hollywood-a1a-closure-citizens-policy-count';
 import { edition as e20261223 } from './posts/2026-12-23-christmas-front-keys-holiday-traffic-fhp-holiday-driving';
 import { edition as e20261226 } from './posts/2026-12-26-rip-currents-2027-insurance-plan-renewal-coverage-check';
+import { edition as e20261227 } from './posts/2026-12-27-condo-subrogation-ruling-nfip-proposals-monroe-priorities';
 
 export const editions: NewsEdition[] = [
   e20260926,
@@ -164,4 +165,5 @@ export const editions: NewsEdition[] = [
   e20261222,
   e20261223,
   e20261226,
+  e20261227,
 ];
