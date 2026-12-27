@@ -85,6 +85,7 @@ import { post as homeInventoryClaims } from './posts/home-inventory-florida-insu
 import { post as swimmingPoolSafety } from './posts/swimming-pool-safety-homeowners-insurance-florida';
 import { post as fourPointInspection } from './posts/four-point-inspection-florida-homeowners-insurance';
 import { post as contractorToolsStolen } from './posts/contractor-tools-stolen-work-truck-florida';
+import { post as ebikeScooterRules } from './posts/electric-bicycle-scooter-rules-insurance-florida';
 
 export const posts: BlogPost[] = [
   citizensFlood2027,
@@ -169,4 +170,5 @@ export const posts: BlogPost[] = [
   swimmingPoolSafety,
   fourPointInspection,
   contractorToolsStolen,
+  ebikeScooterRules,
 ];
