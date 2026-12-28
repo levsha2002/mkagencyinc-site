@@ -66,7 +66,7 @@ export const team: TeamMember[] = [
   {
     slug: 'juan-pablo-orozco',
     name: 'Juan Pablo Orozco',
-    role: 'Licensed Insurance Agent',
+    role: 'Licensed Personal Lines Agent',
     quote: '',
   },
 ];
