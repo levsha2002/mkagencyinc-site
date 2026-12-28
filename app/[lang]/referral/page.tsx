@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { PHONE_DISPLAY, PHONE_TEL, getDict } from '@/lib/dictionaries';
-import { team } from '@/lib/team-data';
+import { displayRole, team } from '@/lib/team-data';
 import TeamPhoto from '@/components/TeamPhoto';
 import { referralBusinesses } from '@/lib/referral-businesses';
 import { pageMetadata } from '@/lib/seo';
@@ -398,8 +398,17 @@ export default function ReferralPage({ params }: { params: { lang: string } }) {
   const c = C[l];
   const dict = getDict(l).referral;
   const hasListings = referralBusinesses.length > 0;
-  const role = (slug: string) =>
-    slug === 'mikhail-kozlov' ? c.roleOwner : slug === 'carolina-silva' ? c.roleLead : c.roleAgent;
+  const role = (slug: string) => {
+    if (slug === 'mikhail-kozlov') return c.roleOwner;
+    if (slug === 'carolina-silva') return c.roleLead;
+    const member = team.find((m) => m.slug === slug);
+    // Customer representatives and the personal-lines agent must not be labeled
+    // with the generic "Licensed agent" string used for 0220/0214 agents.
+    if (member && member.role !== 'Licensed Insurance Agent') {
+      return displayRole(member.role, l);
+    }
+    return c.roleAgent;
+  };
 
   return (
     <main className="ref-page">
