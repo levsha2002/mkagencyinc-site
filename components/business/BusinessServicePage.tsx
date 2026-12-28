@@ -10,7 +10,7 @@ import { stripInline } from '@/components/article/RichText';
 import { DEFAULT_AUTHOR } from '@/content/authors';
 import { personLd } from '@/lib/author';
 import { formatDate } from '@/lib/blog';
-import { team } from '@/lib/team-data';
+import { displayRole, team } from '@/lib/team-data';
 import { getBusinessPage } from '@/content/pages/business';
 import BusinessTypeLinks from './BusinessTypeLinks';
 import s from './Business.module.css';
@@ -208,7 +208,13 @@ export default function BusinessServicePage({ path, lang }: { path: string; lang
                 <Link key={m.slug} href={`/${l}/team#${m.slug}`} className={s.person}>
                   <TeamPhoto name={m.name} photo={m.photo} alt={`${m.name}, M&K Agency`} width={264} height={264} sizes="132px" />
                   <strong>{m.name}</strong>
-                  <span>{m.slug === 'mikhail-kozlov' ? ui.owner : ui.agent}</span>
+                  <span>
+                    {m.slug === 'mikhail-kozlov'
+                      ? ui.owner
+                      : m.role === 'Licensed Insurance Agent' || m.slug === 'carolina-silva'
+                        ? ui.agent
+                        : displayRole(m.role, l)}
+                  </span>
                 </Link>
               ))}
             </div>

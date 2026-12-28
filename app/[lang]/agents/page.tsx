@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import TeamPhoto from '@/components/TeamPhoto';
-import { team } from '@/lib/team-data';
+import { displayRole, team } from '@/lib/team-data';
 import { pageMetadata } from '@/lib/seo';
 import RatingBadge from '@/components/RatingBadge';
 
@@ -131,7 +131,7 @@ export default function AgentsPage({ params }: { params: { lang: string } }) {
                   />
                   <div className="ar-info">
                     <b>{a.name}</b>
-                    <span className="ar-role">{a.role}</span>
+                    <span className="ar-role">{displayRole(a.role, l)}</span>
                     {a.quote ? <em>“{a.quote}”</em> : null}
                   </div>
                   <div className="ar-actions">
