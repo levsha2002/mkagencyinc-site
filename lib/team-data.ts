@@ -53,12 +53,14 @@ export const team: TeamMember[] = [
     slug: 'juan-pablo-llanos',
     name: 'Juan Pablo Llanos',
     role: 'Licensed Insurance Agent',
+    photo: '/images/team/juan-pablo-llanos.jpg',
     quote: "I help individuals and families navigate their insurance options with clarity and confidence. By answering your questions in plain English, I cut through the confusion to find reliable coverage that protects what matters most—without breaking your budget.",
   },
   {
     slug: 'roxana-nunex-triana',
     name: 'Roxana Nunex-Triana',
     role: 'Licensed Insurance Agent',
+    photo: '/images/team/roxana-nunex-triana.jpg',
     quote: '',
   },
   {
