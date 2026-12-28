@@ -67,6 +67,7 @@ export const team: TeamMember[] = [
     slug: 'juan-pablo-orozco',
     name: 'Juan Pablo Orozco',
     role: 'Licensed Personal Lines Agent',
+    photo: '/images/team/juan-pablo-orozco.jpg',
     quote: '',
   },
 ];
