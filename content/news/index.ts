@@ -84,6 +84,7 @@ import { edition as e20261223 } from './posts/2026-12-23-christmas-front-keys-ho
 import { edition as e20261226 } from './posts/2026-12-26-rip-currents-2027-insurance-plan-renewal-coverage-check';
 import { edition as e20261227 } from './posts/2026-12-27-condo-subrogation-ruling-nfip-proposals-monroe-priorities';
 import { edition as e20261228 } from './posts/2026-12-28-citizens-late-hurricane-notice-presuit-notice-rulings-auto-application';
+import { edition as e20261229 } from './posts/2026-12-29-condo-reserve-deadline-driver-licenses-dui-bill-pip-deductible';
 
 export const editions: NewsEdition[] = [
   e20260926,
@@ -168,4 +169,5 @@ export const editions: NewsEdition[] = [
   e20261226,
   e20261227,
   e20261228,
+  e20261229,
 ];
