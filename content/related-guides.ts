@@ -69,6 +69,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
       { blog: 'new-years-eve-fireworks-florida' },
       { blog: 'sinkhole-insurance-florida' },
       { blog: 'dog-bite-liability-florida' },
+      { blog: 'slip-and-fall-liability-insurance-florida' },
       { blog: 'tree-fell-on-house-or-car-florida' },
       { blog: 'hail-lightning-power-surge-home-claims-florida' },
       { blog: 'year-end-homeowners-renewal-checklist-florida' },
@@ -149,7 +150,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
   },
   {
     pages: ['/commercial-insurance-florida-city'],
-    links: [{ blog: 'start-small-business-miami-dade-licenses' }],
+    links: [{ blog: 'start-small-business-miami-dade-licenses' }, { blog: 'slip-and-fall-liability-insurance-florida' }],
   },
   // Trade pages (components/business/BusinessServicePage).
   {
