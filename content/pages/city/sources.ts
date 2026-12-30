@@ -25,7 +25,14 @@ type Key =
   | 'palmCoastAbout' | 'palmCoastCharter'
   | 'acsMiami' | 'acsDavie' | 'acsDeerfield' | 'acsPines'
   | 'miamiKing' | 'mdKing' | 'davieDrainage' | 'davieEquestrian'
-  | 'cveAbout' | 'cveAssociations' | 'pinesFlood' | 'pinesAbout' | 'sbddMaps';
+  | 'cveAbout' | 'cveAssociations' | 'pinesFlood' | 'pinesAbout' | 'sbddMaps'
+  | 'acsOrlando' | 'acsOrange' | 'acsStAugustine' | 'acsStJohns' | 'acsNocatee' | 'acsPalmValley' | 'acsSawgrass'
+  | 'acsCapeCoral' | 'acsLee' | 'acsLargo'
+  | 'nhcCharley' | 'nhcMatthew' | 'nhcIrma' | 'ianSupplement'
+  | 'orlandoFlood' | 'orangeFirm' | 'cfx408' | 'cfx417'
+  | 'sjcNoreaster' | 'sjcFirm'
+  | 'capeCanals' | 'capeFlood' | 'leeBridges'
+  | 'largoFlood' | 'largoPlan' | 'largoHall' | 'fdotLargo';
 
 const EN_SUFFIX: Record<Lang, string> = { en: '', es: ' (en inglés)', ru: ' (на английском)' };
 
@@ -458,6 +465,114 @@ const S: Record<Key, { url: string; label: Record<Lang, string> }> = {
     en: 'South Broward Drainage District: drainage-basin map covering the developed area that includes the Pines Boulevard corridor',
     es: 'South Broward Drainage District: mapa de cuencas del área urbanizada que incluye el corredor de Pines Boulevard',
     ru: 'South Broward Drainage District: карта бассейнов застроенной территории, включая коридор Pines Boulevard' } },
+  acsOrlando: { url: 'https://data.census.gov/table/ACSDT5Y2024.B25024?g=160XX00US1253000', label: {
+    en: 'U.S. Census Bureau, ACS 2020–2024 5-year: population, age, nativity, place of birth, language, housing and commuting (B01003, B01001, B05002, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303, B08013), Orlando',
+    es: 'Oficina del Censo, ACS 2020–2024 (5 años): población, edad, lugar de nacimiento, idioma, vivienda y traslado al trabajo (B01003, B01001, B05002, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303, B08013), Orlando',
+    ru: 'Бюро переписи США, ACS 2020–2024 (5 лет): население, возраст, место рождения, язык, жильё и поездки на работу (B01003, B01001, B05002, B05006, C16001, B25024, B25034, B25035, B25003, B25004, B08303, B08013), Orlando' } },
+  acsOrange: { url: 'https://data.census.gov/table/ACSDT5Y2024.B25024?g=050XX00US12095', label: {
+    en: 'U.S. Census Bureau, ACS 2020–2024 5-year: population, age, nativity, place of birth, language, housing and commuting, Orange County',
+    es: 'Oficina del Censo, ACS 2020–2024 (5 años): población, edad, lugar de nacimiento, idioma, vivienda y traslado al trabajo, condado de Orange',
+    ru: 'Бюро переписи США, ACS 2020–2024 (5 лет): население, возраст, место рождения, язык, жильё и поездки на работу, округ Orange' } },
+  acsStAugustine: { url: 'https://data.census.gov/table/ACSDT5Y2024.B25024?g=160XX00US1262500', label: {
+    en: 'U.S. Census Bureau, ACS 2020–2024 5-year: population, age, nativity, place of birth, language, housing and commuting, St. Augustine city',
+    es: 'Oficina del Censo, ACS 2020–2024 (5 años): población, edad, lugar de nacimiento, idioma, vivienda y traslado al trabajo, ciudad de St. Augustine',
+    ru: 'Бюро переписи США, ACS 2020–2024 (5 лет): население, возраст, место рождения, язык, жильё и поездки на работу, город St. Augustine' } },
+  acsStJohns: { url: 'https://data.census.gov/table/ACSDT5Y2024.B25024?g=050XX00US12109', label: {
+    en: 'U.S. Census Bureau, ACS 2020–2024 5-year: population, age, nativity, place of birth, language, housing and commuting, St. Johns County',
+    es: 'Oficina del Censo, ACS 2020–2024 (5 años): población, edad, lugar de nacimiento, idioma, vivienda y traslado al trabajo, condado de St. Johns',
+    ru: 'Бюро переписи США, ACS 2020–2024 (5 лет): население, возраст, место рождения, язык, жильё и поездки на работу, округ St. Johns' } },
+  acsNocatee: { url: 'https://data.census.gov/table/ACSDT5Y2024.B01003?g=160XX00US1248850', label: {
+    en: 'U.S. Census Bureau, ACS 2020–2024 5-year: population and housing, Nocatee CDP, St. Johns County; 2020 Census count 22,503',
+    es: 'Oficina del Censo, ACS 2020–2024 (5 años): población y vivienda, Nocatee CDP, condado de St. Johns; conteo del Censo 2020: 22,503',
+    ru: 'Бюро переписи США, ACS 2020–2024 (5 лет): население и жильё, Nocatee CDP, округ St. Johns; перепись 2020 года: 22 503' } },
+  acsPalmValley: { url: 'https://data.census.gov/table/ACSDT5Y2024.B01003?g=160XX00US1254525', label: {
+    en: 'U.S. Census Bureau, ACS 2020–2024 5-year: Palm Valley CDP, one of the census places that covers part of the Ponte Vedra Beach area',
+    es: 'Oficina del Censo, ACS 2020–2024 (5 años): Palm Valley CDP, uno de los lugares censales que cubre parte del área de Ponte Vedra Beach',
+    ru: 'Бюро переписи США, ACS 2020–2024 (5 лет): Palm Valley CDP, один из переписных пунктов, покрывающих часть района Ponte Vedra Beach' } },
+  acsSawgrass: { url: 'https://data.census.gov/table/ACSDT5Y2024.B01003?g=160XX00US1264525', label: {
+    en: 'U.S. Census Bureau, ACS 2020–2024 5-year: Sawgrass CDP, the other census place that covers part of the Ponte Vedra Beach area',
+    es: 'Oficina del Censo, ACS 2020–2024 (5 años): Sawgrass CDP, el otro lugar censal que cubre parte del área de Ponte Vedra Beach',
+    ru: 'Бюро переписи США, ACS 2020–2024 (5 лет): Sawgrass CDP, второй переписной пункт, покрывающий часть района Ponte Vedra Beach' } },
+  acsCapeCoral: { url: 'https://data.census.gov/table/ACSDT5Y2024.B25024?g=160XX00US1210275', label: {
+    en: 'U.S. Census Bureau, ACS 2020–2024 5-year: population, age, nativity, language, housing and commuting, Cape Coral',
+    es: 'Oficina del Censo, ACS 2020–2024 (5 años): población, edad, lugar de nacimiento, idioma, vivienda y traslado al trabajo, Cape Coral',
+    ru: 'Бюро переписи США, ACS 2020–2024 (5 лет): население, возраст, место рождения, язык, жильё и поездки на работу, Cape Coral' } },
+  acsLee: { url: 'https://data.census.gov/table/ACSDT5Y2024.B25024?g=050XX00US12071', label: {
+    en: 'U.S. Census Bureau, ACS 2020–2024 5-year: population, age, nativity, language, housing and commuting, Lee County',
+    es: 'Oficina del Censo, ACS 2020–2024 (5 años): población, edad, lugar de nacimiento, idioma, vivienda y traslado al trabajo, condado de Lee',
+    ru: 'Бюро переписи США, ACS 2020–2024 (5 лет): население, возраст, место рождения, язык, жильё и поездки на работу, округ Lee' } },
+  acsLargo: { url: 'https://data.census.gov/table/ACSDT5Y2024.B25024?g=160XX00US1239425', label: {
+    en: 'U.S. Census Bureau, ACS 2020–2024 5-year: population, age, nativity, place of birth, language, housing and commuting, Largo',
+    es: 'Oficina del Censo, ACS 2020–2024 (5 años): población, edad, lugar de nacimiento, idioma, vivienda y traslado al trabajo, Largo',
+    ru: 'Бюро переписи США, ACS 2020–2024 (5 лет): население, возраст, место рождения, язык, жильё и поездки на работу, Largo' } },
+  nhcCharley: { url: 'https://www.nhc.noaa.gov/data/tcr/AL032004_Charley.pdf', label: {
+    en: 'National Hurricane Center: Tropical Cyclone Report, Hurricane Charley (2004); center near Orlando, and Orlando International Airport sustained wind 69 kt with a gust to 91 kt',
+    es: 'Centro Nacional de Huracanes: informe del huracán Charley (2004); el centro cerca de Orlando, y en el aeropuerto internacional viento sostenido de 69 nudos con ráfaga de 91',
+    ru: 'Национальный центр ураганов: отчёт об урагане Charley (2004); центр у Orlando, в международном аэропорту устойчивый ветер 69 узлов и порыв 91' } },
+  nhcMatthew: { url: 'https://www.nhc.noaa.gov/data/tcr/AL142016_Matthew.pdf', label: {
+    en: 'National Hurricane Center: Tropical Cyclone Report, Hurricane Matthew (2016); up to 4 feet of inundation in St. Augustine, and dune loss in Ponte Vedra Beach',
+    es: 'Centro Nacional de Huracanes: informe del huracán Matthew (2016); hasta 4 pies de inundación en St. Augustine y pérdida de duna en Ponte Vedra Beach',
+    ru: 'Национальный центр ураганов: отчёт об урагане Matthew (2016); до 4 футов затопления в St. Augustine и размыв дюны в Ponte Vedra Beach' } },
+  nhcIrma: { url: 'https://www.nhc.noaa.gov/data/tcr/AL112017_Irma.pdf', label: {
+    en: 'National Hurricane Center: Tropical Cyclone Report, Hurricane Irma (2017); 3 to 5 feet of inundation from Cape Canaveral to the Georgia line, and a Matanzas River sensor south of St. Augustine',
+    es: 'Centro Nacional de Huracanes: informe del huracán Irma (2017); de 3 a 5 pies de inundación de Cabo Cañaveral a la línea de Georgia, y un sensor del río Matanzas al sur de St. Augustine',
+    ru: 'Национальный центр ураганов: отчёт об урагане Irma (2017); затопление 3–5 футов от Cape Canaveral до границы с Джорджией и датчик реки Matanzas южнее St. Augustine' } },
+  ianSupplement: { url: 'https://www.nhc.noaa.gov/data/tcr/supplemental/ian.xlsx', label: {
+    en: 'National Hurricane Center: Hurricane Ian supplemental observations, including 13.20 inches of rain at Orlando International Airport',
+    es: 'Centro Nacional de Huracanes: observaciones suplementarias del huracán Ian, incluidas 13.20 pulgadas de lluvia en el aeropuerto internacional de Orlando',
+    ru: 'Национальный центр ураганов: дополнительные наблюдения Ian, включая 13,20 дюйма дождя в международном аэропорту Orlando' } },
+  orlandoFlood: { url: 'https://www.orlando.gov/Our-Government/Departments-Offices/Public-Works/Engineering/Floodplain-Information', label: {
+    en: 'City of Orlando: floodplain information; more than 53 inches of rain a year, lakes, and overloaded drainage',
+    es: 'Ciudad de Orlando: información de llanura de inundación; más de 53 pulgadas de lluvia al año, lagos y drenaje sobrecargado',
+    ru: 'City of Orlando: сведения о пойме; больше 53 дюймов дождя в год, озёра и перегруженный дренаж' } },
+  orangeFirm: { url: 'https://library.municode.com/fl/orange_county/codes/code_of_ordinances?nodeId=PTIIORCOCO_CH19FLMA_ARTIAD_DIV2AP_S19-13BAESFLHAAR', label: {
+    en: 'Orange County code section 19-13: Flood Insurance Study and FIRMs dated September 24, 2021',
+    es: 'Código del condado de Orange, sección 19-13: estudio de seguro de inundación y mapas FIRM del 24 de septiembre de 2021',
+    ru: 'Кодекс округа Orange, раздел 19-13: исследование страхования от наводнения и карты FIRM от 24 сентября 2021 года' } },
+  cfx408: { url: 'https://www.cfxway.com/for-travelers/expressways/408/', label: {
+    en: 'Central Florida Expressway Authority: SR 408, the East-West Expressway across Orlando',
+    es: 'Central Florida Expressway Authority: la SR 408, la autopista este–oeste que cruza Orlando',
+    ru: 'Central Florida Expressway Authority: SR 408, скоростная дорога восток–запад через Orlando' } },
+  cfx417: { url: 'https://www.cfxway.com/for-travelers/expressways/417/', label: {
+    en: 'Central Florida Expressway Authority: SR 417, the Central Florida GreeneWay',
+    es: 'Central Florida Expressway Authority: la SR 417, Central Florida GreeneWay',
+    ru: 'Central Florida Expressway Authority: SR 417, Central Florida GreeneWay' } },
+  sjcNoreaster: { url: 'https://www.sjcfl.us/sjc-residents-weekend-weather-safety-precautions-oct-2026/', label: {
+    en: 'St. Johns County Emergency Management, October 23, 2026: northeast winds and high tides, tidal flooding along the Atlantic, the Intracoastal and the St. Johns River basin',
+    es: 'Manejo de emergencias del condado de St. Johns, 23 de octubre de 2026: vientos del noreste y mareas altas, inundación mareal en el Atlántico, el Intracoastal y la cuenca del río St. Johns',
+    ru: 'Управление чрезвычайными ситуациями округа St. Johns, 23 октября 2026: северо-восточный ветер и высокая вода, приливное затопление Атлантики, Intracoastal и бассейна реки St. Johns' } },
+  sjcFirm: { url: 'https://www.sjcfl.us/wp-content/uploads/2026/04/sjc-local-mitigation-strategy.pdf', label: {
+    en: 'St. Johns County Local Mitigation Strategy: flood maps effective December 7, 2018, and the county flood-zone viewer',
+    es: 'Estrategia local de mitigación del condado de St. Johns: mapas de inundación vigentes desde el 7 de diciembre de 2018 y el visor de zonas del condado',
+    ru: 'Местная стратегия снижения риска округа St. Johns: карты затопления с 7 декабря 2018 года и просмотр зон округа' } },
+  capeCanals: { url: 'https://www.capecoral.gov/departments/public_works/public_works_operations/environmental_resources/water_quality_conservation.php', label: {
+    en: 'City of Cape Coral: the 400-mile canal system',
+    es: 'Ciudad de Cape Coral: el sistema de canales de 400 millas',
+    ru: 'City of Cape Coral: система каналов протяжённостью 400 миль' } },
+  capeFlood: { url: 'https://www.capecoral.gov/departments/development_services/building_division/flood_protection.php', label: {
+    en: 'City of Cape Coral: Lee County flood maps effective November 17, 2022, and the city’s CRS Class 5 rating reached in 2010',
+    es: 'Ciudad de Cape Coral: mapas de inundación del condado de Lee vigentes desde el 17 de noviembre de 2022, y la clase CRS 5 alcanzada en 2010',
+    ru: 'City of Cape Coral: карты затопления округа Lee с 17 ноября 2022 года и класс CRS 5, достигнутый в 2010 году' } },
+  leeBridges: { url: 'https://emma.msrb.org/P11809407.pdf', label: {
+    en: 'Lee County official statement, Series 2024: Cape Coral Bridge completed in 1964 with a parallel span in 1989, and Midpoint Memorial Bridge completed in 1997, both county toll bridges across the Caloosahatchee',
+    es: 'Declaración oficial del condado de Lee, Serie 2024: Cape Coral Bridge terminado en 1964 con un vano paralelo en 1989, y Midpoint Memorial Bridge terminado en 1997, ambos puentes de peaje del condado sobre el Caloosahatchee',
+    ru: 'Официальное заявление округа Lee, Series 2024: Cape Coral Bridge открыт в 1964 году, параллельный пролёт в 1989-м, Midpoint Memorial Bridge открыт в 1997 году; оба платные мосты округа через Caloosahatchee' } },
+  largoFlood: { url: 'https://www.largo.com/connect/living_in_largo/floodplains/index.php', label: {
+    en: 'City of Largo: NFIP participation and CRS Class 5, class date October 1, 2026',
+    es: 'Ciudad de Largo: participación en el NFIP y clase CRS 5, fecha de clase 1 de octubre de 2026',
+    ru: 'City of Largo: участие в NFIP и класс CRS 5, дата класса 1 октября 2026 года' } },
+  largoPlan: { url: 'https://cms7.revize.com/revize/largoflorida/Planning/UPDATED%20COMPREHENSIVE%20PLAN%2010.22.2024.pdf', label: {
+    en: 'City of Largo comprehensive plan: city limits from Tampa Bay to the Gulf, more than 3.5 miles of shoreline, and more than 4,000 properties in flood hazard zones',
+    es: 'Plan integral de Largo: límites de Tampa Bay al Golfo, más de 3.5 millas de costa y más de 4,000 propiedades en zonas de riesgo de inundación',
+    ru: 'Комплексный план Largo: границы от Tampa Bay до залива, больше 3,5 мили берега и больше 4 000 участков в зонах риска затопления' } },
+  largoHall: { url: 'https://www.largo.com/facility_detail_T64_R13.php', label: {
+    en: 'City of Largo: City Hall at 440 West Bay Drive, Horizon West Bay',
+    es: 'Ciudad de Largo: ayuntamiento en 440 West Bay Drive, Horizon West Bay',
+    ru: 'City of Largo: мэрия по адресу 440 West Bay Drive, Horizon West Bay' } },
+  fdotLargo: { url: 'https://www.fdottampabay.com/projects/city/largo', label: {
+    en: 'FDOT District Seven: current Largo projects on US 19 alternates, SR 686 East Bay Drive and SR 688 Ulmerton Road',
+    es: 'FDOT Distrito Siete: proyectos actuales en Largo sobre las vías alternas de la US 19, la SR 686 East Bay Drive y la SR 688 Ulmerton Road',
+    ru: 'FDOT, District Seven: текущие проекты в Largo на дублёрах US 19, SR 686 East Bay Drive и SR 688 Ulmerton Road' } },
 };
 
 /** Localized source list for a page, in the given order. */

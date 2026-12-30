@@ -4,7 +4,7 @@ import s from './City.module.css';
 
 // "Areas we serve" links for the local city/county pages. Server component.
 // Grouped by county: Miami-Dade, Broward, Palm Beach, then the longer drives
-// (Sarasota, Hillsborough, Pinellas, Flagler, Duval). Those five are remote.
+// (Sarasota, Hillsborough, Pinellas, Flagler, Duval, Orange, St. Johns, Lee). Those eight are remote.
 // - variant 'section': two columns (auto / home) on the homepage, the Florida
 //   City product pages and the city pages themselves.
 // - variant 'footer': compact lines in the site footer.
@@ -13,9 +13,9 @@ type Lang = 'en' | 'es' | 'ru';
 const L = (lang: string): Lang => (lang === 'es' || lang === 'ru' ? lang : 'en');
 
 const T: Record<Lang, { title: string; auto: string; home: string; intro: string }> = {
-  en: { title: 'Areas we serve', auto: 'Car insurance', home: 'Home insurance', intro: 'We serve Miami-Dade, Broward and Palm Beach from our Florida City office, in person by appointment and by phone, WhatsApp, text and email. Sarasota, Hillsborough, Pinellas, Flagler and Duval are a much longer drive, so we serve those counties remotely by phone, WhatsApp, text and email.' },
-  es: { title: 'Zonas que atendemos', auto: 'Seguro de auto', home: 'Seguro de casa', intro: 'Atendemos Miami-Dade, Broward y Palm Beach desde nuestra oficina en Florida City, en persona con cita y por teléfono, WhatsApp, texto y correo. Sarasota, Hillsborough, Pinellas, Flagler y Duval quedan mucho más lejos, así que esos condados los atendemos a distancia por teléfono, WhatsApp, texto y correo.' },
-  ru: { title: 'Где мы работаем', auto: 'Автостраховка', home: 'Страховка дома', intro: 'Miami-Dade, Broward и Palm Beach мы обслуживаем из офиса во Florida City — лично по записи, по телефону, в WhatsApp, по SMS и почте. Округа Sarasota, Hillsborough, Pinellas, Flagler и Duval намного дальше, поэтому их мы ведём только удалённо: телефон, WhatsApp, SMS и почта.' },
+  en: { title: 'Areas we serve', auto: 'Car insurance', home: 'Home insurance', intro: 'We serve Miami-Dade, Broward and Palm Beach from our Florida City office, in person by appointment and by phone, WhatsApp, text and email. Sarasota, Hillsborough, Pinellas, Flagler, Duval, Orange, St. Johns and Lee are a much longer drive, so we serve those counties remotely by phone, WhatsApp, text and email.' },
+  es: { title: 'Zonas que atendemos', auto: 'Seguro de auto', home: 'Seguro de casa', intro: 'Atendemos Miami-Dade, Broward y Palm Beach desde nuestra oficina en Florida City, en persona con cita y por teléfono, WhatsApp, texto y correo. Sarasota, Hillsborough, Pinellas, Flagler, Duval, Orange, St. Johns y Lee quedan mucho más lejos, así que esos condados los atendemos a distancia por teléfono, WhatsApp, texto y correo.' },
+  ru: { title: 'Где мы работаем', auto: 'Автостраховка', home: 'Страховка дома', intro: 'Miami-Dade, Broward и Palm Beach мы обслуживаем из офиса во Florida City — лично по записи, по телефону, в WhatsApp, по SMS и почте. Округа Sarasota, Hillsborough, Pinellas, Flagler, Duval, Orange, St. Johns и Lee намного дальше, поэтому их мы ведём только удалённо: телефон, WhatsApp, SMS и почта.' },
 };
 
 const AREA: Record<string, Record<Lang, string>> = {
@@ -50,6 +50,13 @@ const AREA: Record<string, Record<Lang, string>> = {
   duval: { en: 'Duval County', es: 'Condado Duval', ru: 'Округ Duval' },
   flagler: { en: 'Flagler County', es: 'Condado Flagler', ru: 'Округ Flagler' },
   pinellas: { en: 'Pinellas County', es: 'Condado Pinellas', ru: 'Округ Pinellas' },
+  largo: { en: 'Largo', es: 'Largo', ru: 'Largo' },
+  orlando: { en: 'Orlando', es: 'Orlando', ru: 'Orlando' },
+  orange: { en: 'Orange County', es: 'Condado Orange', ru: 'Округ Orange' },
+  'st-augustine': { en: 'St. Augustine', es: 'St. Augustine', ru: 'St. Augustine' },
+  'st-johns': { en: 'St. Johns County', es: 'Condado St. Johns', ru: 'Округ St. Johns' },
+  'cape-coral': { en: 'Cape Coral', es: 'Cape Coral', ru: 'Cape Coral' },
+  lee: { en: 'Lee County', es: 'Condado Lee', ru: 'Округ Lee' },
 };
 
 const GROUPS: { hub: string; cities: string[] }[] = [
@@ -58,9 +65,12 @@ const GROUPS: { hub: string; cities: string[] }[] = [
   { hub: 'palm-beach', cities: ['boca-raton'] },
   { hub: 'sarasota', cities: ['north-port', 'venice'] },
   { hub: 'hillsborough', cities: ['tampa'] },
-  { hub: 'pinellas', cities: ['st-petersburg', 'clearwater'] },
+  { hub: 'pinellas', cities: ['st-petersburg', 'clearwater', 'largo'] },
   { hub: 'flagler', cities: ['palm-coast'] },
   { hub: 'duval', cities: ['jacksonville'] },
+  { hub: 'orange', cities: ['orlando'] },
+  { hub: 'st-johns', cities: ['st-augustine'] },
+  { hub: 'lee', cities: ['cape-coral'] },
 ];
 
 function pathFor(line: 'auto' | 'home', area: string): string | undefined {
