@@ -88,6 +88,7 @@ import { post as contractorToolsStolen } from './posts/contractor-tools-stolen-w
 import { post as ebikeScooterRules } from './posts/electric-bicycle-scooter-rules-insurance-florida';
 import { post as catalyticConverterTheft } from './posts/catalytic-converter-theft-insurance-florida';
 import { post as slipAndFallLiability } from './posts/slip-and-fall-liability-insurance-florida';
+import { post as homeSaleFloodInsurance } from './posts/buying-selling-home-flood-insurance-florida';
 
 export const posts: BlogPost[] = [
   citizensFlood2027,
@@ -175,4 +176,5 @@ export const posts: BlogPost[] = [
   ebikeScooterRules,
   catalyticConverterTheft,
   slipAndFallLiability,
+  homeSaleFloodInsurance,
 ];
