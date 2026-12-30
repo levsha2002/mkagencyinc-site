@@ -23,7 +23,7 @@ export const HOME_PINELLAS: CityPage = {
   served: [
     { name: 'St. Petersburg', path: '/homeowners-insurance-st-petersburg-fl' },
     { name: 'Clearwater', path: '/homeowners-insurance-clearwater-fl' },
-    { name: 'Largo' },
+    { name: 'Largo', path: '/homeowners-insurance-largo-fl' },
     { name: 'Pinellas Park' },
     { name: 'Dunedin' },
     { name: 'Tarpon Springs' },
@@ -44,7 +44,7 @@ export const HOME_PINELLAS: CityPage = {
       kicker: 'Home & condo insurance · Pinellas County',
       h1a: 'Home insurance in Pinellas County,',
       h1b: 'where Class 2 is the unincorporated county, not your city.',
-      sub: 'St. Petersburg and Clearwater have their own pages. The barrier islands and the inland cities do not. An older county, a large mobile-home count, and two long drives. Send the declarations. English, Spanish or Russian.',
+      sub: 'St. Petersburg, Clearwater and Largo have their own pages. The barrier islands do not. An older county, a large mobile-home count, and long drives. Send the declarations. English, Spanish or Russian.',
       serviceType: 'Homeowners and condo insurance',
       intro: [
         { type: 'h2', text: 'Older than it looks from the beach towers' },
@@ -78,7 +78,7 @@ export const HOME_PINELLAS: CityPage = {
       faq: [
         { q: 'Is Pinellas County in the High-Velocity Hurricane Zone?', a: 'No. Only Miami-Dade and Broward are. We do not quote one design wind speed for a barrier island and an inland lot. Being outside the zone did not stop the 2024 readings on the barrier side.' },
         { q: 'Does Class 2 apply to my address?', a: 'Only if the address is in unincorporated Pinellas. That class is effective April 1, 2024. St. Petersburg is Class 5 effective October 1, 2016. Clearwater is Class 5 effective April 1, 2025. Largo is Class 5 effective October 1, 2026. St. Pete Beach is Class 6 effective May 1, 2016. Seminole has no class on the status book. The map date is August 24, 2021. None of the classes puts flood on a homeowners policy.' },
-        { q: 'Which places have their own page?', a: 'St. Petersburg and Clearwater each have a homeowners page and a car page. Largo, Pinellas Park, Dunedin, Tarpon Springs, Seminole, Palm Harbor, St. Pete Beach, Treasure Island and Madeira Beach are listed here without a page. The address still decides the community and the form.' },
+        { q: 'Which places have their own page?', a: 'St. Petersburg, Clearwater and Largo each have a homeowners page and a car page. Pinellas Park, Dunedin, Tarpon Springs, Seminole, Palm Harbor, St. Pete Beach, Treasure Island and Madeira Beach are listed here without a page. The address still decides the community and the form.' },
         { q: 'I bought a condo on a barrier island from abroad. What do you need?', a: 'The contract, the association certificate and the city. St. Pete Beach is not St. Petersburg. Clearwater Beach is inside Clearwater. Buying from abroad does not move flood onto the HO-6 and does not prove a milestone inspection is done. Send the file by WhatsApp or email. We do not promise a placement until we have read it.' },
         { q: 'Can you read the file without a drive to Florida City?', a: 'Yes. The two drives we publish are about 5 hours 15 minutes to St. Petersburg and about 5 hours 45 minutes to Clearwater, in light traffic. Send the declarations and name the city. We do not have an office in the county.' },
       ],
@@ -91,7 +91,7 @@ export const HOME_PINELLAS: CityPage = {
       kicker: 'Seguro de casa y condominio · condado de Pinellas',
       h1a: 'Seguro de casa en el condado de Pinellas,',
       h1b: 'donde la clase 2 es el condado no incorporado, no su ciudad.',
-      sub: 'St. Petersburg y Clearwater tienen su propia página. Las islas barrera y las ciudades del interior, no. Un condado más viejo, muchas casas manufacturadas y dos viajes largos. Envíe las declaraciones. En español, inglés o ruso.',
+      sub: 'St. Petersburg, Clearwater y Largo tienen su propia página. Las islas barrera, no. Un condado más viejo, muchas casas manufacturadas y viajes largos. Envíe las declaraciones. En español, inglés o ruso.',
       serviceType: 'Seguro de vivienda y condominio',
       intro: [
         { type: 'h2', text: 'Más viejo de lo que parecen las torres de la playa' },
@@ -125,7 +125,7 @@ export const HOME_PINELLAS: CityPage = {
       faq: [
         { q: '¿El condado de Pinellas está en la High-Velocity Hurricane Zone?', a: 'No. Solo Miami-Dade y Broward lo están. No citamos una sola velocidad de viento de diseño para una isla barrera y un lote interior. Estar fuera de la zona no detuvo las lecturas de 2024 del lado barrera.' },
         { q: '¿La clase 2 aplica a mi dirección?', a: 'Solo si la dirección está en Pinellas no incorporado. Esa clase es efectiva desde el 1 de abril de 2024. St. Petersburg es clase 5 desde el 1 de octubre de 2016. Clearwater es clase 5 desde el 1 de abril de 2025. Largo es clase 5 desde el 1 de octubre de 2026. St. Pete Beach es clase 6 desde el 1 de mayo de 2016. Seminole no tiene clase en el libro. La fecha del mapa es el 24 de agosto de 2021. Ninguna clase mete la inundación en la póliza de casa.' },
-        { q: '¿Qué lugares tienen su propia página?', a: 'St. Petersburg y Clearwater tienen cada uno una página de casa y una de auto. Largo, Pinellas Park, Dunedin, Tarpon Springs, Seminole, Palm Harbor, St. Pete Beach, Treasure Island y Madeira Beach figuran aquí sin página. La dirección igual decide la comunidad y la forma.' },
+        { q: '¿Qué lugares tienen su propia página?', a: 'St. Petersburg, Clearwater y Largo tienen cada uno una página de casa y una de auto. Pinellas Park, Dunedin, Tarpon Springs, Seminole, Palm Harbor, St. Pete Beach, Treasure Island y Madeira Beach figuran aquí sin página. La dirección igual decide la comunidad y la forma.' },
         { q: 'Compré un condominio en una isla barrera desde el extranjero. ¿Qué necesitan?', a: 'El contrato, el certificado de la asociación y la ciudad. St. Pete Beach no es St. Petersburg. Clearwater Beach está dentro de Clearwater. Comprar desde el extranjero no mete la inundación en el HO-6 y no prueba que la inspección de hito esté hecha. Envíe el expediente por WhatsApp o por correo. No prometemos colocar una póliza hasta leerlo.' },
         { q: '¿Pueden leer el expediente sin que yo maneje hasta Florida City?', a: 'Sí. Los dos trayectos que publicamos son unas 5 horas y 15 minutos hasta St. Petersburg y unas 5 horas y 45 minutos hasta Clearwater, sin tráfico pesado. Envíe las declaraciones y nombre la ciudad. No tenemos oficina en el condado.' },
       ],
@@ -138,7 +138,7 @@ export const HOME_PINELLAS: CityPage = {
       kicker: 'Страховка дома и кондо · округ Pinellas',
       h1a: 'Страховка дома в округе Pinellas —',
       h1b: 'класс 2 — это неинкорпорированный округ, не ваш город.',
-      sub: 'У St. Petersburg и Clearwater есть свои страницы. У барьерных островов и внутренних городов — нет. Округ старше, много мобильных домов и два долгих пути. Пришлите declarations. По-русски, по-английски или по-испански.',
+      sub: 'У St. Petersburg, Clearwater и Largo есть свои страницы. У барьерных островов — нет. Округ старше, много мобильных домов и долгие пути. Пришлите declarations. По-русски, по-английски или по-испански.',
       serviceType: 'Страхование дома и кондоминиума',
       intro: [
         { type: 'h2', text: 'Старше, чем кажется по пляжным башням' },
@@ -173,7 +173,7 @@ export const HOME_PINELLAS: CityPage = {
       faq: [
         { q: 'Округ Pinellas входит в High-Velocity Hurricane Zone?', a: 'Нет. Туда входят только Miami-Dade и Broward. Одну расчётную скорость ветра для барьерного острова и внутреннего участка мы не называем. То, что округ вне зоны, не отменило показания 2024 года на барьерной стороне.' },
         { q: 'Класс 2 относится к моему адресу?', a: 'Только если адрес в неинкорпорированном Pinellas. Этот класс действует с 1 апреля 2024 года. St. Petersburg — класс 5 с 1 октября 2016 года. Clearwater — класс 5 с 1 апреля 2025 года. Largo — класс 5 с 1 октября 2026 года. St. Pete Beach — класс 6 с 1 мая 2016 года. У Seminole класса в книге нет. Дата карты — 24 августа 2021 года. Ни один класс не вкладывает наводнение в полис дома.' },
-        { q: 'У каких мест есть своя страница?', a: 'У St. Petersburg и Clearwater есть страница дома и страница авто. Largo, Pinellas Park, Dunedin, Tarpon Springs, Seminole, Palm Harbor, St. Pete Beach, Treasure Island и Madeira Beach перечислены здесь без страницы. Адрес всё равно решает сообщество и форму.' },
+        { q: 'У каких мест есть своя страница?', a: 'У St. Petersburg, Clearwater и Largo есть страница дома и страница авто. Pinellas Park, Dunedin, Tarpon Springs, Seminole, Palm Harbor, St. Pete Beach, Treasure Island и Madeira Beach перечислены здесь без страницы. Адрес всё равно решает сообщество и форму.' },
         { q: 'Я купил кондо на барьерном острове из-за границы. Что нужно?', a: 'Договор, сертификат ассоциации и город. St. Pete Beach — не St. Petersburg. Clearwater Beach внутри Clearwater. Покупка из-за границы не переносит наводнение в HO-6 и не доказывает, что milestone inspection сделана. Пришлите дело в WhatsApp или на почту. Полис мы не обещаем, пока не прочитаем дело.' },
         { q: 'Можно прочитать дело и не ехать во Florida City?', a: 'Да. Два пути, которые мы публикуем, — около 5 часов 15 минут до St. Petersburg и около 5 часов 45 минут до Clearwater без плотного трафика. Пришлите declarations и назовите город. Офиса в округе нет.' },
       ],
