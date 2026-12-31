@@ -46,6 +46,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
       { blog: 'lending-your-car-florida-owner-liability' },
       { blog: 'teen-driver-license-rules-florida' },
       { blog: 'buying-car-florida-insurance-registration' },
+      { blog: 'selling-car-florida-title-plate-insurance' },
       { blog: 'electronic-proof-of-insurance-florida' },
       { blog: 'winter-residents-florida-license-registration-insurance' },
       { blog: 'seguro-auto-licencia-extranjera-florida' },
