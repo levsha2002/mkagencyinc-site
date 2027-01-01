@@ -87,6 +87,7 @@ import { edition as e20261228 } from './posts/2026-12-28-citizens-late-hurricane
 import { edition as e20261229 } from './posts/2026-12-29-condo-reserve-deadline-driver-licenses-dui-bill-pip-deductible';
 import { edition as e20261230 } from './posts/2026-12-30-accessory-dwellings-local-payments-blue-envelope-new-year';
 import { edition as e20261231 } from './posts/2026-12-31-electric-vehicle-fees-mobile-home-parks-fuel-tax-miami-closures';
+import { edition as e20270101 } from './posts/2027-01-01-figa-settlement-fema-deadline-december-rain-julia-tuttle';
 
 export const editions: NewsEdition[] = [
   e20260926,
@@ -174,4 +175,5 @@ export const editions: NewsEdition[] = [
   e20261229,
   e20261230,
   e20261231,
+  e20270101,
 ];
