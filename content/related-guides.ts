@@ -78,6 +78,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
       { blog: 'home-inventory-florida-insurance-claims' },
       { blog: 'swimming-pool-safety-homeowners-insurance-florida' },
       { blog: 'four-point-inspection-florida-homeowners-insurance' },
+      { blog: 'termite-damage-home-insurance-florida' },
       { blog: 'electric-bicycle-scooter-rules-insurance-florida' },
       { blog: 'homeowners-insurance-nonrenewal-cancellation-florida' },
       { blog: 'florida-insurance-changes-january-2027' },
