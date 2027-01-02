@@ -82,6 +82,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
       { blog: 'electric-bicycle-scooter-rules-insurance-florida' },
       { blog: 'homeowners-insurance-nonrenewal-cancellation-florida' },
       { blog: 'florida-insurance-changes-january-2027' },
+      { blog: 'nfip-increased-cost-of-compliance-florida' },
       { blog: 'king-tides-flood-insurance-miami-dade' },
       { blog: 'water-backup-vs-flood-insurance-florida' },
       { blog: 'burst-pipes-cold-weather-florida-insurance' },
@@ -112,6 +113,7 @@ export const RELATED_GUIDES: RelatedGuideGroup[] = [
   {
     pages: ['/flood-insurance-homestead-fl'],
     links: [
+      { blog: 'nfip-increased-cost-of-compliance-florida' },
       { blog: 'nfip-reauthorization-deadline-december-2026' },
       { blog: 'flood-zone-x-elevation-certificate-florida' },
       { blog: 'king-tides-flood-insurance-miami-dade' },

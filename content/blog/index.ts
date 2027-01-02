@@ -91,6 +91,7 @@ import { post as slipAndFallLiability } from './posts/slip-and-fall-liability-in
 import { post as homeSaleFloodInsurance } from './posts/buying-selling-home-flood-insurance-florida';
 import { post as sellingCarFlorida } from './posts/selling-car-florida-title-plate-insurance';
 import { post as termiteDamageHome } from './posts/termite-damage-home-insurance-florida';
+import { post as nfipIncreasedCostOfCompliance } from './posts/nfip-increased-cost-of-compliance-florida';
 
 export const posts: BlogPost[] = [
   citizensFlood2027,
@@ -181,4 +182,5 @@ export const posts: BlogPost[] = [
   homeSaleFloodInsurance,
   sellingCarFlorida,
   termiteDamageHome,
+  nfipIncreasedCostOfCompliance,
 ];
